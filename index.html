@@ -6,83 +6,19 @@
   <title>Ôn Tập Tin Học 11 – Cuối HK1 (Kết Nối Tri Thức)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Nunito (soft rounded headings) + Be Vietnam Pro (crisp Vietnamese body) + JetBrains Mono -->
+  <!-- Google Fonts: Lora (editorial serif) + Be Vietnam Pro (crisp Vietnamese UI/reading) + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            display: ['Nunito', 'Be Vietnam Pro', 'sans-serif'],
-            sans: ['Be Vietnam Pro', 'Nunito', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            cream: {
-              50: '#FFFCF7',
-              100: '#FBF6EE',
-              200: '#F4EADC',
-              300: '#EADCCB',
-              400: '#DCC6AE',
-              500: '#C5A98C',
-            },
-            cocoa: {
-              50: '#F5EFE9',
-              100: '#E9DED3',
-              200: '#D8C5B0',
-              300: '#B89F88',
-              400: '#8F7560',
-              500: '#6E5849',
-              600: '#533F32',
-              700: '#3B2B20',
-              800: '#2E231C',
-              900: '#211914',
-              950: '#18110D',
-            },
-            caramel: {
-              50: '#FDF3EC',
-              100: '#F9E2D2',
-              200: '#F0C3A4',
-              300: '#E3A074',
-              400: '#D48252',
-              500: '#C67247',
-              600: '#B05D35',
-              700: '#8F4826',
-            },
-            matcha: {
-              50: '#EFF6EE',
-              100: '#DCECD9',
-              200: '#BBD8B6',
-              400: '#7FB17C',
-              500: '#5F945C',
-              600: '#497A47',
-              700: '#355E34',
-              800: '#274627',
-            },
-            berry: {
-              50: '#FDF0EE',
-              100: '#FADAD5',
-              200: '#F2B5AC',
-              400: '#DF7B6D',
-              500: '#CC5E50',
-              600: '#B2493C',
-              700: '#8F362B',
-              800: '#6E2820',
-            },
-            honey: {
-              50: '#FFF8E7',
-              100: '#FCECC4',
-              200: '#F5D68E',
-              400: '#DDA742',
-              500: '#C48B28',
-              600: '#9F6D1A',
-              700: '#7C5412',
-            },
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['Be Vietnam Pro', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
           }
         }
       }
@@ -90,184 +26,290 @@
   </script>
   <style>
     :root {
-      --cream-bg: #FBF6EE;
-      --cream-card: #FFFCF7;
-      --cream-border: #EADCCB;
-      --cream-shadow: 0 22px 48px -20px rgba(96, 68, 46, 0.16), 0 6px 16px -6px rgba(96, 68, 46, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      --cream-shadow-sm: 0 8px 20px -10px rgba(96, 68, 46, 0.15), 0 2px 6px -2px rgba(96, 68, 46, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      --caramel-btn-shadow: 0 10px 24px -8px rgba(176, 93, 53, 0.45), 0 3px 0 #944B29, inset 0 1px 0 rgba(255, 240, 224, 0.45);
-      --caramel-btn-shadow-active: 0 4px 12px -4px rgba(176, 93, 53, 0.35), 0 1px 0 #944B29;
+      --bg: #F8F4EC;
+      --surface: #FFFDF9;
+      --surface-subtle: #F2ECE1;
+      --border: #E6DDD0;
+      --border-strong: #D3C5B0;
+      --ink: #26211C;
+      --ink-secondary: #5D544A;
+      --ink-muted: #73685C;
+      --accent: #2E2721;
+      --accent-hover: #443A32;
+      --accent-ink: #FFFDF9;
+      --accent-soft: #EFE6D8;
+      --accent-warm: #A67249;
+      --ok-bg: #EFF5EE;
+      --ok-border: #B5CEB2;
+      --ok-ink: #264B28;
+      --ok-badge: #3F6E41;
+      --err-bg: #FAF0EE;
+      --err-border: #E2BAB2;
+      --err-ink: #7D2E27;
+      --err-badge: #B04A40;
+      --sql-bg: #231F1B;
+      --sql-header: #2C2722;
+      --sql-border: #38312A;
+      --sql-ink: #F5EFE6;
+      --sql-kw: #D4A373;
+      --shadow-card: 0 1px 2px rgba(38, 33, 28, 0.04), 0 12px 32px -18px rgba(72, 56, 40, 0.14);
+      --shadow-seg: 0 1px 3px rgba(38, 33, 28, 0.08);
     }
 
     html.dark {
-      --cream-bg: #1E1612;
-      --cream-card: #2B201A;
-      --cream-border: #46352A;
-      --cream-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.55), 0 6px 16px -6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 235, 210, 0.06);
-      --cream-shadow-sm: 0 8px 20px -10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 235, 210, 0.05);
-      --caramel-btn-shadow: 0 10px 24px -8px rgba(198, 114, 71, 0.4), 0 3px 0 #7E3F22, inset 0 1px 0 rgba(255, 236, 215, 0.25);
-      --caramel-btn-shadow-active: 0 4px 12px -4px rgba(198, 114, 71, 0.3), 0 1px 0 #7E3F22;
+      --bg: #1A1714;
+      --surface: #231F1B;
+      --surface-subtle: #2C2722;
+      --border: #38312A;
+      --border-strong: #4F443A;
+      --ink: #F5EFE6;
+      --ink-secondary: #C6BBB0;
+      --ink-muted: #9D9184;
+      --accent: #EFE6D8;
+      --accent-hover: #FFFDF9;
+      --accent-ink: #1A1714;
+      --accent-soft: #312A24;
+      --accent-warm: #D4A373;
+      --ok-bg: #1E2B1F;
+      --ok-border: #3E5C40;
+      --ok-ink: #CBE4CB;
+      --ok-badge: #6BA36D;
+      --err-bg: #2E1E1D;
+      --err-border: #6B3D38;
+      --err-ink: #F0C6C0;
+      --err-badge: #D27167;
+      --sql-bg: #171411;
+      --sql-header: #1F1B17;
+      --sql-border: #38312A;
+      --sql-ink: #F5EFE6;
+      --sql-kw: #D4A373;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 16px 36px -20px rgba(0, 0, 0, 0.55);
+      --shadow-seg: 0 1px 3px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     body {
-      font-family: 'Be Vietnam Pro', 'Nunito', sans-serif;
-      background-color: var(--cream-bg);
-      background-image:
-        radial-gradient(ellipse 68% 55% at 12% 8%, rgba(249, 226, 210, 0.65) 0%, transparent 65%),
-        radial-gradient(ellipse 60% 50% at 88% 14%, rgba(252, 236, 196, 0.55) 0%, transparent 60%),
-        radial-gradient(ellipse 55% 45% at 80% 92%, rgba(220, 236, 217, 0.42) 0%, transparent 65%),
-        radial-gradient(ellipse 50% 45% at 16% 88%, rgba(244, 234, 220, 0.7) 0%, transparent 65%);
-      background-attachment: fixed;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 220ms ease, color 220ms ease;
     }
 
-    html.dark body {
-      background-image:
-        radial-gradient(ellipse 65% 55% at 14% 10%, rgba(198, 114, 71, 0.14) 0%, transparent 65%),
-        radial-gradient(ellipse 58% 48% at 86% 18%, rgba(196, 139, 40, 0.10) 0%, transparent 60%),
-        radial-gradient(ellipse 52% 45% at 82% 90%, rgba(95, 148, 92, 0.08) 0%, transparent 65%),
-        radial-gradient(ellipse 50% 45% at 15% 88%, rgba(83, 63, 50, 0.25) 0%, transparent 65%);
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Subtle warm paper grain overlay */
-    .cream-grain {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.032;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    .paper-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
     }
 
-    html.dark .cream-grain {
-      opacity: 0.04;
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      transition: background-color 180ms ease, transform 140ms ease;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+    .btn-primary:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+    .btn-arrow {
+      transition: transform 180ms ease;
     }
 
-    .cream-card {
-      background: var(--cream-card);
-      border: 1.5px solid var(--cream-border);
-      box-shadow: var(--cream-shadow);
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      transition: background-color 160ms ease, border-color 160ms ease, transform 140ms ease;
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:active {
+      transform: scale(0.99);
     }
 
-    .cream-pill {
-      background: var(--cream-card);
-      border: 1.5px solid var(--cream-border);
-      box-shadow: var(--cream-shadow-sm);
+    .btn-err-soft {
+      background-color: var(--err-bg);
+      color: var(--err-ink);
+      border: 1px solid var(--err-border);
+      transition: opacity 160ms ease, transform 140ms ease;
+    }
+    .btn-err-soft:hover {
+      opacity: 0.9;
+    }
+    .btn-err-soft:active {
+      transform: scale(0.99);
     }
 
-    .cream-btn-primary {
-      background: linear-gradient(180deg, #D17D50 0%, #BD673C 100%);
-      color: #FFFBF5;
-      box-shadow: var(--caramel-btn-shadow);
-      transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+    /* Segmented control */
+    .seg-track {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
     }
-    .cream-btn-primary:hover {
-      filter: brightness(1.04);
-      transform: translateY(-1px);
+    .seg-btn {
+      color: var(--ink-secondary);
+      border: 1px solid transparent;
+      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
     }
-    .cream-btn-primary:active {
-      transform: translateY(1px);
-      box-shadow: var(--caramel-btn-shadow-active);
+    .seg-btn:hover {
+      color: var(--ink);
     }
-
-    .cream-btn-berry {
-      background: linear-gradient(180deg, #D66D5E 0%, #BE5244 100%);
-      color: #FFFBF5;
-      box-shadow: 0 10px 22px -8px rgba(178, 73, 60, 0.42), 0 3px 0 #8F362B, inset 0 1px 0 rgba(255, 240, 236, 0.35);
-      transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
-    }
-    .cream-btn-berry:hover {
-      filter: brightness(1.04);
-      transform: translateY(-1px);
-    }
-    .cream-btn-berry:active {
-      transform: translateY(1px);
+    .seg-btn.is-active {
+      background-color: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: var(--shadow-seg);
     }
 
-    .cream-btn-matcha {
-      background: linear-gradient(180deg, #6EA36B 0%, #538451 100%);
-      color: #FFFBF5;
-      box-shadow: 0 10px 22px -8px rgba(73, 122, 71, 0.4), 0 3px 0 #396137, inset 0 1px 0 rgba(239, 246, 238, 0.35);
-      transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
-    }
-    .cream-btn-matcha:hover {
-      filter: brightness(1.04);
-      transform: translateY(-1px);
-    }
-    .cream-btn-matcha:active {
-      transform: translateY(1px);
-    }
-
-    /* Soft cream toggle switch */
+    /* Quiet cream toggle switch */
     .cream-switch {
       appearance: none;
       -webkit-appearance: none;
       position: relative;
-      width: 44px;
-      height: 26px;
+      width: 38px;
+      height: 22px;
       border-radius: 9999px;
-      background-color: #E5D6C3;
-      border: 1.5px solid #D5C0A7;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
       transition: background-color 200ms ease, border-color 200ms ease;
       cursor: pointer;
       flex-shrink: 0;
-    }
-    html.dark .cream-switch {
-      background-color: #3D2E25;
-      border-color: #564236;
     }
     .cream-switch::after {
       content: '';
       position: absolute;
       top: 2px;
       left: 2px;
-      width: 19px;
-      height: 19px;
+      width: 16px;
+      height: 16px;
       border-radius: 9999px;
-      background-color: #FFFCF7;
-      box-shadow: 0 2px 5px rgba(70, 48, 30, 0.22);
-      transition: transform 220ms cubic-bezier(0.34, 1.4, 0.64, 1);
+      background-color: var(--ink-muted);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
     }
     .cream-switch:checked {
-      background-color: #C67247;
-      border-color: #B05D35;
+      background-color: var(--accent);
+      border-color: var(--accent);
     }
     .cream-switch:checked::after {
-      transform: translateX(18px);
+      background-color: var(--accent-ink);
+      transform: translateX(16px);
     }
 
-    /* Custom select arrow */
-    .cream-select {
-      appearance: none;
-      -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238F4826' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 14px center;
-      padding-right: 42px;
+    /* Interactive chapter row */
+    .lesson-row {
+      background-color: transparent;
+      transition: background-color 150ms ease;
     }
-    html.dark .cream-select {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23E3A074' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    .lesson-row:hover {
+      background-color: var(--surface-subtle);
+    }
+    .lesson-row.is-active {
+      background-color: var(--accent-soft);
+    }
+
+    /* Option row states */
+    .mcq-option {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .mcq-option:hover:not(:disabled) {
+      background-color: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+    .mcq-key {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .mcq-option:hover:not(:disabled) .mcq-key {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+
+    .tf-row {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+    .tf-btn {
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+    .tf-btn:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .tf-btn.is-selected {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* Editorial SQL code block */
+    .sql-block {
+      background-color: var(--sql-bg);
+      border: 1px solid var(--sql-border);
+      color: var(--sql-ink);
+    }
+    .sql-block-head {
+      background-color: var(--sql-header);
+      border-bottom: 1px solid var(--sql-border);
+      color: #C6BBB0;
+    }
+    .sql-kw {
+      color: var(--sql-kw);
+    }
+
+    /* Keyboard cap */
+    kbd {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
     }
 
     /* Accessible visible focus */
-    button:focus-visible, select:focus-visible, input:focus-visible {
-      outline: 2.5px solid #C67247;
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--accent-warm);
       outline-offset: 2px;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-in {
-      animation: fadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: fadeIn 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    @keyframes pulsePop {
+    @keyframes subtlePulse {
       0% { transform: scale(1); }
-      50% { transform: scale(1.035); }
+      50% { transform: scale(1.06); }
       100% { transform: scale(1); }
     }
     .animate-pop {
-      animation: pulsePop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: subtlePulse 240ms ease-out;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -279,275 +321,302 @@
       }
     }
 
-    /* Custom warm scrollbar */
     ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: #D5C0A7;
+      background: var(--border-strong);
       border-radius: 9999px;
-    }
-    html.dark ::-webkit-scrollbar-thumb {
-      background: #533F32;
     }
   </style>
 </head>
-<body class="min-h-screen text-cocoa-700 dark:text-cream-100 transition-colors duration-300 flex flex-col relative selection:bg-caramel-200 selection:text-cocoa-800">
-  <div class="cream-grain" aria-hidden="true"></div>
+<body class="min-h-screen flex flex-col selection:bg-[var(--accent-soft)] selection:text-[var(--ink)]">
 
-  <!-- Top Navbar -->
-  <header class="relative z-10 w-full max-w-4xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between">
-    <button onclick="goHome()" class="flex items-center gap-3 group cursor-pointer rounded-2xl pr-2 py-1">
-      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-caramel-400 to-caramel-600 flex items-center justify-center text-cream-50 shadow-[0_6px_16px_-4px_rgba(176,93,53,0.45),inset_0_1px_0_rgba(255,245,235,0.45)] group-hover:scale-105 transition-transform duration-200">
-        <i class="fa-solid fa-laptop-code text-lg" aria-hidden="true"></i>
-      </div>
-      <div class="text-left">
-        <h1 class="font-display font-extrabold text-lg sm:text-xl leading-tight text-cocoa-700 dark:text-cream-100 tracking-tight">
-          Tin Học 11 <span class="text-caramel-600 dark:text-caramel-300">• CK1</span>
-        </h1>
-        <p class="text-[11px] sm:text-xs text-cocoa-500 dark:text-cocoa-200 font-medium">Kết nối tri thức với cuộc sống</p>
-      </div>
+  <!-- Top Bar -->
+  <header class="w-full max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between border-b border-[var(--border)]">
+    <button type="button" onclick="goHome()" class="flex items-baseline gap-2.5 cursor-pointer rounded-md py-1 text-left">
+      <span class="font-serif font-semibold text-lg tracking-tight text-[var(--ink)]">Tin Học 11</span>
+      <span class="text-[var(--border-strong)] select-none" aria-hidden="true">/</span>
+      <span class="font-mono text-xs text-[var(--ink-muted)] tracking-wide">Cuối HK1</span>
     </button>
 
-    <div class="flex items-center gap-2">
-      <!-- Toggle Dark Mode -->
-      <button onclick="toggleDarkMode()" aria-label="Chuyển chế độ Sáng / Tối" title="Chuyển chế độ Sáng / Tối (Creamie / Mocha)" class="cream-pill w-11 h-11 rounded-2xl flex items-center justify-center text-caramel-600 dark:text-honey-400 hover:bg-cream-200/70 dark:hover:bg-cocoa-700/80 transition-colors cursor-pointer">
-        <i id="theme-icon" class="fa-solid fa-moon text-base" aria-hidden="true"></i>
-      </button>
-    </div>
+    <button type="button" onclick="toggleDarkMode()" aria-label="Chuyển chế độ Sáng / Tối" class="btn-secondary h-9 px-3.5 rounded-full flex items-center gap-2 text-xs font-medium cursor-pointer">
+      <svg id="theme-icon-moon" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+      </svg>
+      <svg id="theme-icon-sun" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+      </svg>
+      <span id="theme-label">Tối</span>
+    </button>
   </header>
 
-  <!-- Main Container -->
-  <main class="relative z-10 flex-1 w-full max-w-4xl mx-auto px-4 py-5 flex flex-col justify-center">
+  <!-- Main Workspace -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 py-10 sm:py-14 flex flex-col justify-center">
 
     <!-- ==================== HOME SCREEN ==================== -->
     <section id="screen-home" class="animate-fade-in">
-      <div class="cream-card rounded-[28px] p-6 sm:p-9">
-        <div class="text-center mb-7">
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-honey-100 dark:bg-honey-700/35 text-honey-700 dark:text-honey-200 border border-honey-200 dark:border-honey-600/40 mb-3.5">
-            <i class="fa-solid fa-mug-hot" aria-hidden="true"></i> Ôn tập nhẹ nhàng • Bài 9 → Bài 15
-          </span>
-          <h2 class="font-display text-2xl sm:text-4xl font-black tracking-tight text-cocoa-700 dark:text-cream-50">
-            Đề Cương Trắc Nghiệm &amp; Đúng/Sai
-          </h2>
-          <p class="text-sm sm:text-base text-cocoa-500 dark:text-cocoa-200 mt-2 max-w-xl mx-auto leading-relaxed">
-            Chọn chế độ luyện tập và bài học bạn muốn ôn. Chậm lại một chút, đọc kỹ và làm chắc từng câu nhé.
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+
+        <!-- Left Rail: Heading & Controls -->
+        <div class="lg:col-span-5 flex flex-col">
+          <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-4">
+            Kết nối tri thức · Bài 9 – 15
+          </p>
+          <h1 class="font-serif text-[38px] sm:text-[46px] leading-[1.12] font-medium tracking-[-0.02em] text-[var(--ink)]">
+            Ôn tập đề cương<br>
+            <span class="italic text-[var(--accent-warm)]">Tin học 11</span>
+          </h1>
+          <p class="text-[15px] leading-[1.68] text-[var(--ink-secondary)] mt-4 mb-8 max-w-sm">
+            Không gian đọc thoáng, nhẹ mắt để luyện trắc nghiệm và câu hỏi Đúng/Sai theo từng bài học trước kì kiểm tra cuối kì I.
+          </p>
+
+          <!-- Mode Segmented Control -->
+          <div class="mb-6">
+            <div class="text-xs font-medium text-[var(--ink-muted)] mb-2">Chế độ luyện tập</div>
+            <div class="seg-track grid grid-cols-3 gap-1 p-1 rounded-xl" role="group" aria-label="Chế độ luyện tập">
+              <button type="button" data-mode="all" onclick="selectMode('all')" class="seg-btn is-active rounded-lg py-2 px-2 text-center cursor-pointer">
+                <div class="text-[13px] font-semibold leading-tight">Tất cả</div>
+                <div class="font-mono text-[11px] text-[var(--ink-muted)] tabular-nums mt-0.5" id="count-all">87</div>
+              </button>
+              <button type="button" data-mode="mcq" onclick="selectMode('mcq')" class="seg-btn rounded-lg py-2 px-2 text-center cursor-pointer">
+                <div class="text-[13px] font-semibold leading-tight">Trắc nghiệm</div>
+                <div class="font-mono text-[11px] text-[var(--ink-muted)] tabular-nums mt-0.5" id="count-mcq">70</div>
+              </button>
+              <button type="button" data-mode="tf" onclick="selectMode('tf')" class="seg-btn rounded-lg py-2 px-2 text-center cursor-pointer">
+                <div class="text-[13px] font-semibold leading-tight">Đúng / Sai</div>
+                <div class="font-mono text-[11px] text-[var(--ink-muted)] tabular-nums mt-0.5" id="count-tf">17</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Options List -->
+          <div class="border-t border-b border-[var(--border)] divide-y divide-[var(--border)] mb-7">
+            <label class="flex items-center justify-between py-3.5 cursor-pointer select-none">
+              <span class="text-sm font-medium text-[var(--ink)]">Xáo trộn thứ tự câu hỏi</span>
+              <input id="opt-shuffle" type="checkbox" checked class="cream-switch">
+            </label>
+            <label class="flex items-center justify-between py-3.5 cursor-pointer select-none">
+              <span class="text-sm font-medium text-[var(--ink)]">Tự chuyển câu khi trả lời đúng</span>
+              <input id="opt-autonext" type="checkbox" class="cream-switch">
+            </label>
+          </div>
+
+          <!-- Primary CTA -->
+          <button type="button" onclick="startQuiz()" class="btn-primary w-full sm:w-auto self-start rounded-full py-3.5 px-7 text-[15px] font-semibold flex items-center justify-center gap-2.5 cursor-pointer">
+            <span>Bắt đầu làm bài (<span id="start-count" class="tabular-nums">87</span> câu)</span>
+            <svg class="btn-arrow w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+
+          <p class="text-xs text-[var(--ink-muted)] mt-5 leading-relaxed">
+            Phím tắt khi làm bài: <kbd>A</kbd>–<kbd>D</kbd> hoặc <kbd>1</kbd>–<kbd>4</kbd> chọn đáp án · <kbd>Enter</kbd> qua câu
           </p>
         </div>
 
-        <!-- Mode Selection -->
-        <div class="mb-6">
-          <label class="block text-sm font-bold text-cocoa-600 dark:text-cream-200 mb-2.5">
-            <i class="fa-solid fa-layer-group text-caramel-600 dark:text-caramel-300 mr-1.5" aria-hidden="true"></i>1. Chế độ luyện tập
-          </label>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <button data-mode="all" onclick="selectMode('all')" class="mode-btn p-3.5 rounded-2xl border-2 text-left transition-all flex items-center gap-3 cursor-pointer">
-              <div class="w-10 h-10 rounded-xl bg-caramel-100 dark:bg-caramel-700/40 text-caramel-700 dark:text-caramel-200 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-infinity" aria-hidden="true"></i>
-              </div>
-              <div>
-                <div class="font-display font-extrabold text-sm sm:text-base">Tất cả</div>
-                <div class="text-xs text-cocoa-500 dark:text-cocoa-200 font-medium" id="count-all">84 câu</div>
-              </div>
-            </button>
-            <button data-mode="mcq" onclick="selectMode('mcq')" class="mode-btn p-3.5 rounded-2xl border-2 text-left transition-all flex items-center gap-3 cursor-pointer">
-              <div class="w-10 h-10 rounded-xl bg-honey-100 dark:bg-honey-700/40 text-honey-700 dark:text-honey-200 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-list-check" aria-hidden="true"></i>
-              </div>
-              <div>
-                <div class="font-display font-extrabold text-sm sm:text-base">Trắc nghiệm</div>
-                <div class="text-xs text-cocoa-500 dark:text-cocoa-200 font-medium" id="count-mcq">70 câu A/B/C/D</div>
-              </div>
-            </button>
-            <button data-mode="tf" onclick="selectMode('tf')" class="mode-btn p-3.5 rounded-2xl border-2 text-left transition-all flex items-center gap-3 cursor-pointer">
-              <div class="w-10 h-10 rounded-xl bg-matcha-100 dark:bg-matcha-700/40 text-matcha-700 dark:text-matcha-200 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-check-double" aria-hidden="true"></i>
-              </div>
-              <div>
-                <div class="font-display font-extrabold text-sm sm:text-base">Đúng / Sai</div>
-                <div class="text-xs text-cocoa-500 dark:text-cocoa-200 font-medium" id="count-tf">14 câu (56 ý)</div>
-              </div>
-            </button>
+        <!-- Right Column: Interactive Chapter Index -->
+        <div class="lg:col-span-7">
+          <div class="paper-card rounded-2xl overflow-hidden">
+            <div class="px-5 sm:px-6 py-4 border-b border-[var(--border)] flex items-center justify-between gap-4">
+              <h2 class="text-sm font-semibold text-[var(--ink)]">Mục lục bài học</h2>
+              <span class="font-mono text-[11px] text-[var(--ink-muted)]">Chọn 1 bài hoặc tất cả</span>
+            </div>
+            <div id="lesson-index" class="divide-y divide-[var(--border)]" role="group" aria-label="Chọn bài học">
+              <button type="button" data-lesson="all" onclick="selectLesson('all')" aria-pressed="true" class="lesson-row is-active w-full px-5 sm:px-6 py-3.5 flex items-center gap-4 text-left cursor-pointer">
+                <span class="font-mono text-xs text-[var(--accent-warm)] w-6 shrink-0 tabular-nums">00</span>
+                <span class="flex-1 min-w-0">
+                  <span class="block text-sm font-semibold text-[var(--ink)] truncate">Toàn bộ đề cương</span>
+                  <span class="block text-xs text-[var(--ink-muted)] mt-0.5">Tổng hợp từ Bài 9 đến Bài 15</span>
+                </span>
+                <span class="font-mono text-xs text-[var(--ink-muted)] tabular-nums shrink-0" data-lesson-count="all">87 câu</span>
+                <span class="lesson-indicator w-4 h-4 flex items-center justify-center shrink-0 text-[var(--accent-warm)]" aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+              </button>
+              <button type="button" data-lesson="9" onclick="selectLesson('9')" aria-pressed="false" class="lesson-row w-full px-5 sm:px-6 py-3.5 flex items-center gap-4 text-left cursor-pointer">
+                <span class="font-mono text-xs text-[var(--ink-muted)] w-6 shrink-0 tabular-nums">09</span>
+                <span class="flex-1 min-w-0 text-sm font-medium text-[var(--ink)] leading-snug">Giao tiếp an toàn trên Internet</span>
+                <span class="font-mono text-xs text-[var(--ink-muted)] tabular-nums shrink-0" data-lesson-count="9">12 câu</span>
+                <span class="lesson-indicator w-4 h-4 flex items-center justify-center shrink-0 text-[var(--accent-warm)] opacity-0" aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+              </button>
+              <button type="button" data-lesson="10" onclick="selectLesson('10')" aria-pressed="false" class="lesson-row w-full px-5 sm:px-6 py-3.5 flex items-center gap-4 text-left cursor-pointer">
+                <span class="font-mono text-xs text-[var(--ink-muted)] w-6 shrink-0 tabular-nums">10</span>
+                <span class="flex-1 min-w-0 text-sm font-medium text-[var(--ink)] leading-snug">Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí</span>
+                <span class="font-mono text-xs text-[var(--ink-muted)] tabular-nums shrink-0" data-lesson-count="10">12 câu</span>
+                <span class="lesson-indicator w-4 h-4 flex items-center justify-center shrink-0 text-[var(--accent-warm)] opacity-0" aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+              </button>
+              <button type="button" data-lesson="11" onclick="selectLesson('11')" aria-pressed="false" class="lesson-row w-full px-5 sm:px-6 py-3.5 flex items-center gap-4 text-left cursor-pointer">
+                <span class="font-mono text-xs text-[var(--ink-muted)] w-6 shrink-0 tabular-nums">11</span>
+                <span class="flex-1 min-w-0 text-sm font-medium text-[var(--ink)] leading-snug">Cơ sở dữ liệu</span>
+                <span class="font-mono text-xs text-[var(--ink-muted)] tabular-nums shrink-0" data-lesson-count="11">13 câu</span>
+                <span class="lesson-indicator w-4 h-4 flex items-center justify-center shrink-0 text-[var(--accent-warm)] opacity-0" aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+              </button>
+              <button type="button" data-lesson="12" onclick="selectLesson('12')" aria-pressed="false" class="lesson-row w-full px-5 sm:px-6 py-3.5 flex items-center gap-4 text-left cursor-pointer">
+                <span class="font-mono text-xs text-[var(--ink-muted)] w-6 shrink-0 tabular-nums">12</span>
+                <span class="flex-1 min-w-0 text-sm font-medium text-[var(--ink)] leading-snug">Hệ quản trị CSDL và hệ CSDL</span>
+                <span class="font-mono text-xs text-[var(--ink-muted)] tabular-nums shrink-0" data-lesson-count="12">12 câu</span>
+                <span class="lesson-indicator w-4 h-4 flex items-center justify-center shrink-0 text-[var(--accent-warm)] opacity-0" aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+              </button>
+              <button type="button" data-lesson="13" onclick="selectLesson('13')" aria-pressed="false" class="lesson-row w-full px-5 sm:px-6 py-3.5 flex items-center gap-4 text-left cursor-pointer">
+                <span class="font-mono text-xs text-[var(--ink-muted)] w-6 shrink-0 tabular-nums">13</span>
+                <span class="flex-1 min-w-0 text-sm font-medium text-[var(--ink)] leading-snug">Cơ sở dữ liệu quan hệ</span>
+                <span class="font-mono text-xs text-[var(--ink-muted)] tabular-nums shrink-0" data-lesson-count="13">14 câu</span>
+                <span class="lesson-indicator w-4 h-4 flex items-center justify-center shrink-0 text-[var(--accent-warm)] opacity-0" aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+              </button>
+              <button type="button" data-lesson="14" onclick="selectLesson('14')" aria-pressed="false" class="lesson-row w-full px-5 sm:px-6 py-3.5 flex items-center gap-4 text-left cursor-pointer">
+                <span class="font-mono text-xs text-[var(--ink-muted)] w-6 shrink-0 tabular-nums">14</span>
+                <span class="flex-1 min-w-0 text-sm font-medium text-[var(--ink)] leading-snug">SQL – Ngôn ngữ truy vấn có cấu trúc</span>
+                <span class="font-mono text-xs text-[var(--ink-muted)] tabular-nums shrink-0" data-lesson-count="14">13 câu</span>
+                <span class="lesson-indicator w-4 h-4 flex items-center justify-center shrink-0 text-[var(--accent-warm)] opacity-0" aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+              </button>
+              <button type="button" data-lesson="15" onclick="selectLesson('15')" aria-pressed="false" class="lesson-row w-full px-5 sm:px-6 py-3.5 flex items-center gap-4 text-left cursor-pointer">
+                <span class="font-mono text-xs text-[var(--ink-muted)] w-6 shrink-0 tabular-nums">15</span>
+                <span class="flex-1 min-w-0 text-sm font-medium text-[var(--ink)] leading-snug">Bảo mật và an toàn hệ CSDL</span>
+                <span class="font-mono text-xs text-[var(--ink-muted)] tabular-nums shrink-0" data-lesson-count="15">11 câu</span>
+                <span class="lesson-indicator w-4 h-4 flex items-center justify-center shrink-0 text-[var(--accent-warm)] opacity-0" aria-hidden="true">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                </span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- Lesson Filter -->
-        <div class="mb-6">
-          <label for="lesson-select" class="block text-sm font-bold text-cocoa-600 dark:text-cream-200 mb-2.5">
-            <i class="fa-solid fa-book-open text-matcha-600 dark:text-matcha-400 mr-1.5" aria-hidden="true"></i>2. Lọc theo bài học
-          </label>
-          <select id="lesson-select" onchange="updateHomeCounts()" class="cream-select w-full p-3.5 rounded-2xl border-2 border-cream-300 dark:border-cocoa-600 bg-cream-100 dark:bg-cocoa-900/70 text-cocoa-700 dark:text-cream-100 font-semibold text-sm focus:border-caramel-500 transition-colors cursor-pointer">
-            <option value="all">Tất cả các bài (Bài 9 → Bài 15)</option>
-            <option value="9">Bài 9: Giao tiếp an toàn trên Internet</option>
-            <option value="10">Bài 10: Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí</option>
-            <option value="11">Bài 11: Cơ sở dữ liệu</option>
-            <option value="12">Bài 12: Hệ quản trị CSDL và hệ CSDL</option>
-            <option value="13">Bài 13: Cơ sở dữ liệu quan hệ</option>
-            <option value="14">Bài 14: SQL – Ngôn ngữ truy vấn có cấu trúc</option>
-            <option value="15">Bài 15: Bảo mật và an toàn hệ CSDL</option>
-          </select>
-        </div>
-
-        <!-- Options -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
-          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-cream-100/90 dark:bg-cocoa-900/55 border border-cream-300 dark:border-cocoa-600/80 cursor-pointer select-none hover:border-caramel-300 dark:hover:border-caramel-500 transition-colors">
-            <div class="flex items-center gap-2.5">
-              <i class="fa-solid fa-shuffle text-caramel-600 dark:text-caramel-300" aria-hidden="true"></i>
-              <span class="text-sm font-semibold text-cocoa-700 dark:text-cream-100">Xáo trộn câu hỏi</span>
-            </div>
-            <input id="opt-shuffle" type="checkbox" checked class="cream-switch">
-          </label>
-
-          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-cream-100/90 dark:bg-cocoa-900/55 border border-cream-300 dark:border-cocoa-600/80 cursor-pointer select-none hover:border-caramel-300 dark:hover:border-caramel-500 transition-colors">
-            <div class="flex items-center gap-2.5">
-              <i class="fa-solid fa-forward-fast text-matcha-600 dark:text-matcha-400" aria-hidden="true"></i>
-              <span class="text-sm font-semibold text-cocoa-700 dark:text-cream-100">Tự qua câu khi đúng</span>
-            </div>
-            <input id="opt-autonext" type="checkbox" class="cream-switch">
-          </label>
-        </div>
-
-        <!-- Start Button -->
-        <button onclick="startQuiz()" class="cream-btn-primary w-full py-4 rounded-2xl font-display font-extrabold text-base sm:text-lg flex items-center justify-center gap-2.5 cursor-pointer">
-          <i class="fa-solid fa-play text-sm" aria-hidden="true"></i>
-          Bắt đầu ôn tập (<span id="start-count">84</span> câu)
-        </button>
-
-        <!-- Shortcut Hint -->
-        <p class="text-center text-xs text-cocoa-400 dark:text-cocoa-300 mt-5 font-medium">
-          <i class="fa-regular fa-keyboard mr-1" aria-hidden="true"></i>
-          Mẹo: Phím <kbd class="px-1.5 py-0.5 rounded-md bg-cream-200 dark:bg-cocoa-700 border border-cream-300 dark:border-cocoa-600 text-cocoa-600 dark:text-cream-100 font-mono text-[10px] font-semibold">A/B/C/D</kbd> hoặc <kbd class="px-1.5 py-0.5 rounded-md bg-cream-200 dark:bg-cocoa-700 border border-cream-300 dark:border-cocoa-600 text-cocoa-600 dark:text-cream-100 font-mono text-[10px] font-semibold">1-4</kbd> chọn đáp án, <kbd class="px-1.5 py-0.5 rounded-md bg-cream-200 dark:bg-cocoa-700 border border-cream-300 dark:border-cocoa-600 text-cocoa-600 dark:text-cream-100 font-mono text-[10px] font-semibold">Enter</kbd> / <kbd class="px-1.5 py-0.5 rounded-md bg-cream-200 dark:bg-cocoa-700 border border-cream-300 dark:border-cocoa-600 text-cocoa-600 dark:text-cream-100 font-mono text-[10px] font-semibold">Space</kbd> qua câu.
-        </p>
       </div>
     </section>
 
     <!-- ==================== QUIZ SCREEN ==================== -->
-    <section id="screen-quiz" class="hidden animate-fade-in">
-      <!-- Stats Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-        <div class="flex items-center gap-2">
-          <span class="cream-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-cocoa-700 dark:text-cream-100">
-            Câu <span id="q-current" class="text-caramel-600 dark:text-caramel-300">1</span> / <span id="q-total">10</span>
-          </span>
-          <span id="q-score-badge" class="px-3.5 py-1.5 rounded-xl bg-matcha-50 dark:bg-matcha-800/50 border border-matcha-200 dark:border-matcha-600/60 text-matcha-700 dark:text-matcha-200 text-xs sm:text-sm font-bold shadow-sm">
-            <i class="fa-solid fa-star mr-1" aria-hidden="true"></i><span id="q-score">0</span> điểm
-          </span>
-        </div>
+    <section id="screen-quiz" class="hidden w-full max-w-2xl mx-auto animate-fade-in">
+      <!-- Quiet Top Status Line -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3.5">
+        <button type="button" onclick="goHome()" class="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors cursor-pointer rounded-md py-1 pr-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M11 6l-6 6 6 6"/>
+          </svg>
+          <span>Mục lục</span>
+        </button>
 
-        <div class="flex items-center gap-2">
-          <span id="q-streak-badge" class="px-3.5 py-1.5 rounded-xl bg-honey-50 dark:bg-honey-700/40 border border-honey-200 dark:border-honey-600/60 text-honey-700 dark:text-honey-200 text-xs sm:text-sm font-bold shadow-sm transition-transform">
-            <i class="fa-solid fa-fire mr-1" aria-hidden="true"></i><span id="q-streak">0</span> streak
-          </span>
-          <button onclick="goHome()" class="cream-pill px-3.5 py-1.5 rounded-xl text-cocoa-600 dark:text-cocoa-200 hover:text-berry-600 dark:hover:text-berry-400 hover:border-berry-200 dark:hover:border-berry-600/60 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
-            <i class="fa-solid fa-xmark mr-1" aria-hidden="true"></i>Thoát
-          </button>
+        <div class="flex items-center gap-3 font-mono text-xs text-[var(--ink-muted)] tabular-nums">
+          <span>Câu <strong id="q-current" class="text-[var(--ink)] font-medium">1</strong>/<span id="q-total">10</span></span>
+          <span class="text-[var(--border-strong)]" aria-hidden="true">·</span>
+          <span><strong id="q-score" class="text-[var(--ink)] font-medium">0</strong> điểm</span>
+          <span class="text-[var(--border-strong)]" aria-hidden="true">·</span>
+          <span id="q-streak-badge" class="inline-block">Chuỗi <strong id="q-streak" class="text-[var(--accent-warm)] font-medium">0</strong></span>
         </div>
       </div>
 
-      <!-- Progress Bar -->
-      <div class="w-full h-3 bg-cream-200 dark:bg-cocoa-800 border border-cream-300/80 dark:border-cocoa-700 rounded-full overflow-hidden mb-4 p-0.5">
-        <div id="progress-bar" class="h-full bg-gradient-to-r from-honey-400 via-caramel-400 to-caramel-600 transition-all duration-300 rounded-full" style="width: 0%;"></div>
+      <!-- Hairline Progress Bar -->
+      <div class="w-full h-[3px] bg-[var(--border)] rounded-full overflow-hidden mb-6">
+        <div id="progress-bar" class="h-full bg-[var(--accent-warm)] transition-all duration-300 rounded-full" style="width: 0%;"></div>
       </div>
 
-      <!-- Question Card -->
-      <div id="question-card" class="cream-card rounded-[28px] p-5 sm:p-8">
-        <!-- Badges -->
-        <div class="flex flex-wrap items-center gap-2 mb-4">
-          <span id="badge-lesson" class="px-3 py-1 rounded-full text-xs font-bold bg-caramel-100 dark:bg-caramel-700/40 text-caramel-700 dark:text-caramel-200 border border-caramel-200/80 dark:border-caramel-600/40">
+      <!-- Reading Card -->
+      <article id="question-card" class="paper-card rounded-2xl p-6 sm:p-9">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-[var(--border)]">
+          <span id="badge-lesson" class="text-xs font-medium text-[var(--ink-secondary)]">
             Bài 9
           </span>
-          <span id="badge-type" class="px-3 py-1 rounded-full text-xs font-bold bg-honey-100 dark:bg-honey-700/40 text-honey-700 dark:text-honey-200 border border-honey-200/80 dark:border-honey-600/40">
+          <span id="badge-type" class="font-mono text-[11px] text-[var(--ink-muted)] px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)]">
             Trắc nghiệm
           </span>
         </div>
 
-        <!-- Question Text -->
-        <h3 id="question-text" class="font-display text-lg sm:text-xl font-extrabold text-cocoa-700 dark:text-cream-50 leading-relaxed mb-5">
+        <h2 id="question-text" class="text-[17px] sm:text-[19px] font-semibold text-[var(--ink)] leading-[1.65] mb-6">
           Nội dung câu hỏi...
-        </h3>
+        </h2>
 
         <!-- Extra Data / Table / Schema / SQL Container -->
-        <div id="question-extra" class="hidden mb-5 overflow-x-auto">
+        <div id="question-extra" class="hidden mb-6 overflow-x-auto">
           <!-- Injected by JS -->
         </div>
 
         <!-- MCQ Options Container -->
-        <div id="mcq-container" class="grid grid-cols-1 gap-3 hidden">
+        <div id="mcq-container" class="flex flex-col gap-2.5 hidden">
           <!-- Injected by JS -->
         </div>
 
         <!-- True/False Container -->
-        <div id="tf-container" class="space-y-3 hidden">
+        <div id="tf-container" class="flex flex-col gap-2.5 hidden">
           <!-- Injected by JS -->
         </div>
 
         <!-- Feedback Banner -->
-        <div id="feedback-banner" class="hidden mt-5 p-4 rounded-2xl border text-sm font-semibold flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5">
-            <i id="feedback-icon" class="fa-solid fa-circle-check text-lg" aria-hidden="true"></i>
-            <span id="feedback-text">Chính xác!</span>
+        <div id="feedback-banner" class="hidden mt-6 px-4 py-3 rounded-xl border text-sm font-medium flex items-center gap-2.5">
+          <span id="feedback-icon" class="w-4 h-4 shrink-0 flex items-center justify-center" aria-hidden="true"></span>
+          <span id="feedback-text">Chính xác!</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-7 flex items-center justify-end gap-3">
+          <button type="button" id="btn-check-tf" onclick="checkTF()" class="btn-primary hidden rounded-full py-2.5 px-6 text-sm font-semibold cursor-pointer">
+            Kiểm tra đáp án
+          </button>
+          <button type="button" id="btn-next" onclick="nextQuestion()" class="btn-primary hidden rounded-full py-2.5 px-6 text-sm font-semibold flex items-center gap-2 cursor-pointer">
+            <span id="btn-next-label">Câu tiếp theo</span>
+            <svg class="btn-arrow w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== RESULT SCREEN ==================== -->
+    <section id="screen-result" class="hidden w-full max-w-xl mx-auto animate-fade-in">
+      <div class="paper-card rounded-2xl p-7 sm:p-10 text-center">
+        <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)] mb-3">
+          Hoàn thành phiên ôn tập
+        </p>
+        <div id="res-accuracy" class="font-serif text-6xl sm:text-7xl font-medium tracking-tight text-[var(--ink)] tabular-nums leading-none">
+          0%
+        </div>
+        <p id="result-subtitle" class="text-sm sm:text-[15px] text-[var(--ink-secondary)] mt-4 max-w-sm mx-auto leading-relaxed">
+          Bạn đã hoàn thành toàn bộ câu hỏi trong phiên này.
+        </p>
+
+        <!-- Hairline 3-column Metric Strip -->
+        <div class="grid grid-cols-3 divide-x divide-[var(--border)] border-y border-[var(--border)] py-5 my-8">
+          <div class="px-2">
+            <div class="font-serif text-2xl sm:text-3xl font-medium text-[var(--ink)] tabular-nums" id="res-score">0</div>
+            <div class="text-xs text-[var(--ink-muted)] mt-1">Tổng điểm</div>
+          </div>
+          <div class="px-2">
+            <div class="font-serif text-2xl sm:text-3xl font-medium text-[var(--ink)] tabular-nums" id="res-correct">0/0</div>
+            <div class="text-xs text-[var(--ink-muted)] mt-1">Số câu đúng</div>
+          </div>
+          <div class="px-2">
+            <div class="font-serif text-2xl sm:text-3xl font-medium text-[var(--ink)] tabular-nums" id="res-streak">0</div>
+            <div class="text-xs text-[var(--ink-muted)] mt-1">Chuỗi cao nhất</div>
           </div>
         </div>
 
         <!-- Action Buttons -->
-        <div class="mt-6 flex items-center justify-end gap-3">
-          <button id="btn-check-tf" onclick="checkTF()" class="cream-btn-matcha hidden px-6 py-3 rounded-2xl font-display font-extrabold text-sm sm:text-base cursor-pointer">
-            <i class="fa-solid fa-check mr-1.5" aria-hidden="true"></i>Kiểm tra đáp án
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+          <button type="button" id="btn-retry-wrong" onclick="retryWrong()" class="btn-err-soft w-full sm:w-auto rounded-full py-2.5 px-5 text-sm font-semibold cursor-pointer">
+            Ôn lại câu sai (<span id="res-wrong-count" class="tabular-nums">0</span>)
           </button>
-          <button id="btn-next" onclick="nextQuestion()" class="cream-btn-primary hidden px-6 py-3 rounded-2xl font-display font-extrabold text-sm sm:text-base flex items-center gap-2 cursor-pointer">
-            <span id="btn-next-label">Câu tiếp theo</span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          <button type="button" onclick="startQuiz()" class="btn-primary w-full sm:w-auto rounded-full py-2.5 px-6 text-sm font-semibold cursor-pointer">
+            Làm lại
           </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== RESULT SCREEN ==================== -->
-    <section id="screen-result" class="hidden animate-fade-in">
-      <div class="cream-card rounded-[28px] p-6 sm:p-9 text-center">
-        <div id="result-emoji" class="inline-flex w-20 h-20 rounded-3xl bg-honey-100 dark:bg-honey-700/35 border-2 border-honey-200 dark:border-honey-600/50 items-center justify-center text-4xl mb-4 shadow-sm">🏆</div>
-        <h2 class="font-display text-2xl sm:text-3xl font-black text-cocoa-700 dark:text-cream-50">Hoàn thành ôn tập!</h2>
-        <p id="result-subtitle" class="text-sm sm:text-base text-cocoa-500 dark:text-cocoa-200 mt-1.5 mb-7 max-w-md mx-auto">
-          Bạn đã làm rất tốt, hãy tiếp tục phát huy nhé!
-        </p>
-
-        <!-- Stats Grid -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-          <div class="p-4 rounded-2xl bg-caramel-50 dark:bg-caramel-700/25 border border-caramel-200 dark:border-caramel-600/40">
-            <div class="font-display text-2xl sm:text-3xl font-black text-caramel-700 dark:text-caramel-300" id="res-score">0</div>
-            <div class="text-xs font-semibold text-cocoa-500 dark:text-cocoa-200 mt-1">Tổng điểm</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-cream-100 dark:bg-cocoa-900/60 border border-cream-300 dark:border-cocoa-600/60">
-            <div class="font-display text-2xl sm:text-3xl font-black text-cocoa-700 dark:text-cream-100" id="res-accuracy">0%</div>
-            <div class="text-xs font-semibold text-cocoa-500 dark:text-cocoa-200 mt-1">Chính xác</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-matcha-50 dark:bg-matcha-800/40 border border-matcha-200 dark:border-matcha-600/40">
-            <div class="font-display text-2xl sm:text-3xl font-black text-matcha-700 dark:text-matcha-200" id="res-correct">0/0</div>
-            <div class="text-xs font-semibold text-cocoa-500 dark:text-cocoa-200 mt-1">Số câu đúng</div>
-          </div>
-          <div class="p-4 rounded-2xl bg-honey-50 dark:bg-honey-700/30 border border-honey-200 dark:border-honey-600/40">
-            <div class="font-display text-2xl sm:text-3xl font-black text-honey-700 dark:text-honey-200" id="res-streak">0</div>
-            <div class="text-xs font-semibold text-cocoa-500 dark:text-cocoa-200 mt-1">Streak cao nhất</div>
-          </div>
-        </div>
-
-        <!-- Buttons -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <button id="btn-retry-wrong" onclick="retryWrong()" class="cream-btn-berry w-full sm:w-auto px-6 py-3.5 rounded-2xl font-display font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
-            Ôn lại các câu sai (<span id="res-wrong-count">0</span>)
-          </button>
-          <button onclick="startQuiz()" class="cream-btn-primary w-full sm:w-auto px-6 py-3.5 rounded-2xl font-display font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
-            Chơi lại
-          </button>
-          <button onclick="goHome()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl font-display font-extrabold text-sm sm:text-base bg-cream-200 dark:bg-cocoa-700 border border-cream-300 dark:border-cocoa-600 text-cocoa-700 dark:text-cream-100 hover:bg-cream-300/70 dark:hover:bg-cocoa-600 transition-colors flex items-center justify-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-house" aria-hidden="true"></i>
-            Về trang chủ
+          <button type="button" onclick="goHome()" class="btn-secondary w-full sm:w-auto rounded-full py-2.5 px-5 text-sm font-medium cursor-pointer">
+            Về mục lục
           </button>
         </div>
       </div>
@@ -555,8 +624,9 @@
 
   </main>
 
-  <footer class="relative z-10 py-5 text-center text-xs text-cocoa-400 dark:text-cocoa-300 font-medium">
-    Tin học 11 – Kết nối tri thức với cuộc sống • Đề cương cuối HK1
+  <footer class="w-full max-w-5xl mx-auto px-5 sm:px-8 py-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[var(--ink-muted)]">
+    <span>Tin học 11 · Kết nối tri thức với cuộc sống</span>
+    <span class="font-mono text-[11px]">Đề cương cuối học kì I</span>
   </footer>
 
   <!-- ==================== DATA & LOGIC ==================== -->
@@ -673,71 +743,71 @@
         lesson: 10, type: 'tf',
         q: 'Bài 10 - Câu 1: Hình bên dưới là bảng điểm môn Toán của lớp 11A học kì I. Hãy xác định Đúng/Sai cho các nhận định sau:',
         extraHtml: `
-          <div class="rounded-2xl border border-cream-300 dark:border-cocoa-600 overflow-hidden shadow-sm">
-            <div class="px-3.5 py-2 bg-cream-200 dark:bg-cocoa-800 border-b border-cream-300 dark:border-cocoa-600 text-xs font-bold text-caramel-700 dark:text-caramel-200 flex items-center gap-1.5">
-              <i class="fa-solid fa-table" aria-hidden="true"></i> Bảng điểm môn Toán lớp 11A – Học kì I
+          <div class="rounded-xl border border-[var(--border)] overflow-hidden bg-[var(--surface)]">
+            <div class="px-4 py-2 bg-[var(--surface-subtle)] border-b border-[var(--border)] text-xs font-medium text-[var(--ink-secondary)]">
+              Bảng điểm môn Toán lớp 11A – Học kì I
             </div>
             <div class="overflow-x-auto">
-              <table class="w-full text-xs sm:text-sm text-center border-collapse">
-                <thead class="bg-cocoa-700 dark:bg-cocoa-900 text-cream-50">
+              <table class="w-full text-xs sm:text-[13px] text-center border-collapse tabular-nums">
+                <thead class="bg-[var(--surface-subtle)] text-[var(--ink)]">
                   <tr>
-                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">STT</th>
-                    <th class="px-3 py-2 border border-cocoa-600/60 text-left whitespace-nowrap">Họ và tên</th>
-                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap" colspan="4">ĐĐG thường xuyên</th>
-                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">ĐĐG giữa kì</th>
-                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">ĐĐG cuối kì</th>
+                    <th class="px-3 py-2 border-b border-r border-[var(--border)] font-semibold whitespace-nowrap">STT</th>
+                    <th class="px-3 py-2 border-b border-r border-[var(--border)] text-left font-semibold whitespace-nowrap">Họ và tên</th>
+                    <th class="px-3 py-2 border-b border-r border-[var(--border)] font-semibold whitespace-nowrap" colspan="4">ĐĐG thường xuyên</th>
+                    <th class="px-3 py-2 border-b border-r border-[var(--border)] font-semibold whitespace-nowrap">ĐĐG giữa kì</th>
+                    <th class="px-3 py-2 border-b border-[var(--border)] font-semibold whitespace-nowrap">ĐĐG cuối kì</th>
                   </tr>
                 </thead>
-                <tbody class="bg-cream-50 dark:bg-cocoa-800/80 text-cocoa-700 dark:text-cream-100">
-                  <tr class="hover:bg-caramel-50/70 dark:hover:bg-cocoa-700/60">
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-medium">1</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap font-medium">Dương Hồng Anh</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">8</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">7</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600"></td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">7</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">9</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">8</td>
+                <tbody class="text-[var(--ink)]">
+                  <tr>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">1</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] text-left whitespace-nowrap font-medium">Dương Hồng Anh</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">8</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">7</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]"></td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">7</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] font-semibold">9</td>
+                    <td class="px-3 py-2 border-b border-[var(--border)] font-semibold">8</td>
                   </tr>
-                  <tr class="bg-cream-100/80 dark:bg-cocoa-900/40 hover:bg-caramel-50/70 dark:hover:bg-cocoa-700/60">
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-medium">2</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap font-medium">Lương Việt Anh</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600"></td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">5</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">6</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">5</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">5</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">5</td>
+                  <tr class="bg-[var(--surface-subtle)]/50">
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">2</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] text-left whitespace-nowrap font-medium">Lương Việt Anh</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]"></td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">5</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">6</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">5</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] font-semibold">5</td>
+                    <td class="px-3 py-2 border-b border-[var(--border)] font-semibold">5</td>
                   </tr>
-                  <tr class="hover:bg-caramel-50/70 dark:hover:bg-cocoa-700/60">
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-medium">3</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap font-medium">Nguyễn Kì Duyên</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">7</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600"></td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">8</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">0</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">10</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">9</td>
+                  <tr>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">3</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] text-left whitespace-nowrap font-medium">Nguyễn Kì Duyên</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">7</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]"></td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">8</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">0</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] font-semibold">10</td>
+                    <td class="px-3 py-2 border-b border-[var(--border)] font-semibold">9</td>
                   </tr>
-                  <tr class="bg-cream-100/80 dark:bg-cocoa-900/40 hover:bg-caramel-50/70 dark:hover:bg-cocoa-700/60">
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-medium">4</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap font-medium">Bùi Quý Dương</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">5</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">7</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600"></td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">7</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">6</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">6</td>
+                  <tr class="bg-[var(--surface-subtle)]/50">
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">4</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] text-left whitespace-nowrap font-medium">Bùi Quý Dương</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">5</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">7</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]"></td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">7</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] font-semibold">6</td>
+                    <td class="px-3 py-2 border-b border-[var(--border)] font-semibold">6</td>
                   </tr>
-                  <tr class="hover:bg-caramel-50/70 dark:hover:bg-cocoa-700/60">
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-medium">5</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap font-medium">Đỗ Hồng Dương</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600"></td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">7</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">8</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">6</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">6</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">7</td>
+                  <tr>
+                    <td class="px-3 py-2 border-r border-[var(--border)]">5</td>
+                    <td class="px-3 py-2 border-r border-[var(--border)] text-left whitespace-nowrap font-medium">Đỗ Hồng Dương</td>
+                    <td class="px-3 py-2 border-r border-[var(--border)]"></td>
+                    <td class="px-3 py-2 border-r border-[var(--border)]">7</td>
+                    <td class="px-3 py-2 border-r border-[var(--border)]">8</td>
+                    <td class="px-3 py-2 border-r border-[var(--border)]">6</td>
+                    <td class="px-3 py-2 border-r border-[var(--border)] font-semibold">6</td>
+                    <td class="px-3 py-2 font-semibold">7</td>
                   </tr>
                 </tbody>
               </table>
@@ -765,32 +835,32 @@
         lesson: 11, type: 'tf',
         q: 'Bài 11 - Câu 1: Học sinh Nguyễn Kì Duyên có điểm cuối kì là 9 trong bảng điểm môn Toán, nhưng trong bảng điểm lớp học bên dưới lại ghi là 8. Hãy xác định các phát biểu đúng về yêu cầu đảm bảo tính nhất quán dữ liệu:',
         extraHtml: `
-          <div class="rounded-2xl border border-cream-300 dark:border-cocoa-600 overflow-hidden shadow-sm">
-            <div class="px-3.5 py-2 bg-cream-200 dark:bg-cocoa-800 border-b border-cream-300 dark:border-cocoa-600 text-xs font-bold text-caramel-700 dark:text-caramel-200 flex items-center gap-1.5">
-              <i class="fa-solid fa-table" aria-hidden="true"></i> Bảng điểm lớp học (ghi chép thủ công)
+          <div class="rounded-xl border border-[var(--border)] overflow-hidden bg-[var(--surface)]">
+            <div class="px-4 py-2 bg-[var(--surface-subtle)] border-b border-[var(--border)] text-xs font-medium text-[var(--ink-secondary)]">
+              Bảng điểm lớp học (ghi chép thủ công)
             </div>
             <div class="overflow-x-auto">
-              <table class="w-full text-xs sm:text-sm text-center border-collapse">
-                <thead class="bg-cocoa-700 dark:bg-cocoa-900 text-cream-50">
+              <table class="w-full text-xs sm:text-[13px] text-center border-collapse tabular-nums">
+                <thead class="bg-[var(--surface-subtle)] text-[var(--ink)]">
                   <tr>
-                    <th class="px-3 py-2 border border-cocoa-600/60 text-left whitespace-nowrap">Họ và tên</th>
-                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">Điểm 15 phút</th>
-                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">Điểm 45 Phút</th>
-                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">Điểm cuối kỳ</th>
+                    <th class="px-3 py-2 border-b border-r border-[var(--border)] text-left font-semibold whitespace-nowrap">Họ và tên</th>
+                    <th class="px-3 py-2 border-b border-r border-[var(--border)] font-semibold whitespace-nowrap">Điểm 15 phút</th>
+                    <th class="px-3 py-2 border-b border-r border-[var(--border)] font-semibold whitespace-nowrap">Điểm 45 Phút</th>
+                    <th class="px-3 py-2 border-b border-[var(--border)] font-semibold whitespace-nowrap">Điểm cuối kỳ</th>
                   </tr>
                 </thead>
-                <tbody class="bg-cream-50 dark:bg-cocoa-800/80 text-cocoa-700 dark:text-cream-100">
+                <tbody class="text-[var(--ink)]">
                   <tr>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap font-medium">Nguyễn Kì Duyên</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">6</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">8</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-bold text-berry-600 dark:text-berry-400">8</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] text-left whitespace-nowrap font-medium">Nguyễn Kì Duyên</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">6</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">8</td>
+                    <td class="px-3 py-2 border-b border-[var(--border)] font-semibold text-[var(--err-ink)] bg-[var(--err-bg)]">8</td>
                   </tr>
-                  <tr class="bg-cream-100/80 dark:bg-cocoa-900/40">
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap font-medium">Nguyễn Văn Ba</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">9</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">8</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">7</td>
+                  <tr class="bg-[var(--surface-subtle)]/50">
+                    <td class="px-3 py-2 border-r border-[var(--border)] text-left whitespace-nowrap font-medium">Nguyễn Văn Ba</td>
+                    <td class="px-3 py-2 border-r border-[var(--border)]">9</td>
+                    <td class="px-3 py-2 border-r border-[var(--border)]">8</td>
+                    <td class="px-3 py-2">7</td>
                   </tr>
                 </tbody>
               </table>
@@ -808,23 +878,23 @@
         lesson: 11, type: 'tf',
         q: 'Bài 11 - Câu 3: Quan sát bảng mô tả dữ liệu điểm theo hai cách ghi dưới đây và chọn Đúng/Sai cho các ý về tính cấu trúc và không dư thừa trong CSDL:',
         extraHtml: `
-          <div class="rounded-2xl border border-cream-300 dark:border-cocoa-600 overflow-hidden shadow-sm">
+          <div class="rounded-xl border border-[var(--border)] overflow-hidden bg-[var(--surface)]">
             <div class="overflow-x-auto">
-              <table class="w-full text-xs sm:text-sm text-left border-collapse">
-                <thead class="bg-cocoa-700 dark:bg-cocoa-900 text-cream-50">
+              <table class="w-full text-xs sm:text-[13px] text-left border-collapse">
+                <thead class="bg-[var(--surface-subtle)] text-[var(--ink)]">
                   <tr>
-                    <th class="px-3.5 py-2 border border-cocoa-600/60 whitespace-nowrap">Cách ghi dữ liệu</th>
-                    <th class="px-3.5 py-2 border border-cocoa-600/60">Ví dụ</th>
+                    <th class="px-4 py-2 border-b border-r border-[var(--border)] font-semibold whitespace-nowrap">Cách ghi dữ liệu</th>
+                    <th class="px-4 py-2 border-b border-[var(--border)] font-semibold">Ví dụ</th>
                   </tr>
                 </thead>
-                <tbody class="bg-cream-50 dark:bg-cocoa-800/80 text-cocoa-700 dark:text-cream-100">
+                <tbody class="text-[var(--ink)]">
                   <tr>
-                    <td class="px-3.5 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold whitespace-nowrap text-berry-600 dark:text-berry-400">Không có cấu trúc</td>
-                    <td class="px-3.5 py-2 border border-cream-300 dark:border-cocoa-600">Nguyễn Kì Duyên: 7 điểm TX, 8 điểm GK, 9 điểm CK</td>
+                    <td class="px-4 py-2.5 border-b border-r border-[var(--border)] font-semibold whitespace-nowrap text-[var(--err-ink)]">Không có cấu trúc</td>
+                    <td class="px-4 py-2.5 border-b border-[var(--border)]">Nguyễn Kì Duyên: 7 điểm TX, 8 điểm GK, 9 điểm CK</td>
                   </tr>
-                  <tr class="bg-cream-100/80 dark:bg-cocoa-900/40">
-                    <td class="px-3.5 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold whitespace-nowrap text-matcha-600 dark:text-matcha-400">Có cấu trúc</td>
-                    <td class="px-3.5 py-2 border border-cream-300 dark:border-cocoa-600 font-mono">Nguyễn Kì Duyên, 7, 8, 9</td>
+                  <tr class="bg-[var(--surface-subtle)]/50">
+                    <td class="px-4 py-2.5 border-r border-[var(--border)] font-semibold whitespace-nowrap text-[var(--ok-ink)]">Có cấu trúc</td>
+                    <td class="px-4 py-2.5 font-mono">Nguyễn Kì Duyên, 7, 8, 9</td>
                   </tr>
                 </tbody>
               </table>
@@ -873,27 +943,27 @@
         q: 'Bài 13 - Câu 1: Một trung tâm âm nhạc lưu trữ thông tin theo mô hình quan hệ gồm 3 bảng dưới đây. Hãy xác định Đúng/Sai:',
         extraHtml: `
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div class="rounded-xl border border-cream-300 dark:border-cocoa-600 overflow-hidden shadow-sm">
-              <div class="px-3 py-1.5 bg-caramel-600 text-cream-50 text-xs font-bold text-center">BẢNG BẢN NHẠC</div>
-              <div class="bg-cream-50 dark:bg-cocoa-800/80 divide-y divide-cream-200 dark:divide-cocoa-700 text-xs font-mono text-center text-cocoa-700 dark:text-cream-100">
-                <div class="py-1.5 px-2 font-semibold text-caramel-700 dark:text-caramel-300">MaBanNhac</div>
-                <div class="py-1.5 px-2">TenBanNhac</div>
-                <div class="py-1.5 px-2">MaCaSi</div>
+            <div class="rounded-xl border border-[var(--border)] border-l-2 border-l-[var(--accent-warm)] overflow-hidden bg-[var(--surface)]">
+              <div class="px-3 py-2 bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[11px] font-semibold tracking-wide uppercase text-[var(--ink)]">Bảng Bản nhạc</div>
+              <div class="divide-y divide-[var(--border)] text-xs font-mono text-[var(--ink-secondary)]">
+                <div class="py-1.5 px-3 font-medium text-[var(--ink)]">MaBanNhac</div>
+                <div class="py-1.5 px-3">TenBanNhac</div>
+                <div class="py-1.5 px-3">MaCaSi</div>
               </div>
             </div>
-            <div class="rounded-xl border border-cream-300 dark:border-cocoa-600 overflow-hidden shadow-sm">
-              <div class="px-3 py-1.5 bg-matcha-600 text-cream-50 text-xs font-bold text-center">BẢNG BẢN THU</div>
-              <div class="bg-cream-50 dark:bg-cocoa-800/80 divide-y divide-cream-200 dark:divide-cocoa-700 text-xs font-mono text-center text-cocoa-700 dark:text-cream-100">
-                <div class="py-1.5 px-2 font-semibold text-matcha-700 dark:text-matcha-300">MaBanThu</div>
-                <div class="py-1.5 px-2">TenBanThu</div>
-                <div class="py-1.5 px-2">NgayThu</div>
+            <div class="rounded-xl border border-[var(--border)] border-l-2 border-l-[var(--ok-badge)] overflow-hidden bg-[var(--surface)]">
+              <div class="px-3 py-2 bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[11px] font-semibold tracking-wide uppercase text-[var(--ink)]">Bảng Bản thu</div>
+              <div class="divide-y divide-[var(--border)] text-xs font-mono text-[var(--ink-secondary)]">
+                <div class="py-1.5 px-3 font-medium text-[var(--ink)]">MaBanThu</div>
+                <div class="py-1.5 px-3">TenBanThu</div>
+                <div class="py-1.5 px-3">NgayThu</div>
               </div>
             </div>
-            <div class="rounded-xl border border-cream-300 dark:border-cocoa-600 overflow-hidden shadow-sm">
-              <div class="px-3 py-1.5 bg-honey-600 text-cream-50 text-xs font-bold text-center">BẢNG CA SĨ</div>
-              <div class="bg-cream-50 dark:bg-cocoa-800/80 divide-y divide-cream-200 dark:divide-cocoa-700 text-xs font-mono text-center text-cocoa-700 dark:text-cream-100">
-                <div class="py-1.5 px-2 font-semibold text-honey-700 dark:text-honey-300">MaCaSi</div>
-                <div class="py-1.5 px-2">TenCaSi</div>
+            <div class="rounded-xl border border-[var(--border)] border-l-2 border-l-[var(--border-strong)] overflow-hidden bg-[var(--surface)]">
+              <div class="px-3 py-2 bg-[var(--surface-subtle)] border-b border-[var(--border)] text-[11px] font-semibold tracking-wide uppercase text-[var(--ink)]">Bảng Ca sĩ</div>
+              <div class="divide-y divide-[var(--border)] text-xs font-mono text-[var(--ink-secondary)]">
+                <div class="py-1.5 px-3 font-medium text-[var(--ink)]">MaCaSi</div>
+                <div class="py-1.5 px-3">TenCaSi</div>
               </div>
             </div>
           </div>
@@ -909,54 +979,54 @@
         lesson: 13, type: 'tf',
         q: 'Bài 13 - Câu 2: Đọc kỹ bảng CSDL điểm thi tiếng Anh dưới đây và xác định các nhận định về kiểu dữ liệu và cách tổ chức trường:',
         extraHtml: `
-          <div class="rounded-2xl border border-cream-300 dark:border-cocoa-600 overflow-hidden shadow-sm">
-            <div class="px-3.5 py-2 bg-cream-200 dark:bg-cocoa-800 border-b border-cream-300 dark:border-cocoa-600 text-xs font-bold text-caramel-700 dark:text-caramel-200 flex items-center gap-1.5">
-              <i class="fa-solid fa-table" aria-hidden="true"></i> CSDL điểm thi tiếng Anh
+          <div class="rounded-xl border border-[var(--border)] overflow-hidden bg-[var(--surface)]">
+            <div class="px-4 py-2 bg-[var(--surface-subtle)] border-b border-[var(--border)] text-xs font-medium text-[var(--ink-secondary)]">
+              CSDL điểm thi tiếng Anh
             </div>
             <div class="overflow-x-auto">
-              <table class="w-full text-xs sm:text-sm text-center border-collapse">
-                <thead class="bg-cocoa-700 dark:bg-cocoa-900 text-cream-50">
+              <table class="w-full text-xs sm:text-[13px] text-center border-collapse tabular-nums">
+                <thead class="bg-[var(--surface-subtle)] text-[var(--ink)]">
                   <tr>
-                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">SBD</th>
-                    <th class="px-3 py-2 border border-cocoa-600/60 text-left whitespace-nowrap">Họ và tên</th>
-                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">Giới tính</th>
-                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">Ngày sinh</th>
-                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">Điểm</th>
-                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">Mã kỳ thi</th>
+                    <th class="px-3 py-2 border-b border-r border-[var(--border)] font-semibold whitespace-nowrap">SBD</th>
+                    <th class="px-3 py-2 border-b border-r border-[var(--border)] text-left font-semibold whitespace-nowrap">Họ và tên</th>
+                    <th class="px-3 py-2 border-b border-r border-[var(--border)] font-semibold whitespace-nowrap">Giới tính</th>
+                    <th class="px-3 py-2 border-b border-r border-[var(--border)] font-semibold whitespace-nowrap">Ngày sinh</th>
+                    <th class="px-3 py-2 border-b border-r border-[var(--border)] font-semibold whitespace-nowrap">Điểm</th>
+                    <th class="px-3 py-2 border-b border-[var(--border)] font-semibold whitespace-nowrap">Mã kỳ thi</th>
                   </tr>
                 </thead>
-                <tbody class="bg-cream-50 dark:bg-cocoa-800/80 text-cocoa-700 dark:text-cream-100">
+                <tbody class="text-[var(--ink)]">
                   <tr>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">1</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap">Phan Việt An</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">Nam</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 whitespace-nowrap">17/10/2005</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">6,25</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-mono">A1001</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] font-medium">1</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] text-left whitespace-nowrap">Phan Việt An</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">Nam</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] whitespace-nowrap">17/10/2005</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] font-semibold">6,25</td>
+                    <td class="px-3 py-2 border-b border-[var(--border)] font-mono">A1001</td>
                   </tr>
-                  <tr class="bg-cream-100/80 dark:bg-cocoa-900/40">
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">2</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap">Trần Duy Anh</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">Nam</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 whitespace-nowrap">11/09/2004</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">8,00</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-mono">A1001</td>
+                  <tr class="bg-[var(--surface-subtle)]/50">
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] font-medium">2</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] text-left whitespace-nowrap">Trần Duy Anh</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">Nam</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] whitespace-nowrap">11/09/2004</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] font-semibold">8,00</td>
+                    <td class="px-3 py-2 border-b border-[var(--border)] font-mono">A1001</td>
                   </tr>
                   <tr>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">4</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap">Bùi Thị Hương</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">Nữ</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 whitespace-nowrap">20/03/2006</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">9,50</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-mono">A1001</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] font-medium">4</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] text-left whitespace-nowrap">Bùi Thị Hương</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)]">Nữ</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] whitespace-nowrap">20/03/2006</td>
+                    <td class="px-3 py-2 border-b border-r border-[var(--border)] font-semibold">9,50</td>
+                    <td class="px-3 py-2 border-b border-[var(--border)] font-mono">A1001</td>
                   </tr>
-                  <tr class="bg-cream-100/80 dark:bg-cocoa-900/40">
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">5</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap">Đỗ Hồng Hoa</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">Nữ</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 whitespace-nowrap">15/09/2005</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">7,75</td>
-                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-mono">A1001</td>
+                  <tr class="bg-[var(--surface-subtle)]/50">
+                    <td class="px-3 py-2 border-r border-[var(--border)] font-medium">5</td>
+                    <td class="px-3 py-2 border-r border-[var(--border)] text-left whitespace-nowrap">Đỗ Hồng Hoa</td>
+                    <td class="px-3 py-2 border-r border-[var(--border)]">Nữ</td>
+                    <td class="px-3 py-2 border-r border-[var(--border)] whitespace-nowrap">15/09/2005</td>
+                    <td class="px-3 py-2 border-r border-[var(--border)] font-semibold">7,75</td>
+                    <td class="px-3 py-2 font-mono">A1001</td>
                   </tr>
                 </tbody>
               </table>
@@ -974,15 +1044,15 @@
         lesson: 13, type: 'tf',
         q: 'Bài 13 - Câu 4: Xét cơ sở dữ liệu gồm ba bảng dưới đây. Hãy xác định Đúng/Sai về khoá chính và khoá ngoài:',
         extraHtml: `
-          <div class="rounded-2xl border border-cream-300 dark:border-cocoa-600 bg-cream-100/90 dark:bg-cocoa-900/60 p-3.5 space-y-2 text-xs sm:text-sm font-mono text-cocoa-700 dark:text-cream-100">
-            <div class="px-3 py-2 rounded-xl bg-cream-50 dark:bg-cocoa-800 border border-cream-300 dark:border-cocoa-600">
-              <span class="font-bold text-caramel-700 dark:text-caramel-300">Hocsinh</span> (soThe, hoten)
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)]/70 p-3 space-y-2 text-xs sm:text-[13px] font-mono text-[var(--ink-secondary)]">
+            <div class="px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--border)] border-l-2 border-l-[var(--accent-warm)]">
+              <span class="font-semibold text-[var(--ink)]">Hocsinh</span> (soThe, hoten)
             </div>
-            <div class="px-3 py-2 rounded-xl bg-cream-50 dark:bg-cocoa-800 border border-cream-300 dark:border-cocoa-600">
-              <span class="font-bold text-matcha-700 dark:text-matcha-300">Monhoc</span> (maMon, tenMon)
+            <div class="px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--border)] border-l-2 border-l-[var(--ok-badge)]">
+              <span class="font-semibold text-[var(--ink)]">Monhoc</span> (maMon, tenMon)
             </div>
-            <div class="px-3 py-2 rounded-xl bg-cream-50 dark:bg-cocoa-800 border border-cream-300 dark:border-cocoa-600">
-              <span class="font-bold text-honey-700 dark:text-honey-300">Diem</span> (soThe, maMon, nam, hocky, loaidiem, diemSo)
+            <div class="px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--border)] border-l-2 border-l-[var(--border-strong)]">
+              <span class="font-semibold text-[var(--ink)]">Diem</span> (soThe, maMon, nam, hocky, loaidiem, diemSo)
             </div>
           </div>
         `,
@@ -997,12 +1067,12 @@
         lesson: 13, type: 'tf',
         q: 'Bài 13 - Câu 5: Một cơ sở dữ liệu âm nhạc gồm hai bảng dưới đây. Hãy xác định Đúng/Sai về khoá chính và liên kết giữa hai bảng:',
         extraHtml: `
-          <div class="rounded-2xl border border-cream-300 dark:border-cocoa-600 bg-cream-100/90 dark:bg-cocoa-900/60 p-3.5 space-y-2 text-xs sm:text-sm font-mono text-cocoa-700 dark:text-cream-100">
-            <div class="px-3 py-2 rounded-xl bg-cream-50 dark:bg-cocoa-800 border border-cream-300 dark:border-cocoa-600">
-              <span class="font-bold text-caramel-700 dark:text-caramel-300">Nhacsi</span> (Aid, TenNS)
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)]/70 p-3 space-y-2 text-xs sm:text-[13px] font-mono text-[var(--ink-secondary)]">
+            <div class="px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--border)] border-l-2 border-l-[var(--accent-warm)]">
+              <span class="font-semibold text-[var(--ink)]">Nhacsi</span> (Aid, TenNS)
             </div>
-            <div class="px-3 py-2 rounded-xl bg-cream-50 dark:bg-cocoa-800 border border-cream-300 dark:border-cocoa-600">
-              <span class="font-bold text-matcha-700 dark:text-matcha-300">Bannhac</span> (Mid, Aid, TenBN)
+            <div class="px-3 py-2 rounded-lg bg-[var(--surface)] border border-[var(--border)] border-l-2 border-l-[var(--ok-badge)]">
+              <span class="font-semibold text-[var(--ink)]">Bannhac</span> (Mid, Aid, TenBN)
             </div>
           </div>
         `,
@@ -1037,13 +1107,13 @@
         lesson: 14, type: 'tf',
         q: 'Bài 14 - Câu 4: Một học sinh viết truy vấn SQL dưới đây để liên kết bảng bannhac và nhacsi. Hãy xác định các phát biểu Đúng/Sai:',
         extraHtml: `
-          <div class="rounded-2xl overflow-hidden border border-cocoa-600 shadow-sm bg-cocoa-900">
-            <div class="px-3.5 py-2 bg-cocoa-800 border-b border-cocoa-700 text-[11px] font-bold text-cream-200 flex items-center gap-1.5">
-              <i class="fa-solid fa-code text-honey-400" aria-hidden="true"></i> Truy vấn SQL
+          <div class="sql-block rounded-xl overflow-hidden">
+            <div class="sql-block-head px-4 py-2 font-mono text-[11px] tracking-wide">
+              SQL
             </div>
-            <pre class="p-3.5 text-xs sm:text-sm font-mono text-cream-100 overflow-x-auto leading-relaxed"><code><span class="text-caramel-300 font-semibold">SELECT</span> bannhac.TenBN, nhacsi.TenNS
-<span class="text-caramel-300 font-semibold">FROM</span> bannhac
-<span class="text-caramel-300 font-semibold">INNER JOIN</span> nhacsi <span class="text-caramel-300 font-semibold">ON</span> bannhac.Aid = nhacsi.Aid;</code></pre>
+            <pre class="p-4 text-xs sm:text-[13px] font-mono overflow-x-auto leading-relaxed"><code><span class="sql-kw font-medium">SELECT</span> bannhac.TenBN, nhacsi.TenNS
+<span class="sql-kw font-medium">FROM</span> bannhac
+<span class="sql-kw font-medium">INNER JOIN</span> nhacsi <span class="sql-kw font-medium">ON</span> bannhac.Aid = nhacsi.Aid;</code></pre>
           </div>
         `,
         items: [
@@ -1076,9 +1146,12 @@
     };
 
     const LABELS = ['A', 'B', 'C', 'D'];
+    const CHECK_SVG = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+    const CROSS_SVG = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>';
 
     // App State
     let selectedMode = 'all';
+    let selectedLesson = 'all';
     let quizList = [];
     let currentIndex = 0;
     let score = 0;
@@ -1091,31 +1164,50 @@
     let autoNextTimer = null;
 
     // Theme handling
+    function syncThemeButton(isDark) {
+      document.getElementById('theme-icon-moon').classList.toggle('hidden', isDark);
+      document.getElementById('theme-icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('theme-label').textContent = isDark ? 'Sáng' : 'Tối';
+    }
+
     function initTheme() {
       const saved = localStorage.getItem('tin11_theme');
-      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
-        document.getElementById('theme-icon').className = 'fa-solid fa-sun';
-      } else {
-        document.documentElement.classList.remove('dark');
-        document.getElementById('theme-icon').className = 'fa-solid fa-moon';
-      }
+      const isDark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark', isDark);
+      syncThemeButton(isDark);
     }
 
     function toggleDarkMode() {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('tin11_theme', isDark ? 'dark' : 'light');
-      document.getElementById('theme-icon').className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      syncThemeButton(isDark);
     }
 
     // Home Screen Functions
     function selectMode(mode) {
       selectedMode = mode;
-      document.querySelectorAll('.mode-btn').forEach(btn => {
-        if (btn.dataset.mode === mode) {
-          btn.className = 'mode-btn p-3.5 rounded-2xl border-2 border-caramel-500 bg-caramel-50 dark:bg-caramel-700/30 text-cocoa-700 dark:text-cream-50 shadow-[0_6px_16px_-8px_rgba(176,93,53,0.35),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-none text-left transition-all flex items-center gap-3 cursor-pointer';
-        } else {
-          btn.className = 'mode-btn p-3.5 rounded-2xl border-2 border-cream-300 dark:border-cocoa-600/80 bg-cream-100/70 dark:bg-cocoa-900/45 text-cocoa-600 dark:text-cream-200 hover:border-caramel-300 dark:hover:border-caramel-500/70 text-left transition-all flex items-center gap-3 cursor-pointer';
+      document.querySelectorAll('.seg-btn').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      updateHomeCounts();
+    }
+
+    function selectLesson(lesson) {
+      selectedLesson = String(lesson);
+      document.querySelectorAll('.lesson-row').forEach(row => {
+        const active = row.dataset.lesson === selectedLesson;
+        row.classList.toggle('is-active', active);
+        row.setAttribute('aria-pressed', active ? 'true' : 'false');
+        const indicator = row.querySelector('.lesson-indicator');
+        if (indicator) {
+          indicator.classList.toggle('opacity-0', !active);
+        }
+        const numEl = row.querySelector('span.font-mono');
+        if (numEl) {
+          numEl.classList.toggle('text-[var(--accent-warm)]', active);
+          numEl.classList.toggle('text-[var(--ink-muted)]', !active);
         }
       });
       updateHomeCounts();
@@ -1130,16 +1222,21 @@
     }
 
     function updateHomeCounts() {
-      const lesson = document.getElementById('lesson-select').value;
-      const allCount = getFilteredQuestions('all', lesson).length;
-      const mcqCount = getFilteredQuestions('mcq', lesson).length;
-      const tfCount = getFilteredQuestions('tf', lesson).length;
-      const currentCount = getFilteredQuestions(selectedMode, lesson).length;
+      const allCount = getFilteredQuestions('all', selectedLesson).length;
+      const mcqCount = getFilteredQuestions('mcq', selectedLesson).length;
+      const tfCount = getFilteredQuestions('tf', selectedLesson).length;
+      const currentCount = getFilteredQuestions(selectedMode, selectedLesson).length;
 
       document.getElementById('count-all').textContent = `${allCount} câu`;
-      document.getElementById('count-mcq').textContent = `${mcqCount} câu A/B/C/D`;
-      document.getElementById('count-tf').textContent = `${tfCount} câu (${tfCount * 4} ý)`;
+      document.getElementById('count-mcq').textContent = `${mcqCount} câu`;
+      document.getElementById('count-tf').textContent = `${tfCount} câu`;
       document.getElementById('start-count').textContent = currentCount;
+
+      document.querySelectorAll('[data-lesson-count]').forEach(el => {
+        const key = el.dataset.lessonCount;
+        const n = getFilteredQuestions(selectedMode, key).length;
+        el.textContent = `${n} câu`;
+      });
     }
 
     function shuffleArray(arr) {
@@ -1172,8 +1269,7 @@
       if (customList && customList.length > 0) {
         quizList = [...customList];
       } else {
-        const lesson = document.getElementById('lesson-select').value;
-        quizList = getFilteredQuestions(selectedMode, lesson);
+        quizList = getFilteredQuestions(selectedMode, selectedLesson);
       }
 
       if (quizList.length === 0) return;
@@ -1215,16 +1311,9 @@
 
       updateStatsUI();
 
-      // Badges
+      // Metadata line
       document.getElementById('badge-lesson').textContent = LESSON_TITLES[item.lesson] || `Bài ${item.lesson}`;
-      const badgeType = document.getElementById('badge-type');
-      if (item.type === 'mcq') {
-        badgeType.textContent = 'Trắc nghiệm (A/B/C/D)';
-        badgeType.className = 'px-3 py-1 rounded-full text-xs font-bold bg-honey-100 dark:bg-honey-700/40 text-honey-700 dark:text-honey-200 border border-honey-200/80 dark:border-honey-600/40';
-      } else {
-        badgeType.textContent = 'Đúng / Sai (4 ý)';
-        badgeType.className = 'px-3 py-1 rounded-full text-xs font-bold bg-matcha-100 dark:bg-matcha-700/40 text-matcha-700 dark:text-matcha-200 border border-matcha-200/80 dark:border-matcha-600/40';
-      }
+      document.getElementById('badge-type').textContent = item.type === 'mcq' ? 'Trắc nghiệm · A/B/C/D' : 'Đúng / Sai · 4 ý';
 
       // Question text
       document.getElementById('question-text').textContent = item.q;
@@ -1252,13 +1341,15 @@
         mcqEl.classList.remove('hidden');
         mcqEl.innerHTML = item.options.map((opt, idx) => `
           <button
+            type="button"
             id="mcq-opt-${idx}"
             onclick="selectMCQ(${idx})"
-            class="w-full p-4 rounded-2xl border-2 border-cream-300 dark:border-cocoa-600/90 bg-cream-100/75 dark:bg-cocoa-900/50 hover:border-caramel-400 dark:hover:border-caramel-400 hover:bg-caramel-50/80 dark:hover:bg-caramel-700/20 text-left transition-all flex items-start gap-3.5 group cursor-pointer">
-            <span class="w-8 h-8 rounded-xl bg-cream-50 dark:bg-cocoa-800 border border-cream-300 dark:border-cocoa-600 text-cocoa-700 dark:text-cream-100 font-display font-extrabold text-sm flex items-center justify-center shrink-0 group-hover:bg-caramel-500 group-hover:text-cream-50 group-hover:border-caramel-500 transition-colors shadow-sm">
+            class="mcq-option w-full p-4 rounded-xl text-left flex items-start gap-3.5 cursor-pointer">
+            <span class="mcq-key w-7 h-7 rounded-full font-mono text-xs font-medium flex items-center justify-center shrink-0 mt-0.5">
               ${LABELS[idx]}
             </span>
-            <span class="text-sm sm:text-base font-medium text-cocoa-700 dark:text-cream-100 leading-snug pt-0.5">${opt}</span>
+            <span class="flex-1 text-[15px] leading-relaxed">${opt}</span>
+            <span class="mcq-mark w-4 h-4 shrink-0 mt-1 hidden items-center justify-center" aria-hidden="true"></span>
           </button>
         `).join('');
       } else {
@@ -1266,21 +1357,23 @@
         tfEl.classList.remove('hidden');
         tfSelections = item.items.map(() => null);
         tfEl.innerHTML = item.items.map((sub, idx) => `
-          <div id="tf-row-${idx}" class="p-3.5 sm:p-4 rounded-2xl border-2 border-cream-300 dark:border-cocoa-600/90 bg-cream-100/75 dark:bg-cocoa-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
-            <div class="text-sm sm:text-base font-medium text-cocoa-700 dark:text-cream-100 leading-snug flex-1">
-              <span class="font-display font-extrabold text-caramel-600 dark:text-caramel-300 mr-1.5">${LABELS[idx].toLowerCase()})</span>${sub.text}
+          <div id="tf-row-${idx}" class="tf-row p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="text-[15px] leading-relaxed text-[var(--ink)] flex-1">
+              <span class="font-mono text-xs text-[var(--ink-muted)] mr-2">${LABELS[idx].toLowerCase()})</span>${sub.text}
             </div>
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-1.5 shrink-0">
               <button
+                type="button"
                 id="tf-btn-${idx}-true"
                 onclick="selectTF(${idx}, true)"
-                class="flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-cream-300 dark:border-cocoa-600 bg-cream-50 dark:bg-cocoa-800 text-cocoa-700 dark:text-cream-100 font-display font-bold text-sm hover:border-matcha-400 transition-all cursor-pointer">
+                class="tf-btn flex-1 sm:flex-none min-h-[38px] px-4 rounded-lg text-[13px] font-medium cursor-pointer">
                 Đúng
               </button>
               <button
+                type="button"
                 id="tf-btn-${idx}-false"
                 onclick="selectTF(${idx}, false)"
-                class="flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-cream-300 dark:border-cocoa-600 bg-cream-50 dark:bg-cocoa-800 text-cocoa-700 dark:text-cream-100 font-display font-bold text-sm hover:border-berry-400 transition-all cursor-pointer">
+                class="tf-btn flex-1 sm:flex-none min-h-[38px] px-4 rounded-lg text-[13px] font-medium cursor-pointer">
                 Sai
               </button>
             </div>
@@ -1298,18 +1391,37 @@
       const item = quizList[currentIndex];
       const isCorrect = idx === item.answer;
 
-      // Disable all buttons and style them
       item.options.forEach((_, i) => {
         const btn = document.getElementById(`mcq-opt-${i}`);
+        const keyEl = btn.querySelector('.mcq-key');
+        const markEl = btn.querySelector('.mcq-mark');
         btn.disabled = true;
+        btn.classList.remove('cursor-pointer');
+
         if (i === item.answer) {
-          btn.className = 'w-full p-4 rounded-2xl border-2 border-matcha-500 bg-matcha-50 dark:bg-matcha-800/50 text-matcha-800 dark:text-matcha-100 text-left flex items-start gap-3.5 animate-pop';
-          btn.querySelector('span').className = 'w-8 h-8 rounded-xl bg-matcha-500 text-cream-50 font-display font-extrabold text-sm flex items-center justify-center shrink-0';
+          btn.style.backgroundColor = 'var(--ok-bg)';
+          btn.style.borderColor = 'var(--ok-border)';
+          btn.style.color = 'var(--ok-ink)';
+          keyEl.style.backgroundColor = 'var(--ok-badge)';
+          keyEl.style.borderColor = 'var(--ok-badge)';
+          keyEl.style.color = '#FFFDF9';
+          markEl.innerHTML = CHECK_SVG;
+          markEl.style.color = 'var(--ok-badge)';
+          markEl.classList.remove('hidden');
+          markEl.classList.add('flex');
         } else if (i === idx && !isCorrect) {
-          btn.className = 'w-full p-4 rounded-2xl border-2 border-berry-500 bg-berry-50 dark:bg-berry-800/45 text-berry-800 dark:text-berry-100 text-left flex items-start gap-3.5';
-          btn.querySelector('span').className = 'w-8 h-8 rounded-xl bg-berry-500 text-cream-50 font-display font-extrabold text-sm flex items-center justify-center shrink-0';
+          btn.style.backgroundColor = 'var(--err-bg)';
+          btn.style.borderColor = 'var(--err-border)';
+          btn.style.color = 'var(--err-ink)';
+          keyEl.style.backgroundColor = 'var(--err-badge)';
+          keyEl.style.borderColor = 'var(--err-badge)';
+          keyEl.style.color = '#FFFDF9';
+          markEl.innerHTML = CROSS_SVG;
+          markEl.style.color = 'var(--err-badge)';
+          markEl.classList.remove('hidden');
+          markEl.classList.add('flex');
         } else {
-          btn.className = 'w-full p-4 rounded-2xl border-2 border-cream-200 dark:border-cocoa-700 bg-cream-100/40 dark:bg-cocoa-900/25 text-cocoa-400 dark:text-cocoa-400 text-left flex items-start gap-3.5 opacity-60';
+          btn.style.opacity = '0.52';
         }
       });
 
@@ -1318,7 +1430,7 @@
         correctCount++;
         streak++;
         if (streak > maxStreak) maxStreak = streak;
-        showFeedback(true, 'Chính xác! +10 điểm 🎉');
+        showFeedback(true, 'Chính xác. +10 điểm');
         pulseStreak();
         if (document.getElementById('opt-autonext').checked) {
           autoNextTimer = setTimeout(nextQuestion, 850);
@@ -1326,7 +1438,7 @@
       } else {
         streak = 0;
         wrongQuestions.push(item);
-        showFeedback(false, `Chưa đúng! Đáp án đúng là ${LABELS[item.answer]}.`);
+        showFeedback(false, `Chưa đúng. Đáp án đúng là ${LABELS[item.answer]}.`);
       }
 
       document.getElementById('q-score').textContent = score;
@@ -1342,13 +1454,10 @@
       const btnT = document.getElementById(`tf-btn-${idx}-true`);
       const btnF = document.getElementById(`tf-btn-${idx}-false`);
 
-      if (val === true) {
-        btnT.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-caramel-600 bg-caramel-500 text-cream-50 font-display font-bold text-sm shadow-sm transition-all cursor-pointer';
-        btnF.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-cream-300 dark:border-cocoa-600 bg-cream-50 dark:bg-cocoa-800 text-cocoa-700 dark:text-cream-100 font-display font-bold text-sm hover:border-berry-400 transition-all cursor-pointer';
-      } else {
-        btnF.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-caramel-600 bg-caramel-500 text-cream-50 font-display font-bold text-sm shadow-sm transition-all cursor-pointer';
-        btnT.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-cream-300 dark:border-cocoa-600 bg-cream-50 dark:bg-cocoa-800 text-cocoa-700 dark:text-cream-100 font-display font-bold text-sm hover:border-matcha-400 transition-all cursor-pointer';
-      }
+      btnT.classList.toggle('is-selected', val === true);
+      btnF.classList.toggle('is-selected', val === false);
+      btnT.setAttribute('aria-pressed', val === true ? 'true' : 'false');
+      btnF.setAttribute('aria-pressed', val === false ? 'true' : 'false');
     }
 
     function checkTF() {
@@ -1356,7 +1465,7 @@
       const item = quizList[currentIndex];
       const unanswered = tfSelections.some(v => v === null);
       if (unanswered) {
-        showFeedback(false, 'Vui lòng chọn Đúng hoặc Sai cho cả 4 ý trước khi kiểm tra nhé!');
+        showFeedback(false, 'Vui lòng chọn Đúng hoặc Sai cho cả 4 ý trước khi kiểm tra.');
         return;
       }
 
@@ -1373,24 +1482,30 @@
         const btnF = document.getElementById(`tf-btn-${idx}-false`);
         btnT.disabled = true;
         btnF.disabled = true;
+        btnT.classList.remove('cursor-pointer', 'is-selected');
+        btnF.classList.remove('cursor-pointer', 'is-selected');
 
         if (isCorrect) {
-          row.className = 'p-3.5 sm:p-4 rounded-2xl border-2 border-matcha-500 bg-matcha-50 dark:bg-matcha-800/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all';
+          row.style.backgroundColor = 'var(--ok-bg)';
+          row.style.borderColor = 'var(--ok-border)';
         } else {
-          row.className = 'p-3.5 sm:p-4 rounded-2xl border-2 border-berry-500 bg-berry-50 dark:bg-berry-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all';
+          row.style.backgroundColor = 'var(--err-bg)';
+          row.style.borderColor = 'var(--err-border)';
         }
 
-        // Highlight actual correct answer button
-        if (sub.answer === true) {
-          btnT.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-matcha-600 bg-matcha-500 text-cream-50 font-display font-bold text-sm';
-          btnF.className = userVal === false
-            ? 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-berry-500 bg-berry-100 dark:bg-berry-800/60 text-berry-700 dark:text-berry-200 font-display font-bold text-sm line-through'
-            : 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-cream-200 dark:border-cocoa-700 text-cocoa-400 font-display font-bold text-sm opacity-50';
+        const correctBtn = sub.answer === true ? btnT : btnF;
+        const otherBtn = sub.answer === true ? btnF : btnT;
+        correctBtn.style.backgroundColor = 'var(--ok-badge)';
+        correctBtn.style.borderColor = 'var(--ok-badge)';
+        correctBtn.style.color = '#FFFDF9';
+
+        if (!isCorrect) {
+          otherBtn.style.backgroundColor = 'var(--err-bg)';
+          otherBtn.style.borderColor = 'var(--err-border)';
+          otherBtn.style.color = 'var(--err-ink)';
+          otherBtn.style.textDecoration = 'line-through';
         } else {
-          btnF.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-matcha-600 bg-matcha-500 text-cream-50 font-display font-bold text-sm';
-          btnT.className = userVal === true
-            ? 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-berry-500 bg-berry-100 dark:bg-berry-800/60 text-berry-700 dark:text-berry-200 font-display font-bold text-sm line-through'
-            : 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-cream-200 dark:border-cocoa-700 text-cocoa-400 font-display font-bold text-sm opacity-50';
+          otherBtn.style.opacity = '0.45';
         }
       });
 
@@ -1401,7 +1516,7 @@
         correctCount++;
         streak++;
         if (streak > maxStreak) maxStreak = streak;
-        showFeedback(true, 'Xuất sắc! Bạn trả lời đúng cả 4/4 ý (+10 điểm).');
+        showFeedback(true, 'Xuất sắc. Bạn trả lời đúng cả 4/4 ý (+10 điểm).');
         pulseStreak();
         if (document.getElementById('opt-autonext').checked) {
           autoNextTimer = setTimeout(nextQuestion, 1100);
@@ -1411,7 +1526,7 @@
         wrongQuestions.push(item);
         const pts = rightItems * 2;
         score += pts;
-        showFeedback(false, `Bạn đúng ${rightItems}/4 ý (+${pts} điểm). Hãy xem lại các ý màu đỏ nhé!`);
+        showFeedback(false, `Bạn đúng ${rightItems}/4 ý (+${pts} điểm). Xem lại các ý được đánh dấu nhé.`);
       }
 
       document.getElementById('q-score').textContent = score;
@@ -1426,11 +1541,17 @@
       banner.classList.remove('hidden');
       msg.textContent = text;
       if (isSuccess) {
-        banner.className = 'mt-5 p-4 rounded-2xl border-2 border-matcha-400/70 dark:border-matcha-600/70 bg-matcha-50 dark:bg-matcha-800/50 text-matcha-800 dark:text-matcha-100 text-sm font-semibold flex items-center gap-2.5 animate-fade-in';
-        icon.className = 'fa-solid fa-circle-check text-matcha-600 dark:text-matcha-400 text-lg';
+        banner.style.backgroundColor = 'var(--ok-bg)';
+        banner.style.borderColor = 'var(--ok-border)';
+        banner.style.color = 'var(--ok-ink)';
+        icon.innerHTML = CHECK_SVG;
+        icon.style.color = 'var(--ok-badge)';
       } else {
-        banner.className = 'mt-5 p-4 rounded-2xl border-2 border-berry-400/70 dark:border-berry-600/70 bg-berry-50 dark:bg-berry-800/45 text-berry-800 dark:text-berry-100 text-sm font-semibold flex items-center gap-2.5 animate-fade-in';
-        icon.className = 'fa-solid fa-circle-xmark text-berry-600 dark:text-berry-400 text-lg';
+        banner.style.backgroundColor = 'var(--err-bg)';
+        banner.style.borderColor = 'var(--err-border)';
+        banner.style.color = 'var(--err-ink)';
+        icon.innerHTML = CROSS_SVG;
+        icon.style.color = 'var(--err-badge)';
       }
     }
 
@@ -1472,14 +1593,12 @@
       const btnRetryWrong = document.getElementById('btn-retry-wrong');
       if (wrongQuestions.length === 0) {
         btnRetryWrong.classList.add('hidden');
-        document.getElementById('result-emoji').textContent = '🎉';
-        document.getElementById('result-subtitle').textContent = 'Tuyệt đối! Bạn không làm sai câu nào!';
+        document.getElementById('result-subtitle').textContent = 'Tuyệt đối. Bạn không làm sai câu nào trong phiên này.';
       } else {
         btnRetryWrong.classList.remove('hidden');
-        document.getElementById('result-emoji').textContent = accuracy >= 80 ? '🏆' : (accuracy >= 50 ? '💪' : '📚');
         document.getElementById('result-subtitle').textContent = accuracy >= 80
-          ? 'Phong độ rất tốt! Hãy ôn thêm vài câu sai để đạt điểm tối đa.'
-          : 'Cố lên! Bấm "Ôn lại các câu sai" để ghi nhớ chắc hơn nhé.';
+          ? 'Nắm bài rất vững. Thử ôn lại vài câu sai để chắc điểm tối đa.'
+          : 'Mỗi lần xem lại đều giúp nhớ lâu hơn. Bấm ôn lại các câu sai nhé.';
       }
 
       showScreen('screen-result');
