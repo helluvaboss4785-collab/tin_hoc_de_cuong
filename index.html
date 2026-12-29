@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn Tập Tin Học 11 – Cuối HK1 (Kết Nối Tri Thức)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    @keyframes pulsePop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: pulsePop 0.25s ease-out;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950 text-slate-800 dark:text-slate-100 transition-colors duration-300 flex flex-col">
+
+  <!-- Top Navbar -->
+  <header class="w-full max-w-4xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between">
+    <button onclick="goHome()" class="flex items-center gap-2.5 group focus:outline-none">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+        <i class="fa-solid fa-laptop-code text-lg"></i>
+      </div>
+      <div class="text-left">
+        <h1 class="font-bold text-base sm:text-lg leading-tight bg-gradient-to-r from-blue-700 to-purple-700 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent">
+          Tin Học 11 • CK1
+        </h1>
+        <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">Kết nối tri thức với cuộc sống</p>
+      </div>
+    </button>
+
+    <div class="flex items-center gap-2">
+      <!-- Toggle Dark Mode -->
+      <button onclick="toggleDarkMode()" title="Chuyển chế độ Sáng / Tối" class="w-10 h-10 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center text-slate-600 dark:text-amber-400 hover:bg-white dark:hover:bg-slate-800 transition-all">
+        <i id="theme-icon" class="fa-solid fa-moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-4 flex flex-col justify-center">
+
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="screen-home" class="animate-fade-in">
+      <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-3xl shadow-xl shadow-indigo-500/10 border border-white dark:border-slate-800 p-6 sm:p-8">
+        <div class="text-center mb-6">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 mb-3">
+            <i class="fa-solid fa-bolt"></i> Ôn tập nhanh • Bài 9 → Bài 15
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+            Đề Cương Trắc Nghiệm & Đúng/Sai
+          </h2>
+          <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-1.5">
+            Chọn chế độ chơi và bài học bạn muốn luyện tập để bắt đầu ngay.
+          </p>
+        </div>
+
+        <!-- Mode Selection -->
+        <div class="mb-5">
+          <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+            <i class="fa-solid fa-layer-group text-indigo-500 mr-1.5"></i>1. Chế độ chơi
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <button data-mode="all" onclick="selectMode('all')" class="mode-btn p-3 rounded-2xl border-2 text-left transition-all flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-infinity"></i>
+              </div>
+              <div>
+                <div class="font-bold text-sm">Tất cả</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400" id="count-all">84 câu</div>
+              </div>
+            </button>
+            <button data-mode="mcq" onclick="selectMode('mcq')" class="mode-btn p-3 rounded-2xl border-2 text-left transition-all flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-900/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-list-check"></i>
+              </div>
+              <div>
+                <div class="font-bold text-sm">Trắc nghiệm</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400" id="count-mcq">70 câu A/B/C/D</div>
+              </div>
+            </button>
+            <button data-mode="tf" onclick="selectMode('tf')" class="mode-btn p-3 rounded-2xl border-2 text-left transition-all flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-900/60 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check-double"></i>
+              </div>
+              <div>
+                <div class="font-bold text-sm">Đúng / Sai</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400" id="count-tf">14 câu (56 ý)</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Lesson Filter -->
+        <div class="mb-5">
+          <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+            <i class="fa-solid fa-book-open text-purple-500 mr-1.5"></i>2. Lọc theo bài học
+          </label>
+          <select id="lesson-select" onchange="updateHomeCounts()" class="w-full p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 font-medium text-sm focus:outline-none focus:border-indigo-500 transition-colors cursor-pointer">
+            <option value="all">📚 Tất cả các bài (Bài 9 → Bài 15)</option>
+            <option value="9">Bài 9: Giao tiếp an toàn trên Internet</option>
+            <option value="10">Bài 10: Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí</option>
+            <option value="11">Bài 11: Cơ sở dữ liệu</option>
+            <option value="12">Bài 12: Hệ quản trị CSDL và hệ CSDL</option>
+            <option value="13">Bài 13: Cơ sở dữ liệu quan hệ</option>
+            <option value="14">Bài 14: SQL – Ngôn ngữ truy vấn có cấu trúc</option>
+            <option value="15">Bài 15: Bảo mật và an toàn hệ CSDL</option>
+          </select>
+        </div>
+
+        <!-- Options -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
+          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 cursor-pointer select-none hover:border-indigo-300 transition-colors">
+            <div class="flex items-center gap-2.5">
+              <i class="fa-solid fa-shuffle text-indigo-500"></i>
+              <span class="text-sm font-medium">Xáo trộn câu hỏi</span>
+            </div>
+            <input id="opt-shuffle" type="checkbox" checked class="w-5 h-5 accent-indigo-600 rounded cursor-pointer">
+          </label>
+
+          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 cursor-pointer select-none hover:border-indigo-300 transition-colors">
+            <div class="flex items-center gap-2.5">
+              <i class="fa-solid fa-forward-fast text-purple-500"></i>
+              <span class="text-sm font-medium">Tự qua câu khi đúng</span>
+            </div>
+            <input id="opt-autonext" type="checkbox" class="w-5 h-5 accent-purple-600 rounded cursor-pointer">
+          </label>
+        </div>
+
+        <!-- Start Button -->
+        <button onclick="startQuiz()" class="w-full py-4 rounded-2xl font-bold text-base sm:text-lg text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:via-indigo-700 hover:to-purple-700 shadow-lg shadow-indigo-500/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2.5">
+          <i class="fa-solid fa-play"></i>
+          Bắt đầu ôn tập (<span id="start-count">84</span> câu)
+        </button>
+
+        <!-- Shortcut Hint -->
+        <p class="text-center text-xs text-slate-400 dark:text-slate-500 mt-4">
+          <i class="fa-regular fa-keyboard mr-1"></i>
+          Mẹo: Dùng phím <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-mono text-[10px]">A/B/C/D</kbd> hoặc <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-mono text-[10px]">1-4</kbd> để chọn đáp án, <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-mono text-[10px]">Enter</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-mono text-[10px]">Space</kbd> để qua câu.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== QUIZ SCREEN ==================== -->
+    <section id="screen-quiz" class="hidden animate-fade-in">
+      <!-- Stats Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold shadow-sm">
+            Câu <span id="q-current" class="text-indigo-600 dark:text-indigo-400">1</span> / <span id="q-total">10</span>
+          </span>
+          <span id="q-score-badge" class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-bold shadow-sm">
+            <i class="fa-solid fa-star mr-1"></i><span id="q-score">0</span> điểm
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="q-streak-badge" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-bold shadow-sm transition-transform">
+            <i class="fa-solid fa-fire mr-1"></i><span id="q-streak">0</span> streak
+          </span>
+          <button onclick="goHome()" class="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+            <i class="fa-solid fa-xmark mr-1"></i>Thoát
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2.5 bg-slate-200/80 dark:bg-slate-800 rounded-full overflow-hidden mb-4">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 transition-all duration-300 rounded-full" style="width: 0%;"></div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="question-card" class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-3xl shadow-xl shadow-indigo-500/10 border border-white dark:border-slate-800 p-5 sm:p-7">
+        <!-- Badges -->
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span id="badge-lesson" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">
+            Bài 9
+          </span>
+          <span id="badge-type" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">
+            Trắc nghiệm
+          </span>
+        </div>
+
+        <!-- Question Text -->
+        <h3 id="question-text" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed mb-4">
+          Nội dung câu hỏi...
+        </h3>
+
+        <!-- Extra Data / Table / Schema / SQL Container -->
+        <div id="question-extra" class="hidden mb-5 overflow-x-auto">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- MCQ Options Container -->
+        <div id="mcq-container" class="grid grid-cols-1 gap-3 hidden">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- True/False Container -->
+        <div id="tf-container" class="space-y-3 hidden">
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="feedback-banner" class="hidden mt-5 p-4 rounded-2xl border text-sm font-medium flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <i id="feedback-icon" class="fa-solid fa-circle-check text-lg"></i>
+            <span id="feedback-text">Chính xác!</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-6 flex items-center justify-end gap-3">
+          <button id="btn-check-tf" onclick="checkTF()" class="hidden px-6 py-3 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 shadow-md shadow-indigo-500/25 active:scale-[0.98] transition-all">
+            <i class="fa-solid fa-check mr-1.5"></i>Kiểm tra đáp án
+          </button>
+          <button id="btn-next" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-md shadow-blue-500/25 active:scale-[0.98] transition-all flex items-center gap-2">
+            <span id="btn-next-label">Câu tiếp theo</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== RESULT SCREEN ==================== -->
+    <section id="screen-result" class="hidden animate-fade-in">
+      <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-3xl shadow-xl shadow-indigo-500/10 border border-white dark:border-slate-800 p-6 sm:p-8 text-center">
+        <div id="result-emoji" class="text-5xl mb-3">🏆</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Hoàn thành ôn tập!</h2>
+        <p id="result-subtitle" class="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-1 mb-6">
+          Bạn đã làm rất tốt, hãy tiếp tục phát huy nhé!
+        </p>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
+          <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900">
+            <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400" id="res-score">0</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Tổng điểm</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900">
+            <div class="text-2xl font-extrabold text-blue-600 dark:text-blue-400" id="res-accuracy">0%</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Chính xác</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-100 dark:border-emerald-900">
+            <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400" id="res-correct">0/0</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Số câu đúng</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-100 dark:border-amber-900">
+            <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400" id="res-streak">0</div>
+            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Streak cao nhất</div>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button id="btn-retry-wrong" onclick="retryWrong()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 shadow-lg shadow-rose-500/25 transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-rotate-left"></i>
+            Ôn lại các câu sai (<span id="res-wrong-count">0</span>)
+          </button>
+          <button onclick="startQuiz()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-lg shadow-indigo-500/25 transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-arrows-rotate"></i>
+            Chơi lại
+          </button>
+          <button onclick="goHome()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-house"></i>
+            Về trang chủ
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="py-4 text-center text-xs text-slate-400 dark:text-slate-500">
+    Tin học 11 – Kết nối tri thức với cuộc sống • Đề cương cuối HK1
+  </footer>
+
+  <!-- ==================== DATA & LOGIC ==================== -->
+  <script>
+    // Full Question Bank (70 MCQ + 14 True/False = 84 items)
+    const QUESTION_BANK = [
+      // ================= PHẦN 1: TRẮC NGHIỆM (A, B, C, D) =================
+      // --- BÀI 9 ---
+      { lesson: 9, type: 'mcq', q: 'Hãy chậm lại, kiểm tra ngay, ... là 3 nguyên tắc nhận biết và phòng tránh lừa đảo trên không gian số. Điền vào chỗ chấm:', options: ['Dừng lại, không gửi.', 'Làm theo yêu cầu.', 'Thực hiện thanh toán.', 'Tuân thủ pháp luật.'], answer: 0 },
+      { lesson: 9, type: 'mcq', q: 'Bạn nhận được tin nhắn từ một người quen yêu cầu chuyển tiền gấp vì lý do khẩn cấp. Bạn nên làm gì?', options: ['Chuyển tiền ngay để giúp đỡ người quen.', 'Liên hệ ngay với người quen qua phương thức khác để xác minh.', 'Cung cấp thông tin cá nhân để đảm bảo an toàn.', 'Lờ đi tin nhắn vì đó chắc chắn là lừa đảo.'], answer: 1 },
+      { lesson: 9, type: 'mcq', q: 'Một quy tắc quan trọng để phòng tránh lừa đảo trực tuyến là gì?', options: ['Chuyển tiền ngay khi có yêu cầu từ cơ quan pháp luật.', 'Cung cấp thông tin cá nhân cho bất kỳ ai yêu cầu.', 'Dừng lại và kiểm tra kỹ các yêu cầu thanh toán bất thường.', 'Tự động tin tưởng tất cả thông tin nhận được qua email.'], answer: 2 },
+      { lesson: 9, type: 'mcq', q: 'Hành động nào sau đây giúp bảo vệ thông tin cá nhân khi sử dụng mạng xã hội?', options: ['Công khai tất cả thông tin cá nhân trên hồ sơ mạng xã hội.', 'Chia sẻ thông tin đăng nhập với bạn bè thân thiết.', 'Sử dụng mật khẩu mạnh và không chia sẻ mật khẩu với người khác.', 'Sử dụng cùng một mật khẩu cho tất cả tài khoản trực tuyến.'], answer: 2 },
+      { lesson: 9, type: 'mcq', q: 'Khi phát hiện tài khoản mạng xã hội bị xâm nhập, bạn nên làm gì?', options: ['Phớt lờ vì có thể chỉ là lỗi hệ thống.', 'Thay đổi mật khẩu ngay lập tức và thông báo với nhà cung cấp dịch vụ.', 'Chia sẻ thông tin đăng nhập để nhờ bạn bè giúp đỡ.', 'Đăng nhập lại nhiều lần cho đến khi thành công.'], answer: 1 },
+      { lesson: 9, type: 'mcq', q: 'Bạn nhận được email yêu cầu cập nhật thông tin tài khoản từ ngân hàng. Bạn nên làm gì?', options: ['Truy cập đường link trong email và cập nhật ngay lập tức.', 'Bỏ qua email vì có thể là lừa đảo.', 'Liên hệ trực tiếp với ngân hàng để kiểm tra tính xác thực của email.', 'Chia sẻ email với bạn bè để nhờ tư vấn.'], answer: 2 },
+      { lesson: 9, type: 'mcq', q: 'Khi sử dụng Internet, để tránh bị lừa đảo, bạn nên:', options: ['Tin tưởng tất cả các trang web nếu chúng có thiết kế đẹp.', 'Kiểm tra tính xác thực của thông tin trước khi thực hiện các giao dịch trực tuyến.', 'Cung cấp thông tin tài khoản ngân hàng nếu được yêu cầu.', 'Thực hiện thanh toán ngay khi nhận được email yêu cầu.'], answer: 1 },
+      { lesson: 9, type: 'mcq', q: 'Khi nhận được email từ một địa chỉ lạ yêu cầu mở tệp đính kèm, bạn nên làm gì?', options: ['Mở ngay để xem nội dung quan trọng.', 'Chuyển tiếp email cho bạn bè để kiểm tra.', 'Tra cứu thông tin người gửi và chỉ mở nếu thấy đáng tin cậy.', 'Xóa email ngay lập tức để tránh rủi ro.'], answer: 2 },
+      { lesson: 9, type: 'mcq', q: 'Quy tắc nào sau đây giúp tạo ra một môi trường mạng an toàn?', options: ['Tuân thủ pháp luật và tôn trọng quyền lợi hợp pháp của người khác.', 'Chia sẻ mọi thông tin không qua kiểm chứng.', 'Sử dụng ngôn ngữ thô tục để phản hồi.', 'Không cần tuân theo quy tắc vì môi trường mạng là ảo.'], answer: 0 },
+      { lesson: 9, type: 'mcq', q: 'Tại sao bạn không nên chia sẻ mật khẩu với người khác?', options: ['Vì người khác có thể giúp bạn quản lý tài khoản tốt hơn.', 'Mật khẩu là thông tin cá nhân cần được bảo vệ để tránh bị xâm phạm tài khoản.', 'Chia sẻ mật khẩu giúp tăng tính bảo mật.', 'Người khác có thể xử lý tốt các vấn đề tài khoản khi cần.'], answer: 1 },
+
+      // --- BÀI 10 ---
+      { lesson: 10, type: 'mcq', q: 'Mục tiêu chính của việc lưu trữ dữ liệu trong các bài toán quản lý là gì?', options: ['Để bảo mật dữ liệu.', 'Để phân tích dữ liệu.', 'Để cung cấp thông tin cho các hoạt động quản lý.', 'Để tiết kiệm không gian lưu trữ.'], answer: 2 },
+      { lesson: 10, type: 'mcq', q: 'Tại sao cần phải cập nhật dữ liệu thường xuyên trong các bài toán quản lý?', options: ['Để dữ liệu luôn được chính xác và phản ánh đúng tình hình thực tế.', 'Để tăng khả năng bảo mật.', 'Để làm giảm dung lượng dữ liệu lưu trữ.', 'Để tăng tính thẩm mỹ của dữ liệu.'], answer: 0 },
+      { lesson: 10, type: 'mcq', q: 'Truy xuất dữ liệu là gì?', options: ['Là quá trình xóa dữ liệu không còn sử dụng.', 'Là quá trình tìm kiếm, sắp xếp và lọc dữ liệu theo tiêu chí nhất định.', 'Là quá trình sao lưu dữ liệu vào hệ thống đám mây.', 'Là quá trình nhập dữ liệu mới vào hệ thống.'], answer: 1 },
+      { lesson: 10, type: 'mcq', q: 'Việc thu thập dữ liệu tự động tại các siêu thị thông qua đầu đọc mã vạch mang lại lợi ích gì?', options: ['Giảm thời gian thanh toán và tăng hiệu quả bán hàng.', 'Tăng số lượng hàng hóa được bán ra.', 'Giảm chi phí vận chuyển hàng hóa.', 'Giảm dung lượng lưu trữ dữ liệu.'], answer: 0 },
+      { lesson: 10, type: 'mcq', q: 'Lợi ích chính của việc sử dụng công tơ điện tử trong quản lý tiêu thụ điện là gì?', options: ['Giúp giảm bớt nhân viên điện lực.', 'Giảm chi phí sản xuất điện.', 'Cung cấp dữ liệu liên tục giúp phân tích và quản lý hệ thống điện hiệu quả.', 'Tiết kiệm thời gian thu thập dữ liệu bằng tay.'], answer: 2 },
+      { lesson: 10, type: 'mcq', q: 'Những công việc nào sau đây không phải là khai thác thông tin từ dữ liệu đã có?', options: ['Lập bảng xếp hạng học sinh theo điểm số.', 'Thống kê học sinh có kết quả học tập xuất sắc.', 'Nhập điểm mới vào hệ thống.', 'Lọc học sinh đạt từ điểm 8 trở lên.'], answer: 2 },
+      { lesson: 10, type: 'mcq', q: 'Trong các hoạt động quản lý, việc nào dưới đây đòi hỏi phải truy xuất dữ liệu phức tạp?', options: ['Lập bảng điểm cuối học kỳ cho toàn trường.', 'Xóa dữ liệu học sinh đã ra trường.', 'Sửa tên học sinh trong danh sách.', 'Nhập điểm đánh giá thường xuyên cho học sinh.'], answer: 0 },
+      { lesson: 10, type: 'mcq', q: 'Trong quản lý kết quả học tập của học sinh, dữ liệu nào dưới đây cần được lưu trữ?', options: ['Điểm đánh giá thường xuyên và giữa kỳ.', 'Thời gian học sinh đến lớp.', 'Số lượng sách học sinh đã mượn.', 'Thời gian nghỉ của giáo viên.'], answer: 0 },
+      { lesson: 10, type: 'mcq', q: 'Trong hệ thống quản lý kho hàng hiện đại, dữ liệu về số lượng sản phẩm, vị trí lưu trữ và hạn sử dụng được lưu trữ chủ yếu nhằm mục đích gì?', options: ['Bảo mật thông tin về sản phẩm và nhà cung cấp.', 'Tăng cường khả năng quảng bá sản phẩm đến khách hàng.', 'Cung cấp thông tin chính xác và kịp thời cho việc kiểm soát hàng tồn kho và lập kế hoạch mua hàng.', 'Giảm thiểu rủi ro mất mát dữ liệu do sự cố hệ thống.'], answer: 2 },
+      { lesson: 10, type: 'mcq', q: 'Điều gì xảy ra nếu dữ liệu về thông tin cá nhân của học sinh trong hệ thống quản lý trường học không được cập nhật thường xuyên?', options: ['Thông tin liên lạc với phụ huynh có thể bị sai lệch, gây khó khăn trong việc thông báo các vấn đề liên quan đến học sinh.', 'Hệ thống sẽ tự động xóa dữ liệu cũ để giải phóng dung lượng lưu trữ.', 'Học sinh sẽ không thể truy cập vào hệ thống để xem điểm và lịch học.', 'Giáo viên sẽ mất quyền chỉnh sửa thông tin cá nhân của học sinh.'], answer: 0 },
+
+      // --- BÀI 11 ---
+      { lesson: 11, type: 'mcq', q: 'Cơ sở dữ liệu (CSDL) là gì?', options: ['Một tập hợp các bảng tính trong Excel.', 'Một tập hợp các tệp văn bản trong máy tính.', 'Một tập hợp dữ liệu có liên quan, được lưu trữ có tổ chức trên hệ thống máy tính.', 'Một bộ sưu tập hình ảnh và video.'], answer: 2 },
+      { lesson: 11, type: 'mcq', q: 'Khi thiết kế CSDL, việc đảm bảo tính không dư thừa có nghĩa là:', options: ['Giảm thiểu số lượng người dùng truy cập dữ liệu.', 'Hạn chế việc lưu trữ các dữ liệu lặp lại.', 'Tăng cường sự phụ thuộc vào phần mềm.', 'Lưu trữ tất cả dữ liệu ở cùng một nơi.'], answer: 1 },
+      { lesson: 11, type: 'mcq', q: 'Hệ thống nào dưới đây thường sử dụng CSDL để quản lý dữ liệu?', options: ['Quản lý hồ sơ khách hàng của ngân hàng.', 'Viết nhật ký cá nhân.', 'Lưu trữ tài liệu văn bản trên ổ đĩa cứng.', 'Tạo bảng tính đơn giản trong Excel.'], answer: 0 },
+      { lesson: 11, type: 'mcq', q: 'Tính độc lập dữ liệu trong CSDL là gì?', options: ['Khả năng phần mềm không cần cập nhật khi thay đổi dữ liệu.', 'Khả năng dữ liệu không phụ thuộc vào bất kỳ phần mềm nào.', 'Dữ liệu có thể được lưu trữ trên nhiều hệ thống khác nhau.', 'Dữ liệu chỉ có thể được truy cập từ một chương trình duy nhất.'], answer: 0 },
+      { lesson: 11, type: 'mcq', q: 'Đâu là ví dụ về CSDL trong thực tế?', options: ['Một tập hợp các video được lưu trữ trên ổ cứng.', 'Hệ thống quản lý điểm số của học sinh trong trường.', 'Một bảng tính Excel chứa danh sách hàng hóa.', 'Một tài liệu văn bản được lưu trên máy tính.'], answer: 1 },
+      { lesson: 11, type: 'mcq', q: 'Khi cập nhật CSDL, đảm bảo tính toàn vẹn dữ liệu có nghĩa là:', options: ['Các giá trị dữ liệu phải tuân theo các quy tắc nhất định.', 'Dữ liệu không bao giờ được thay đổi.', 'Chỉ một người có thể thay đổi dữ liệu cùng một lúc.', 'Không cho phép người dùng truy cập dữ liệu cùng lúc.'], answer: 0 },
+      { lesson: 11, type: 'mcq', q: 'Trong CSDL, khi có sự cố trong quá trình cập nhật dữ liệu, tính nhất quán đảm bảo rằng:', options: ['Dữ liệu vẫn được cập nhật đúng cách, ngay cả khi có sự cố.', 'Dữ liệu bị xóa nếu gặp sự cố.', 'Phần mềm sẽ tự động khôi phục dữ liệu.', 'Người dùng phải cập nhật lại toàn bộ dữ liệu từ đầu.'], answer: 0 },
+      { lesson: 11, type: 'mcq', q: 'Tính chất nào sau đây là tính chất quan trọng của CSDL?', options: ['Tính dư thừa dữ liệu.', 'Tính toàn vẹn dữ liệu.', 'Tính phụ thuộc phần mềm.', 'Tính lưu trữ trên giấy.'], answer: 1 },
+      { lesson: 11, type: 'mcq', q: 'Trong CSDL, tính bảo mật có nghĩa là:', options: ['Chỉ có một người được phép xem dữ liệu.', 'Mọi người đều có quyền truy cập dữ liệu.', 'Dữ liệu được bảo vệ khỏi truy cập trái phép và sửa đổi không hợp lệ.', 'Dữ liệu không bao giờ được thay đổi.'], answer: 2 },
+      { lesson: 11, type: 'mcq', q: 'Một hệ quản trị CSDL không có chức năng nào trong các chức năng dưới đây?', options: ['Cung cấp môi trường tạo lập CSDL.', 'Cung cấp môi trường cập nhật và khai thác dữ liệu.', 'Cung cấp công cụ quản lí bộ nhớ.', 'Cung cấp công cụ kiểm soát, điều khiển truy cập vào CSDL.'], answer: 2 },
+
+      // --- BÀI 12 ---
+      { lesson: 12, type: 'mcq', q: 'Chức năng nào sau đây thuộc nhóm chức năng định nghĩa dữ liệu của hệ QTCSDL?', options: ['Khai báo cơ sở dữ liệu với tên gọi xác định.', 'Thêm, sửa, xóa dữ liệu trong bảng.', 'Sao lưu và khôi phục dữ liệu.', 'Truy xuất dữ liệu theo tiêu chí khác nhau.'], answer: 0 },
+      { lesson: 12, type: 'mcq', q: 'Hệ QTCSDL hỗ trợ người dùng truy xuất dữ liệu bằng cách nào?', options: ['Cung cấp giao diện lập trình ứng dụng cho người dùng cuối.', 'Thực hiện truy vấn theo các tiêu chí khác nhau.', 'Cài đặt ràng buộc toàn vẹn dữ liệu.', 'Thực hiện sao lưu dữ liệu.'], answer: 1 },
+      { lesson: 12, type: 'mcq', q: 'Trong hệ cơ sở dữ liệu tập trung, dữ liệu được lưu trữ ở đâu?', options: ['Trên nhiều máy tính ở các địa điểm khác nhau.', 'Trên một máy tính duy nhất.', 'Trên nhiều máy chủ ở các quốc gia khác nhau.', 'Trên các máy trạm và máy chủ riêng biệt.'], answer: 1 },
+      { lesson: 12, type: 'mcq', q: 'Ưu điểm của hệ cơ sở dữ liệu phân tán là gì?', options: ['Khó khăn trong việc đảm bảo tính nhất quán và bảo mật dữ liệu.', 'Chi phí duy trì thấp.', 'Tính sẵn sàng và độ tin cậy cao hơn.', 'Không cần bổ sung thêm trạm dữ liệu khi mở rộng.'], answer: 2 },
+      { lesson: 12, type: 'mcq', q: 'Chức năng sao lưu dự phòng của hệ QTCSDL nhằm mục đích gì?', options: ['Giảm thiểu chi phí lưu trữ.', 'Đảm bảo dữ liệu không bị mất mát trong trường hợp có sự cố.', 'Tăng tốc độ truy xuất dữ liệu.', 'Hỗ trợ người dùng thao tác dữ liệu dễ dàng hơn.'], answer: 1 },
+      { lesson: 12, type: 'mcq', q: 'Hệ cơ sở dữ liệu tập trung có nhược điểm nào sau đây?', options: ['Khó khăn trong việc mở rộng khi cần thêm máy trạm.', 'Chi phí bảo trì thấp.', 'Dễ dàng đảm bảo tính nhất quán của dữ liệu.', 'Tăng tính bảo mật dữ liệu.'], answer: 0 },
+      { lesson: 12, type: 'mcq', q: 'Trong hệ cơ sở dữ liệu phân tán, dữ liệu được lưu trữ như thế nào?', options: ['Tập trung trên một máy tính duy nhất.', 'Phân tán trên nhiều máy tính ở các trạm khác nhau.', 'Được sao lưu duy nhất trên một máy chủ.', 'Lưu trên máy tính cục bộ và không có sự phân tán.'], answer: 1 },
+      { lesson: 12, type: 'mcq', q: 'Chức năng nào sau đây là của phần mềm ứng dụng cơ sở dữ liệu?', options: ['Quản lý toàn bộ cơ sở dữ liệu.', 'Tương tác với hệ QTCSDL để khai thác dữ liệu.', 'Tạo lập cơ sở dữ liệu mới.', 'Sao lưu và bảo mật dữ liệu.'], answer: 1 },
+      { lesson: 12, type: 'mcq', q: 'Cơ sở dữ liệu phân tán là?', options: ['Tập hợp dữ liệu được phân tán trên các trạm khác nhau của một mạng máy tính.', 'Tập hợp dữ liệu được tập trung trên các trạm khác nhau của một mạng máy tính.', 'Tập hợp dữ liệu được phân tán trên một trạm của một mạng máy tính.', 'Tập hợp dữ liệu được phân tán trên một trạm khác nhau của hai mạng máy tính.'], answer: 0 },
+      { lesson: 12, type: 'mcq', q: 'Trong các chức năng sau của Hệ QTCSDL, chức năng nào đóng vai trò quan trọng nhất trong việc đảm bảo dữ liệu luôn chính xác và có ý nghĩa?', options: ['Định nghĩa dữ liệu và thao tác dữ liệu.', 'Kiểm soát truy cập dữ liệu.', 'Sao lưu và phục hồi dữ liệu.', 'Cung cấp môi trường giao tiếp người dùng.'], answer: 0 },
+
+      // --- BÀI 13 ---
+      { lesson: 13, type: 'mcq', q: 'Khoá chính trong một bảng là gì?', options: ['Trường không bao giờ có giá trị trùng lặp.', 'Trường chứa thông tin về mối quan hệ giữa các bảng.', 'Trường có thể chứa giá trị trùng lặp.', 'Trường chỉ được sử dụng để lưu trữ văn bản.'], answer: 0 },
+      { lesson: 13, type: 'mcq', q: 'Liên kết dữ liệu trong cơ sở dữ liệu quan hệ là gì?', options: ['Việc lưu trữ dữ liệu trong một bảng.', 'Việc gộp nhiều bảng dữ liệu thành một bảng duy nhất.', 'Việc sử dụng khoá ngoài để kết nối dữ liệu từ hai bảng khác nhau.', 'Việc xóa dữ liệu trong bảng.'], answer: 2 },
+      { lesson: 13, type: 'mcq', q: 'Mỗi hàng trong một bảng được gọi là gì?', options: ['Trường (field).', 'Bản ghi (record).', 'Khoá (key).', 'Dữ liệu (data).'], answer: 1 },
+      { lesson: 13, type: 'mcq', q: 'Tại sao cần phải có khoá chính trong một bảng?', options: ['Để lưu trữ thông tin về mối quan hệ giữa các bảng.', 'Để xác định duy nhất mỗi bản ghi trong bảng.', 'Để tránh việc lưu trữ dữ liệu trùng lặp.', 'Để tiết kiệm dung lượng lưu trữ.'], answer: 1 },
+      { lesson: 13, type: 'mcq', q: 'Khi nào nên sử dụng khoá ngoài?', options: ['Khi cần phân biệt giữa các bản ghi trong cùng một bảng.', 'Khi cần ghép nối dữ liệu giữa hai bảng với nhau.', 'Khi cần lưu trữ dữ liệu văn bản.', 'Khi cần lưu trữ dữ liệu số.'], answer: 1 },
+      { lesson: 13, type: 'mcq', q: 'Một bảng có thể có bao nhiêu khoá chính?', options: ['Nhiều hơn một khoá chính.', 'Chỉ một khoá chính.', 'Không có khoá chính.', 'Tối đa hai khoá chính.'], answer: 1 },
+      { lesson: 13, type: 'mcq', q: 'Cơ sở dữ liệu quan hệ là?', options: ['CSDL lưu trữ dữ liệu dưới dạng các cột.', 'CSDL lưu trữ dữ liệu dưới dạng các đoạn có quan hệ với nhau.', 'CSDL lưu trữ dữ liệu dưới dạng các bảng có quan hệ với nhau.', 'CSDL lưu trữ dữ liệu dưới dạng các dòng.'], answer: 2 },
+      { lesson: 13, type: 'mcq', q: 'Bản ghi là?', options: ['Tập hợp các thông tin về một đối tượng cụ thể được quản lý trong bảng.', 'Tập hợp các thông tin về một đối tượng cụ thể được quản lý trong cột.', 'Tập hợp các thông tin về một đối tượng cụ thể được quản lý trong đoạn.', 'Tập hợp các thông tin về một đối tượng cụ thể được quản lý trong dòng.'], answer: 0 },
+      { lesson: 13, type: 'mcq', q: 'Khóa ngoài là?', options: ['Khóa có thể có trường hay nhóm các trường làm thành khóa chính ở một bảng khác.', 'Khóa có thể có trường hay nhóm các trường ít dữ liệu nhất.', 'Khóa có thể có trường hay nhóm các trường đặc biệt nhất.', 'Khoá chứa ít thuộc tính nhất.'], answer: 0 },
+      { lesson: 13, type: 'mcq', q: 'Mô hình phổ biến để xây dựng CSDL quan hệ là:', options: ['Mô hình phân cấp.', 'Mô hình dữ liệu quan hệ.', 'Mô hình hướng đối tượng.', 'Mô hình cơ sở quan hệ.'], answer: 1 },
+
+      // --- BÀI 14 ---
+      { lesson: 14, type: 'mcq', q: 'Ngôn ngữ SQL bao gồm những thành phần nào sau đây?', options: ['DDL, DML, DCL', 'DDL, DML, HTML', 'DDL, CSS, DCL', 'DML, DCL, XML'], answer: 0 },
+      { lesson: 14, type: 'mcq', q: 'Câu truy vấn nào dưới đây được sử dụng để tạo một bảng mới trong SQL?', options: ['CREATE TABLE', 'INSERT INTO', 'UPDATE TABLE', 'DELETE TABLE'], answer: 0 },
+      { lesson: 14, type: 'mcq', q: 'Câu lệnh SQL nào sau đây được sử dụng để sắp xếp kết quả của truy vấn theo thứ tự tăng dần hoặc giảm dần?', options: ['ORDER BY', 'GROUP BY', 'HAVING', 'WHERE'], answer: 0 },
+      { lesson: 14, type: 'mcq', q: 'Trong SQL, lệnh GRANT được sử dụng để làm gì?', options: ['Cấp quyền truy cập cho người dùng', 'Thu hồi quyền truy cập của người dùng', 'Tạo mới bảng', 'Xóa bảng'], answer: 0 },
+      { lesson: 14, type: 'mcq', q: 'Muốn chỉ định chọn chỉ các dòng thỏa mãn điều kiện nhất định ta dùng câu truy xuất nào?', options: ['WHERE <điều kiện chọn>', 'ORDER BY <tên trường>', 'INNER JOIN', 'DELETE FROM <tên bảng> WHERE <điều kiện>'], answer: 0 },
+      { lesson: 14, type: 'mcq', q: 'Muốn thêm dữ liệu vào bảng <tên bảng> với giá trị lấy từ <danh sách giá trị> ta dùng câu truy xuất nào?', options: ['INSERT INTO <tên bảng> VALUES <danh sách giá trị>', 'ORDER BY <tên trường>', 'INNER JOIN', 'DELETE FROM <tên bảng> WHERE <điều kiện>'], answer: 0 },
+      { lesson: 14, type: 'mcq', q: 'Muốn cập nhật <giá trị> cho trường <tên trường> trong bảng <tên bảng> ta dùng câu truy xuất nào?', options: ['UPDATE <tên bảng> SET <tên trường> = <giá trị>', 'ORDER BY <tên trường>', 'INNER JOIN', 'DELETE FROM <tên bảng> WHERE <điều kiện>'], answer: 0 },
+      { lesson: 14, type: 'mcq', q: 'Muốn sắp xếp các dòng kết quả theo thứ tự chỉ định ta dùng câu truy xuất nào?', options: ['WHERE <điều kiện chọn>', 'ORDER BY <tên trường>', 'INNER JOIN', 'DELETE FROM <tên bảng> WHERE <điều kiện>'], answer: 1 },
+      { lesson: 14, type: 'mcq', q: 'Muốn liên kết các bảng theo thứ tự chỉ định ta dùng câu truy xuất nào?', options: ['WHERE <điều kiện chọn>', 'ORDER BY <tên trường>', 'INNER JOIN', 'DELETE FROM <tên bảng> WHERE <điều kiện>'], answer: 2 },
+      { lesson: 14, type: 'mcq', q: 'Muốn xóa các dòng trong bảng <tên bảng> thỏa mãn <điều kiện> ta dùng câu truy xuất nào?', options: ['WHERE <điều kiện chọn>', 'ORDER BY <tên trường>', 'INNER JOIN', 'DELETE FROM <tên bảng> WHERE <điều kiện>'], answer: 3 },
+
+      // --- BÀI 15 ---
+      { lesson: 15, type: 'mcq', q: 'Tại sao việc sao lưu dữ liệu định kỳ lại quan trọng trong bảo vệ an toàn cơ sở dữ liệu?', options: ['Giúp đảm bảo quyền truy cập hợp pháp cho người dùng', 'Giúp khôi phục dữ liệu khi có sự cố hỏng hóc thiết bị', 'Đảm bảo các tài khoản người dùng không bị mất', 'Ngăn chặn các cuộc tấn công qua mạng'], answer: 1 },
+      { lesson: 15, type: 'mcq', q: 'Giải pháp nào giúp đảm bảo dữ liệu không bị mất khi thiết bị lưu trữ bị hỏng?', options: ['Chỉ sử dụng thiết bị mới', 'Sao lưu định kỳ và sử dụng thiết bị lưu trữ bảo vệ dữ liệu', 'Đặt mật khẩu cho thiết bị lưu trữ', 'Sử dụng hệ điều hành an toàn'], answer: 1 },
+      { lesson: 15, type: 'mcq', q: 'Khi phát hiện ra sự cố mất an toàn trong cơ sở dữ liệu, hành động đầu tiên cần thực hiện là gì?', options: ['Tắt ngay hệ thống để ngăn chặn thêm thiệt hại', 'Thực hiện kiểm tra nhật ký truy cập (log file)', 'Liên hệ với người dùng có liên quan', 'Thông báo cho quản trị viên hệ thống'], answer: 1 },
+      { lesson: 15, type: 'mcq', q: 'Quyền nào dưới đây được giới hạn cho người dùng nhóm khách (guest)?', options: ['Quyền thêm bản ghi mới', 'Quyền sửa bản ghi đã có', 'Quyền xóa bản ghi', 'Quyền tìm kiếm và xem dữ liệu'], answer: 3 },
+      { lesson: 15, type: 'mcq', q: 'Để ngăn ngừa mất dữ liệu do hư hỏng thiết bị lưu trữ, giải pháp nào là hiệu quả nhất?', options: ['Sử dụng phần mềm diệt virus', 'Quản lý tuổi thọ thiết bị và sao lưu dữ liệu định kỳ', 'Hạn chế quyền truy cập vào thiết bị lưu trữ', 'Tăng cường bảo mật mạng'], answer: 1 },
+      { lesson: 15, type: 'mcq', q: 'Để tăng tính bảo mật cho tài khoản Facebook của mình, em sẽ:', options: ['Cài đặt quyền riêng tư cho các bài viết trên Facebook.', 'Cài đặt bảo mật hai lớp.', 'Không sử dụng Facebook.', 'Ẩn hết các bài viết trên Facebook.'], answer: 1 },
+      { lesson: 15, type: 'mcq', q: 'Trong mô hình phân quyền bảo mật CSDL, nhóm người dùng nào có quyền thêm dữ liệu mới nhưng không có quyền sửa hoặc xóa dữ liệu cũ?', options: ['Nhóm khách (guest)', 'Nhóm quản trị viên (admin)', 'Nhóm người dùng thường (regular user)', 'Nhóm người dùng có quyền nhập dữ liệu (moderator)'], answer: 3 },
+      { lesson: 15, type: 'mcq', q: 'Để bảo vệ cơ sở dữ liệu khỏi sự tấn công qua mạng, biện pháp nào dưới đây là cần thiết?', options: ['Sử dụng mật khẩu mạnh cho tài khoản người dùng', 'Thực hiện sao lưu dữ liệu định kỳ', 'Giám sát truy cập và ghi lại nhật ký (log file)', 'Cả A, B và C'], answer: 3 },
+      { lesson: 15, type: 'mcq', q: 'Trong trường hợp cơ sở dữ liệu bị tấn công qua mạng, biện pháp nào là cần thiết để giảm thiểu thiệt hại?', options: ['Ngắt kết nối mạng ngay lập tức', 'Cập nhật phần mềm bảo mật', 'Khôi phục dữ liệu từ bản sao lưu gần nhất', 'Cả A và C'], answer: 3 },
+      { lesson: 15, type: 'mcq', q: 'Cần phải làm gì để đảm bảo an ninh, an toàn cho các hệ CSDL?', options: ['Triển khai bảo mật vật lý', 'Tách biệt máy chủ CSDL', 'Tránh sử dụng các cổng mạng mặc định', 'Cả ba đáp án trên đều đúng'], answer: 3 },
+
+      // ================= PHẦN 2: ĐÚNG / SAI (Đ/S) =================
+      {
+        lesson: 9, type: 'tf',
+        q: 'Bài 9 - Câu 1: Kẻ lừa đảo hỗ trợ kĩ thuật thuyết phục thiết bị gặp sự cố và đòi thanh toán ngay. Người dùng nên:',
+        items: [
+          { text: 'Tự đặt các câu hỏi khi thông báo hiện lên có vẻ khẩn cấp.', answer: true },
+          { text: 'Tìm kiếm tên công ty hoặc số điện thoại kèm từ khóa “lừa đảo” hoặc “khiếu nại”.', answer: true },
+          { text: 'Thanh toán ngay lập tức.', answer: false },
+          { text: 'Tìm đến một đơn vị có uy tín và tin cậy để hỗ trợ kĩ thuật.', answer: true }
+        ]
+      },
+      {
+        lesson: 9, type: 'tf',
+        q: 'Bài 9 - Câu 2: Hành động thể hiện tuân thủ quy tắc ứng xử trong môi trường số:',
+        items: [
+          { text: 'Dùng ngôn từ gây thù hận, kích động để chê bai bạn B trên Facebook.', answer: false },
+          { text: 'Báo cáo những thông tin giả, sai sự thật trên mạng khi bắt gặp.', answer: true },
+          { text: 'Quảng bá những hình ảnh đẹp của con người địa phương.', answer: true },
+          { text: 'Chia sẻ tất cả thông tin cá nhân lên mạng xã hội để mọi người biết đến mình nhiều hơn.', answer: false }
+        ]
+      },
+      {
+        lesson: 10, type: 'tf',
+        q: 'Bài 10 - Câu 1: Hình bên dưới là bảng điểm môn Toán của lớp 11A học kì I. Hãy xác định Đúng/Sai cho các nhận định sau:',
+        extraHtml: `
+          <div class="rounded-2xl border border-indigo-200 dark:border-slate-700 overflow-hidden shadow-sm">
+            <div class="px-3.5 py-2 bg-indigo-50 dark:bg-slate-800 border-b border-indigo-100 dark:border-slate-700 text-xs font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-table"></i> Bảng điểm môn Toán lớp 11A – Học kì I
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm text-center border-collapse">
+                <thead class="bg-indigo-600 text-white">
+                  <tr>
+                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">STT</th>
+                    <th class="px-3 py-2 border border-indigo-500/40 text-left whitespace-nowrap">Họ và tên</th>
+                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap" colspan="4">ĐĐG thường xuyên</th>
+                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">ĐĐG giữa kì</th>
+                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">ĐĐG cuối kì</th>
+                  </tr>
+                </thead>
+                <tbody class="bg-white dark:bg-slate-900">
+                  <tr class="hover:bg-indigo-50/50 dark:hover:bg-slate-800/50">
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-medium">1</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap font-medium">Dương Hồng Anh</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">8</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">7</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700"></td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">7</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">9</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">8</td>
+                  </tr>
+                  <tr class="bg-slate-50/70 dark:bg-slate-800/30 hover:bg-indigo-50/50 dark:hover:bg-slate-800/50">
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-medium">2</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap font-medium">Lương Việt Anh</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700"></td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">5</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">6</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">5</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">5</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">5</td>
+                  </tr>
+                  <tr class="hover:bg-indigo-50/50 dark:hover:bg-slate-800/50">
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-medium">3</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap font-medium">Nguyễn Kì Duyên</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">7</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700"></td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">8</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">0</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">10</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">9</td>
+                  </tr>
+                  <tr class="bg-slate-50/70 dark:bg-slate-800/30 hover:bg-indigo-50/50 dark:hover:bg-slate-800/50">
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-medium">4</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap font-medium">Bùi Quý Dương</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">5</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">7</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700"></td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">7</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">6</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">6</td>
+                  </tr>
+                  <tr class="hover:bg-indigo-50/50 dark:hover:bg-slate-800/50">
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-medium">5</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap font-medium">Đỗ Hồng Dương</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700"></td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">7</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">8</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">6</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">6</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">7</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `,
+        items: [
+          { text: 'Đưa ra danh sách điểm thường xuyên của học sinh là truy xuất dữ liệu.', answer: true },
+          { text: 'Đưa ra danh sách điểm thường xuyên của học sinh là khai thác thông tin.', answer: false },
+          { text: 'Tính điểm TB học kỳ của học sinh là truy xuất dữ liệu.', answer: false },
+          { text: 'Tính điểm TB học kỳ của học sinh là khai thác thông tin.', answer: true }
+        ]
+      },
+      {
+        lesson: 10, type: 'tf',
+        q: 'Bài 10 - Câu 3: So sánh thao tác truy xuất dữ liệu và khai thác thông tin:',
+        items: [
+          { text: 'Trên cùng một dữ liệu, người dùng đồng thời có thể truy xuất dữ liệu và khai thác thông tin.', answer: true },
+          { text: 'Truy xuất dữ liệu là đưa ra thông tin có sẵn, khai thác thông tin là thực hiện các phép tính biến đổi thông tin đó.', answer: true },
+          { text: 'Trên cùng một dữ liệu, chỉ có thể thực hiện một phương thức truy xuất hoặc khai thác.', answer: false },
+          { text: 'Truy xuất và khai thác chỉ là tên gọi khác nhau của cùng một phương pháp.', answer: false }
+        ]
+      },
+      {
+        lesson: 11, type: 'tf',
+        q: 'Bài 11 - Câu 1: Học sinh Nguyễn Kì Duyên có điểm cuối kì là 9 trong bảng điểm môn Toán, nhưng trong bảng điểm lớp học bên dưới lại ghi là 8. Hãy xác định các phát biểu đúng về yêu cầu đảm bảo tính nhất quán dữ liệu:',
+        extraHtml: `
+          <div class="rounded-2xl border border-indigo-200 dark:border-slate-700 overflow-hidden shadow-sm">
+            <div class="px-3.5 py-2 bg-indigo-50 dark:bg-slate-800 border-b border-indigo-100 dark:border-slate-700 text-xs font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-table"></i> Bảng điểm lớp học (ghi chép thủ công)
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm text-center border-collapse">
+                <thead class="bg-indigo-600 text-white">
+                  <tr>
+                    <th class="px-3 py-2 border border-indigo-500/40 text-left whitespace-nowrap">Họ và tên</th>
+                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">Điểm 15 phút</th>
+                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">Điểm 45 Phút</th>
+                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">Điểm cuối kỳ</th>
+                  </tr>
+                </thead>
+                <tbody class="bg-white dark:bg-slate-900">
+                  <tr>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap font-medium">Nguyễn Kì Duyên</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">6</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">8</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-bold text-rose-600 dark:text-rose-400">8</td>
+                  </tr>
+                  <tr class="bg-slate-50/70 dark:bg-slate-800/30">
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap font-medium">Nguyễn Văn Ba</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">9</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">8</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">7</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `,
+        items: [
+          { text: 'Tính nhất quán yêu cầu các giá trị giống nhau phải được lưu trữ thống nhất ở mọi nơi liên quan.', answer: true },
+          { text: 'Ghi trùng lặp điểm ở nhiều bảng khác nhau không gây ảnh hưởng nếu được kiểm tra kỹ.', answer: false },
+          { text: 'Nếu cùng một dữ liệu bị ghi sai lệch giữa hai bảng, tính nhất quán bị vi phạm.', answer: true },
+          { text: 'Dùng máy tính tự động tạo bảng điểm lớp từ bảng điểm môn giúp giảm rủi ro mất tính nhất quán.', answer: true }
+        ]
+      },
+      {
+        lesson: 11, type: 'tf',
+        q: 'Bài 11 - Câu 3: Quan sát bảng mô tả dữ liệu điểm theo hai cách ghi dưới đây và chọn Đúng/Sai cho các ý về tính cấu trúc và không dư thừa trong CSDL:',
+        extraHtml: `
+          <div class="rounded-2xl border border-indigo-200 dark:border-slate-700 overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm text-left border-collapse">
+                <thead class="bg-indigo-600 text-white">
+                  <tr>
+                    <th class="px-3.5 py-2 border border-indigo-500/40 whitespace-nowrap">Cách ghi dữ liệu</th>
+                    <th class="px-3.5 py-2 border border-indigo-500/40">Ví dụ</th>
+                  </tr>
+                </thead>
+                <tbody class="bg-white dark:bg-slate-900">
+                  <tr>
+                    <td class="px-3.5 py-2 border border-slate-200 dark:border-slate-700 font-semibold whitespace-nowrap text-rose-600 dark:text-rose-400">Không có cấu trúc</td>
+                    <td class="px-3.5 py-2 border border-slate-200 dark:border-slate-700">Nguyễn Kì Duyên: 7 điểm TX, 8 điểm GK, 9 điểm CK</td>
+                  </tr>
+                  <tr class="bg-slate-50/70 dark:bg-slate-800/30">
+                    <td class="px-3.5 py-2 border border-slate-200 dark:border-slate-700 font-semibold whitespace-nowrap text-emerald-600 dark:text-emerald-400">Có cấu trúc</td>
+                    <td class="px-3.5 py-2 border border-slate-200 dark:border-slate-700 font-mono">Nguyễn Kì Duyên, 7, 8, 9</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `,
+        items: [
+          { text: 'Việc lưu dữ liệu theo cấu trúc hàng – cột rõ ràng sẽ thuận tiện hơn cho xử lý và truy xuất.', answer: true },
+          { text: 'Cần ghi lại đầy đủ dữ liệu đã có ở nhiều bảng để đảm bảo an toàn khi mất dữ liệu gốc.', answer: false },
+          { text: 'Dữ liệu có thể suy ra từ bảng điểm môn học (như điểm trung bình) thì không cần lưu trữ thêm.', answer: true },
+          { text: 'Mỗi dòng dữ liệu cần tuân theo định dạng thống nhất để các mô đun phần mềm dễ xử lý.', answer: true }
+        ]
+      },
+      {
+        lesson: 11, type: 'tf',
+        q: 'Bài 11 - Câu 4: Về tính toàn vẹn dữ liệu trong bảng điểm (giới hạn từ 0 đến 10):',
+        items: [
+          { text: 'Điểm âm hoặc lớn hơn 10 nếu nhập vào sẽ vi phạm tính toàn vẹn.', answer: true },
+          { text: 'Các ràng buộc kiểu dữ liệu và giới hạn giá trị giúp đảm bảo tính toàn vẹn.', answer: true },
+          { text: 'Mọi giá trị dữ liệu đều hợp lệ miễn là người dùng nhập đúng định dạng.', answer: false },
+          { text: 'CSDL có tính toàn vẹn cao giúp dữ liệu phản ánh đúng thực tế và giảm lỗi nhập liệu.', answer: true }
+        ]
+      },
+      {
+        lesson: 12, type: 'tf',
+        q: 'Bài 12 - Câu 3: Nhận định về hệ CSDL tập trung:',
+        items: [
+          { text: 'Dễ quản lý, ít tốn chi phí duy trì.', answer: true },
+          { text: 'Việc mở rộng hệ thống phức tạp hơn so với hệ phân tán.', answer: true },
+          { text: 'Không thể xảy ra lỗi nhất quán dữ liệu.', answer: false },
+          { text: 'Tất cả dữ liệu được sao chép ra các máy trạm để xử lý.', answer: false }
+        ]
+      },
+      {
+        lesson: 12, type: 'tf',
+        q: 'Bài 12 - Câu 4: Nhận định về hệ CSDL phân tán:',
+        items: [
+          { text: 'Mỗi trạm dữ liệu đều chứa toàn bộ dữ liệu của hệ thống.', answer: false },
+          { text: 'Dễ mở rộng và tăng tính sẵn sàng khi một trạm gặp sự cố.', answer: true },
+          { text: 'Tốn kém hơn trong việc thiết kế, triển khai và bảo mật.', answer: true },
+          { text: 'Chỉ phù hợp cho các hệ thống đơn giản, ít người dùng.', answer: false }
+        ]
+      },
+      {
+        lesson: 13, type: 'tf',
+        q: 'Bài 13 - Câu 1: Một trung tâm âm nhạc lưu trữ thông tin theo mô hình quan hệ gồm 3 bảng dưới đây. Hãy xác định Đúng/Sai:',
+        extraHtml: `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="rounded-xl border border-indigo-200 dark:border-slate-700 overflow-hidden shadow-sm">
+              <div class="px-3 py-1.5 bg-indigo-600 text-white text-xs font-bold text-center">BẢNG BẢN NHẠC</div>
+              <div class="bg-white dark:bg-slate-900 divide-y divide-slate-200 dark:divide-slate-700 text-xs font-mono text-center">
+                <div class="py-1.5 px-2 font-semibold text-indigo-600 dark:text-indigo-400">MaBanNhac</div>
+                <div class="py-1.5 px-2">TenBanNhac</div>
+                <div class="py-1.5 px-2">MaCaSi</div>
+              </div>
+            </div>
+            <div class="rounded-xl border border-indigo-200 dark:border-slate-700 overflow-hidden shadow-sm">
+              <div class="px-3 py-1.5 bg-purple-600 text-white text-xs font-bold text-center">BẢNG BẢN THU</div>
+              <div class="bg-white dark:bg-slate-900 divide-y divide-slate-200 dark:divide-slate-700 text-xs font-mono text-center">
+                <div class="py-1.5 px-2 font-semibold text-purple-600 dark:text-purple-400">MaBanThu</div>
+                <div class="py-1.5 px-2">TenBanThu</div>
+                <div class="py-1.5 px-2">NgayThu</div>
+              </div>
+            </div>
+            <div class="rounded-xl border border-indigo-200 dark:border-slate-700 overflow-hidden shadow-sm">
+              <div class="px-3 py-1.5 bg-blue-600 text-white text-xs font-bold text-center">BẢNG CA SĨ</div>
+              <div class="bg-white dark:bg-slate-900 divide-y divide-slate-200 dark:divide-slate-700 text-xs font-mono text-center">
+                <div class="py-1.5 px-2 font-semibold text-blue-600 dark:text-blue-400">MaCaSi</div>
+                <div class="py-1.5 px-2">TenCaSi</div>
+              </div>
+            </div>
+          </div>
+        `,
+        items: [
+          { text: 'Trường MaBanNhac trong bảng Bản nhạc có thể làm khoá chính.', answer: true },
+          { text: 'Trường MaCaSi trong bảng Bản nhạc là khoá ngoài liên kết tới bảng Ca sĩ.', answer: true },
+          { text: 'Trường TenCS có thể làm khoá chính trong bảng Ca sĩ.', answer: false },
+          { text: 'Trường MaCaSi không thể làm khóa chính cho bảng Ca sĩ.', answer: false }
+        ]
+      },
+      {
+        lesson: 13, type: 'tf',
+        q: 'Bài 13 - Câu 2: Đọc kỹ bảng CSDL điểm thi tiếng Anh dưới đây và xác định các nhận định về kiểu dữ liệu và cách tổ chức trường:',
+        extraHtml: `
+          <div class="rounded-2xl border border-indigo-200 dark:border-slate-700 overflow-hidden shadow-sm">
+            <div class="px-3.5 py-2 bg-indigo-50 dark:bg-slate-800 border-b border-indigo-100 dark:border-slate-700 text-xs font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-table"></i> CSDL điểm thi tiếng Anh
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm text-center border-collapse">
+                <thead class="bg-indigo-600 text-white">
+                  <tr>
+                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">SBD</th>
+                    <th class="px-3 py-2 border border-indigo-500/40 text-left whitespace-nowrap">Họ và tên</th>
+                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">Giới tính</th>
+                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">Ngày sinh</th>
+                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">Điểm</th>
+                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">Mã kỳ thi</th>
+                  </tr>
+                </thead>
+                <tbody class="bg-white dark:bg-slate-900">
+                  <tr>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">1</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap">Phan Việt An</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">Nam</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 whitespace-nowrap">17/10/2005</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">6,25</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-mono">A1001</td>
+                  </tr>
+                  <tr class="bg-slate-50/70 dark:bg-slate-800/30">
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">2</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap">Trần Duy Anh</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">Nam</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 whitespace-nowrap">11/09/2004</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">8,00</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-mono">A1001</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">4</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap">Bùi Thị Hương</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">Nữ</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 whitespace-nowrap">20/03/2006</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">9,50</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-mono">A1001</td>
+                  </tr>
+                  <tr class="bg-slate-50/70 dark:bg-slate-800/30">
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">5</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap">Đỗ Hồng Hoa</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">Nữ</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 whitespace-nowrap">15/09/2005</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">7,75</td>
+                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-mono">A1001</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `,
+        items: [
+          { text: 'Trường SBD có thể chọn kiểu số nguyên.', answer: true },
+          { text: 'Trường điểm có kiểu logic (true/false) vì chỉ dùng để phân loại đạt hay không.', answer: false },
+          { text: 'Trường giới tính có thể lưu dưới dạng logic (Nam = 1, Nữ = 0).', answer: true },
+          { text: 'Trường ngày sinh cần được lưu theo kiểu ngày tháng chuẩn.', answer: true }
+        ]
+      },
+      {
+        lesson: 13, type: 'tf',
+        q: 'Bài 13 - Câu 4: Xét cơ sở dữ liệu gồm ba bảng dưới đây. Hãy xác định Đúng/Sai về khoá chính và khoá ngoài:',
+        extraHtml: `
+          <div class="rounded-2xl border border-indigo-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 p-3.5 space-y-2 text-xs sm:text-sm font-mono">
+            <div class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <span class="font-bold text-indigo-600 dark:text-indigo-400">Hocsinh</span> (soThe, hoten)
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <span class="font-bold text-purple-600 dark:text-purple-400">Monhoc</span> (maMon, tenMon)
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <span class="font-bold text-blue-600 dark:text-blue-400">Diem</span> (soThe, maMon, nam, hocky, loaidiem, diemSo)
+            </div>
+          </div>
+        `,
+        items: [
+          { text: 'Trường soThe trong bảng Diem là khoá ngoài liên kết tới bảng Hocsinh.', answer: true },
+          { text: 'Khoá chính của bảng Diem có thể là tổ hợp các trường: soThe, maMon, nam, hocky, loaidiem.', answer: true },
+          { text: 'Trường tenMon có thể dùng làm khoá chính trong bảng Monhoc.', answer: false },
+          { text: 'Trường maMon trong bảng Diem là khoá ngoài liên kết tới bảng Monhoc.', answer: true }
+        ]
+      },
+      {
+        lesson: 13, type: 'tf',
+        q: 'Bài 13 - Câu 5: Một cơ sở dữ liệu âm nhạc gồm hai bảng dưới đây. Hãy xác định Đúng/Sai về khoá chính và liên kết giữa hai bảng:',
+        extraHtml: `
+          <div class="rounded-2xl border border-indigo-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 p-3.5 space-y-2 text-xs sm:text-sm font-mono">
+            <div class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <span class="font-bold text-indigo-600 dark:text-indigo-400">Nhacsi</span> (Aid, TenNS)
+            </div>
+            <div class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+              <span class="font-bold text-purple-600 dark:text-purple-400">Bannhac</span> (Mid, Aid, TenBN)
+            </div>
+          </div>
+        `,
+        items: [
+          { text: 'Aid trong bảng Bannhac là khoá chính.', answer: false },
+          { text: 'Mid là khoá chính trong bảng Bannhac.', answer: true },
+          { text: 'Aid là khoá ngoài trong bảng Bannhac, liên kết với bảng Nhacsi.', answer: true },
+          { text: 'Có thể liên kết bảng Bannhac với bảng Nhacsi theo khoá Aid để truy xuất tên nhạc sĩ.', answer: true }
+        ]
+      },
+      {
+        lesson: 14, type: 'tf',
+        q: 'Bài 14 - Câu 2: Bảng bannhac (Mid, Aid, TenBN). Chọn bản nhạc có Aid = 1 và sắp xếp theo TenBN:',
+        items: [
+          { text: 'SELECT TenBN FROM bannhac WHERE Aid = 1 ORDER BY TenBN là cú pháp hợp lệ.', answer: true },
+          { text: 'Có thể viết SELECT * FROM bannhac ORDER BY TenBN WHERE Aid = 1.', answer: false },
+          { text: 'Việc sử dụng WHERE cho phép lọc dòng, còn ORDER BY giúp sắp xếp kết quả.', answer: true },
+          { text: 'Trong SQL, thứ tự đúng nên là ORDER BY rồi mới WHERE.', answer: false }
+        ]
+      },
+      {
+        lesson: 14, type: 'tf',
+        q: 'Bài 14 - Câu 3: Thao tác cập nhật dữ liệu INSERT, UPDATE, DELETE:',
+        items: [
+          { text: "INSERT INTO nhacsi VALUES (7, 'Hoàng Hiệp') sẽ thêm một dòng vào bảng nhacsi.", answer: true },
+          { text: 'DELETE FROM nhacsi WHERE Aid = 7 sẽ xoá toàn bộ bảng nhacsi.', answer: false },
+          { text: "UPDATE nhacsi SET TenNS = 'Phú Quang' WHERE Aid = 5 là câu truy vấn cập nhật dữ liệu.", answer: true },
+          { text: 'Việc cập nhật giá trị mà không có mệnh đề WHERE có thể thay đổi toàn bộ bảng.', answer: true }
+        ]
+      },
+      {
+        lesson: 14, type: 'tf',
+        q: 'Bài 14 - Câu 4: Một học sinh viết truy vấn SQL dưới đây để liên kết bảng bannhac và nhacsi. Hãy xác định các phát biểu Đúng/Sai:',
+        extraHtml: `
+          <div class="rounded-2xl overflow-hidden border border-slate-700 shadow-sm bg-slate-900">
+            <div class="px-3.5 py-2 bg-slate-800 border-b border-slate-700 text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-code text-sky-400"></i> Truy vấn SQL
+            </div>
+            <pre class="p-3.5 text-xs sm:text-sm font-mono text-sky-300 overflow-x-auto leading-relaxed"><code><span class="text-purple-400 font-semibold">SELECT</span> bannhac.TenBN, nhacsi.TenNS
+<span class="text-purple-400 font-semibold">FROM</span> bannhac
+<span class="text-purple-400 font-semibold">INNER JOIN</span> nhacsi <span class="text-purple-400 font-semibold">ON</span> bannhac.Aid = nhacsi.Aid;</code></pre>
+          </div>
+        `,
+        items: [
+          { text: 'Truy vấn trên là một phép liên kết giữa hai bảng theo khoá ngoại.', answer: true },
+          { text: 'INNER JOIN được dùng để nối các bảng có trường chung và điều kiện kết nối.', answer: true },
+          { text: 'Phép liên kết sẽ lấy toàn bộ dữ liệu từ cả hai bảng, bất kể có trùng Aid hay không.', answer: false },
+          { text: 'Trường Aid là khoá chính trong bảng nhacsi và khoá ngoài trong bảng bannhac.', answer: true }
+        ]
+      },
+      {
+        lesson: 15, type: 'tf',
+        q: 'Bài 15 - Câu 5: Nhận định về việc giám sát hệ QTCSDL:',
+        items: [
+          { text: 'Ghi lại nhật ký truy cập hệ thống (log file) để kiểm tra và phân tích khi cần thiết.', answer: true },
+          { text: 'Thống kê số lượng người truy cập và tình trạng thiết bị trong hệ thống.', answer: true },
+          { text: 'Chỉ cần giám sát những người dùng thuộc nhóm có quyền cao nhất.', answer: false },
+          { text: 'Xây dựng kế hoạch xử lý tình huống rủi ro để giảm thiểu thiệt hại khi xảy ra sự cố.', answer: true }
+        ]
+      }
+    ];
+
+    const LESSON_TITLES = {
+      9: 'Bài 9: Giao tiếp an toàn trên Internet',
+      10: 'Bài 10: Lưu trữ & khai thác dữ liệu',
+      11: 'Bài 11: Cơ sở dữ liệu',
+      12: 'Bài 12: Hệ QTCSDL và hệ CSDL',
+      13: 'Bài 13: Cơ sở dữ liệu quan hệ',
+      14: 'Bài 14: SQL – Truy vấn có cấu trúc',
+      15: 'Bài 15: Bảo mật & an toàn hệ CSDL'
+    };
+
+    const LABELS = ['A', 'B', 'C', 'D'];
+
+    // App State
+    let selectedMode = 'all';
+    let quizList = [];
+    let currentIndex = 0;
+    let score = 0;
+    let correctCount = 0;
+    let streak = 0;
+    let maxStreak = 0;
+    let wrongQuestions = [];
+    let answeredCurrent = false;
+    let tfSelections = [];
+    let autoNextTimer = null;
+
+    // Theme handling
+    function initTheme() {
+      const saved = localStorage.getItem('tin11_theme');
+      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+        document.getElementById('theme-icon').className = 'fa-solid fa-sun';
+      } else {
+        document.documentElement.classList.remove('dark');
+        document.getElementById('theme-icon').className = 'fa-solid fa-moon';
+      }
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('tin11_theme', isDark ? 'dark' : 'light');
+      document.getElementById('theme-icon').className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    }
+
+    // Home Screen Functions
+    function selectMode(mode) {
+      selectedMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        if (btn.dataset.mode === mode) {
+          btn.className = 'mode-btn p-3 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-100 shadow-sm text-left transition-all flex items-center gap-3';
+        } else {
+          btn.className = 'mode-btn p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 hover:border-indigo-300 dark:hover:border-indigo-700 text-left transition-all flex items-center gap-3';
+        }
+      });
+      updateHomeCounts();
+    }
+
+    function getFilteredQuestions(mode, lesson) {
+      return QUESTION_BANK.filter(item => {
+        const matchMode = mode === 'all' || item.type === mode;
+        const matchLesson = lesson === 'all' || String(item.lesson) === String(lesson);
+        return matchMode && matchLesson;
+      });
+    }
+
+    function updateHomeCounts() {
+      const lesson = document.getElementById('lesson-select').value;
+      const allCount = getFilteredQuestions('all', lesson).length;
+      const mcqCount = getFilteredQuestions('mcq', lesson).length;
+      const tfCount = getFilteredQuestions('tf', lesson).length;
+      const currentCount = getFilteredQuestions(selectedMode, lesson).length;
+
+      document.getElementById('count-all').textContent = `${allCount} câu`;
+      document.getElementById('count-mcq').textContent = `${mcqCount} câu A/B/C/D`;
+      document.getElementById('count-tf').textContent = `${tfCount} câu (${tfCount * 4} ý)`;
+      document.getElementById('start-count').textContent = currentCount;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showScreen(id) {
+      clearTimeout(autoNextTimer);
+      ['screen-home', 'screen-quiz', 'screen-result'].forEach(s => {
+        document.getElementById(s).classList.add('hidden');
+      });
+      const target = document.getElementById(id);
+      target.classList.remove('hidden');
+      target.classList.remove('animate-fade-in');
+      void target.offsetWidth;
+      target.classList.add('animate-fade-in');
+    }
+
+    function goHome() {
+      showScreen('screen-home');
+      updateHomeCounts();
+    }
+
+    function startQuiz(customList = null) {
+      if (customList && customList.length > 0) {
+        quizList = [...customList];
+      } else {
+        const lesson = document.getElementById('lesson-select').value;
+        quizList = getFilteredQuestions(selectedMode, lesson);
+      }
+
+      if (quizList.length === 0) return;
+
+      if (document.getElementById('opt-shuffle').checked) {
+        quizList = shuffleArray(quizList);
+      }
+
+      currentIndex = 0;
+      score = 0;
+      correctCount = 0;
+      streak = 0;
+      maxStreak = 0;
+      wrongQuestions = [];
+
+      document.getElementById('q-total').textContent = quizList.length;
+      updateStatsUI();
+      showScreen('screen-quiz');
+      renderQuestion();
+    }
+
+    function retryWrong() {
+      if (wrongQuestions.length === 0) return;
+      startQuiz(wrongQuestions);
+    }
+
+    function updateStatsUI() {
+      document.getElementById('q-current').textContent = currentIndex + 1;
+      document.getElementById('q-score').textContent = score;
+      document.getElementById('q-streak').textContent = streak;
+      const pct = (currentIndex / quizList.length) * 100;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      clearTimeout(autoNextTimer);
+      answeredCurrent = false;
+      const item = quizList[currentIndex];
+
+      updateStatsUI();
+
+      // Badges
+      document.getElementById('badge-lesson').textContent = LESSON_TITLES[item.lesson] || `Bài ${item.lesson}`;
+      const badgeType = document.getElementById('badge-type');
+      if (item.type === 'mcq') {
+        badgeType.textContent = 'Trắc nghiệm (A/B/C/D)';
+        badgeType.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300';
+      } else {
+        badgeType.textContent = 'Đúng / Sai (4 ý)';
+        badgeType.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-100 dark:bg-purple-900/60 text-purple-700 dark:text-purple-300';
+      }
+
+      // Question text
+      document.getElementById('question-text').textContent = item.q;
+
+      // Extra Table / Schema / SQL block
+      const extraEl = document.getElementById('question-extra');
+      if (item.extraHtml) {
+        extraEl.innerHTML = item.extraHtml;
+        extraEl.classList.remove('hidden');
+      } else {
+        extraEl.innerHTML = '';
+        extraEl.classList.add('hidden');
+      }
+
+      // Hide feedback & buttons
+      document.getElementById('feedback-banner').classList.add('hidden');
+      document.getElementById('btn-next').classList.add('hidden');
+      document.getElementById('btn-check-tf').classList.add('hidden');
+
+      const mcqEl = document.getElementById('mcq-container');
+      const tfEl = document.getElementById('tf-container');
+
+      if (item.type === 'mcq') {
+        tfEl.classList.add('hidden');
+        mcqEl.classList.remove('hidden');
+        mcqEl.innerHTML = item.options.map((opt, idx) => `
+          <button
+            id="mcq-opt-${idx}"
+            onclick="selectMCQ(${idx})"
+            class="w-full p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/60 dark:hover:bg-indigo-950/40 text-left transition-all flex items-start gap-3 group focus:outline-none">
+            <span class="w-8 h-8 rounded-xl bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 font-bold text-sm flex items-center justify-center shrink-0 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-600 transition-colors">
+              ${LABELS[idx]}
+            </span>
+            <span class="text-sm sm:text-base font-medium leading-snug pt-0.5">${opt}</span>
+          </button>
+        `).join('');
+      } else {
+        mcqEl.classList.add('hidden');
+        tfEl.classList.remove('hidden');
+        tfSelections = item.items.map(() => null);
+        tfEl.innerHTML = item.items.map((sub, idx) => `
+          <div id="tf-row-${idx}" class="p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
+            <div class="text-sm sm:text-base font-medium leading-snug flex-1">
+              <span class="font-bold text-indigo-600 dark:text-indigo-400 mr-1.5">${LABELS[idx].toLowerCase()})</span>${sub.text}
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                id="tf-btn-${idx}-true"
+                onclick="selectTF(${idx}, true)"
+                class="flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm hover:border-emerald-400 transition-all">
+                Đúng
+              </button>
+              <button
+                id="tf-btn-${idx}-false"
+                onclick="selectTF(${idx}, false)"
+                class="flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm hover:border-rose-400 transition-all">
+                Sai
+              </button>
+            </div>
+          </div>
+        `).join('');
+        document.getElementById('btn-check-tf').classList.remove('hidden');
+      }
+    }
+
+    // Handle MCQ Selection
+    function selectMCQ(idx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const item = quizList[currentIndex];
+      const isCorrect = idx === item.answer;
+
+      // Disable all buttons and style them
+      item.options.forEach((_, i) => {
+        const btn = document.getElementById(`mcq-opt-${i}`);
+        btn.disabled = true;
+        if (i === item.answer) {
+          btn.className = 'w-full p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-100 text-left flex items-start gap-3 animate-pop';
+          btn.querySelector('span').className = 'w-8 h-8 rounded-xl bg-emerald-500 text-white font-bold text-sm flex items-center justify-center shrink-0';
+        } else if (i === idx && !isCorrect) {
+          btn.className = 'w-full p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-100 text-left flex items-start gap-3';
+          btn.querySelector('span').className = 'w-8 h-8 rounded-xl bg-rose-500 text-white font-bold text-sm flex items-center justify-center shrink-0';
+        } else {
+          btn.className = 'w-full p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/30 text-slate-400 dark:text-slate-500 text-left flex items-start gap-3 opacity-60';
+        }
+      });
+
+      if (isCorrect) {
+        score += 10;
+        correctCount++;
+        streak++;
+        if (streak > maxStreak) maxStreak = streak;
+        showFeedback(true, 'Chính xác! +10 điểm 🎉');
+        pulseStreak();
+        if (document.getElementById('opt-autonext').checked) {
+          autoNextTimer = setTimeout(nextQuestion, 850);
+        }
+      } else {
+        streak = 0;
+        wrongQuestions.push(item);
+        showFeedback(false, `Chưa đúng! Đáp án đúng là ${LABELS[item.answer]}.`);
+      }
+
+      document.getElementById('q-score').textContent = score;
+      document.getElementById('q-streak').textContent = streak;
+      showNextButton();
+    }
+
+    // Handle True/False Selection
+    function selectTF(idx, val) {
+      if (answeredCurrent) return;
+      tfSelections[idx] = val;
+
+      const btnT = document.getElementById(`tf-btn-${idx}-true`);
+      const btnF = document.getElementById(`tf-btn-${idx}-false`);
+
+      if (val === true) {
+        btnT.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-indigo-600 bg-indigo-600 text-white font-bold text-sm shadow-sm transition-all';
+        btnF.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm hover:border-rose-400 transition-all';
+      } else {
+        btnF.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-indigo-600 bg-indigo-600 text-white font-bold text-sm shadow-sm transition-all';
+        btnT.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm hover:border-emerald-400 transition-all';
+      }
+    }
+
+    function checkTF() {
+      if (answeredCurrent) return;
+      const item = quizList[currentIndex];
+      const unanswered = tfSelections.some(v => v === null);
+      if (unanswered) {
+        showFeedback(false, 'Vui lòng chọn Đúng hoặc Sai cho cả 4 ý trước khi kiểm tra nhé!');
+        return;
+      }
+
+      answeredCurrent = true;
+      let rightItems = 0;
+
+      item.items.forEach((sub, idx) => {
+        const userVal = tfSelections[idx];
+        const isCorrect = userVal === sub.answer;
+        if (isCorrect) rightItems++;
+
+        const row = document.getElementById(`tf-row-${idx}`);
+        const btnT = document.getElementById(`tf-btn-${idx}-true`);
+        const btnF = document.getElementById(`tf-btn-${idx}-false`);
+        btnT.disabled = true;
+        btnF.disabled = true;
+
+        if (isCorrect) {
+          row.className = 'p-3.5 sm:p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all';
+        } else {
+          row.className = 'p-3.5 sm:p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all';
+        }
+
+        // Highlight actual correct answer button
+        if (sub.answer === true) {
+          btnT.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white font-bold text-sm';
+          btnF.className = userVal === false
+            ? 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-rose-500 bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-bold text-sm line-through'
+            : 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-slate-400 font-bold text-sm opacity-50';
+        } else {
+          btnF.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white font-bold text-sm';
+          btnT.className = userVal === true
+            ? 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-rose-500 bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-bold text-sm line-through'
+            : 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-slate-400 font-bold text-sm opacity-50';
+        }
+      });
+
+      document.getElementById('btn-check-tf').classList.add('hidden');
+
+      if (rightItems === 4) {
+        score += 10;
+        correctCount++;
+        streak++;
+        if (streak > maxStreak) maxStreak = streak;
+        showFeedback(true, 'Xuất sắc! Bạn trả lời đúng cả 4/4 ý (+10 điểm).');
+        pulseStreak();
+        if (document.getElementById('opt-autonext').checked) {
+          autoNextTimer = setTimeout(nextQuestion, 1100);
+        }
+      } else {
+        streak = 0;
+        wrongQuestions.push(item);
+        const pts = rightItems * 2;
+        score += pts;
+        showFeedback(false, `Bạn đúng ${rightItems}/4 ý (+${pts} điểm). Hãy xem lại các ý màu đỏ nhé!`);
+      }
+
+      document.getElementById('q-score').textContent = score;
+      document.getElementById('q-streak').textContent = streak;
+      showNextButton();
+    }
+
+    function showFeedback(isSuccess, text) {
+      const banner = document.getElementById('feedback-banner');
+      const icon = document.getElementById('feedback-icon');
+      const msg = document.getElementById('feedback-text');
+      banner.classList.remove('hidden');
+      msg.textContent = text;
+      if (isSuccess) {
+        banner.className = 'mt-5 p-4 rounded-2xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 text-sm font-semibold flex items-center gap-2.5 animate-fade-in';
+        icon.className = 'fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 text-lg';
+      } else {
+        banner.className = 'mt-5 p-4 rounded-2xl border border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 text-sm font-semibold flex items-center gap-2.5 animate-fade-in';
+        icon.className = 'fa-solid fa-circle-xmark text-rose-600 dark:text-rose-400 text-lg';
+      }
+    }
+
+    function pulseStreak() {
+      const badge = document.getElementById('q-streak-badge');
+      badge.classList.remove('animate-pop');
+      void badge.offsetWidth;
+      badge.classList.add('animate-pop');
+    }
+
+    function showNextButton() {
+      const btn = document.getElementById('btn-next');
+      const label = document.getElementById('btn-next-label');
+      btn.classList.remove('hidden');
+      label.textContent = currentIndex === quizList.length - 1 ? 'Xem kết quả' : 'Câu tiếp theo';
+    }
+
+    function nextQuestion() {
+      clearTimeout(autoNextTimer);
+      if (currentIndex < quizList.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      document.getElementById('progress-bar').style.width = '100%';
+      const total = quizList.length;
+      const accuracy = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      document.getElementById('res-score').textContent = score;
+      document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('res-correct').textContent = `${correctCount}/${total}`;
+      document.getElementById('res-streak').textContent = maxStreak;
+      document.getElementById('res-wrong-count').textContent = wrongQuestions.length;
+
+      const btnRetryWrong = document.getElementById('btn-retry-wrong');
+      if (wrongQuestions.length === 0) {
+        btnRetryWrong.classList.add('hidden');
+        document.getElementById('result-emoji').textContent = '🎉';
+        document.getElementById('result-subtitle').textContent = 'Tuyệt đối! Bạn không làm sai câu nào!';
+      } else {
+        btnRetryWrong.classList.remove('hidden');
+        document.getElementById('result-emoji').textContent = accuracy >= 80 ? '🏆' : (accuracy >= 50 ? '💪' : '📚');
+        document.getElementById('result-subtitle').textContent = accuracy >= 80
+          ? 'Phong độ rất tốt! Hãy ôn thêm vài câu sai để đạt điểm tối đa.'
+          : 'Cố lên! Bấm "Ôn lại các câu sai" để ghi nhớ chắc hơn nhé.';
+      }
+
+      showScreen('screen-result');
+    }
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      const quizVisible = !document.getElementById('screen-quiz').classList.contains('hidden');
+      if (!quizVisible) return;
+
+      const key = e.key.toLowerCase();
+      const item = quizList[currentIndex];
+
+      if (!answeredCurrent && item.type === 'mcq') {
+        if (key === 'a' || key === '1') selectMCQ(0);
+        else if (key === 'b' || key === '2') selectMCQ(1);
+        else if (key === 'c' || key === '3') selectMCQ(2);
+        else if (key === 'd' || key === '4') selectMCQ(3);
+      } else if (answeredCurrent && (key === 'enter' || key === ' ')) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Init
+    window.onload = function () {
+      initTheme();
+      selectMode('all');
+    };
+  </script>
+</body>
+</html>
