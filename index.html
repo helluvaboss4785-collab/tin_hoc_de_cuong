@@ -6,10 +6,10 @@
   <title>Ôn Tập Tin Học 11 – Cuối HK1 (Kết Nối Tri Thức)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Font: Inter -->
+  <!-- Google Fonts: Nunito (soft rounded headings) + Be Vietnam Pro (crisp Vietnamese body) + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script>
@@ -18,138 +18,370 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            display: ['Nunito', 'Be Vietnam Pro', 'sans-serif'],
+            sans: ['Be Vietnam Pro', 'Nunito', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-            }
+            cream: {
+              50: '#FFFCF7',
+              100: '#FBF6EE',
+              200: '#F4EADC',
+              300: '#EADCCB',
+              400: '#DCC6AE',
+              500: '#C5A98C',
+            },
+            cocoa: {
+              50: '#F5EFE9',
+              100: '#E9DED3',
+              200: '#D8C5B0',
+              300: '#B89F88',
+              400: '#8F7560',
+              500: '#6E5849',
+              600: '#533F32',
+              700: '#3B2B20',
+              800: '#2E231C',
+              900: '#211914',
+              950: '#18110D',
+            },
+            caramel: {
+              50: '#FDF3EC',
+              100: '#F9E2D2',
+              200: '#F0C3A4',
+              300: '#E3A074',
+              400: '#D48252',
+              500: '#C67247',
+              600: '#B05D35',
+              700: '#8F4826',
+            },
+            matcha: {
+              50: '#EFF6EE',
+              100: '#DCECD9',
+              200: '#BBD8B6',
+              400: '#7FB17C',
+              500: '#5F945C',
+              600: '#497A47',
+              700: '#355E34',
+              800: '#274627',
+            },
+            berry: {
+              50: '#FDF0EE',
+              100: '#FADAD5',
+              200: '#F2B5AC',
+              400: '#DF7B6D',
+              500: '#CC5E50',
+              600: '#B2493C',
+              700: '#8F362B',
+              800: '#6E2820',
+            },
+            honey: {
+              50: '#FFF8E7',
+              100: '#FCECC4',
+              200: '#F5D68E',
+              400: '#DDA742',
+              500: '#C48B28',
+              600: '#9F6D1A',
+              700: '#7C5412',
+            },
           }
         }
       }
     }
   </script>
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
+    :root {
+      --cream-bg: #FBF6EE;
+      --cream-card: #FFFCF7;
+      --cream-border: #EADCCB;
+      --cream-shadow: 0 22px 48px -20px rgba(96, 68, 46, 0.16), 0 6px 16px -6px rgba(96, 68, 46, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --cream-shadow-sm: 0 8px 20px -10px rgba(96, 68, 46, 0.15), 0 2px 6px -2px rgba(96, 68, 46, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      --caramel-btn-shadow: 0 10px 24px -8px rgba(176, 93, 53, 0.45), 0 3px 0 #944B29, inset 0 1px 0 rgba(255, 240, 224, 0.45);
+      --caramel-btn-shadow-active: 0 4px 12px -4px rgba(176, 93, 53, 0.35), 0 1px 0 #944B29;
     }
+
+    html.dark {
+      --cream-bg: #1E1612;
+      --cream-card: #2B201A;
+      --cream-border: #46352A;
+      --cream-shadow: 0 22px 48px -20px rgba(0, 0, 0, 0.55), 0 6px 16px -6px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 235, 210, 0.06);
+      --cream-shadow-sm: 0 8px 20px -10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 235, 210, 0.05);
+      --caramel-btn-shadow: 0 10px 24px -8px rgba(198, 114, 71, 0.4), 0 3px 0 #7E3F22, inset 0 1px 0 rgba(255, 236, 215, 0.25);
+      --caramel-btn-shadow-active: 0 4px 12px -4px rgba(198, 114, 71, 0.3), 0 1px 0 #7E3F22;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', 'Nunito', sans-serif;
+      background-color: var(--cream-bg);
+      background-image:
+        radial-gradient(ellipse 68% 55% at 12% 8%, rgba(249, 226, 210, 0.65) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 50% at 88% 14%, rgba(252, 236, 196, 0.55) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 45% at 80% 92%, rgba(220, 236, 217, 0.42) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 45% at 16% 88%, rgba(244, 234, 220, 0.7) 0%, transparent 65%);
+      background-attachment: fixed;
+    }
+
+    html.dark body {
+      background-image:
+        radial-gradient(ellipse 65% 55% at 14% 10%, rgba(198, 114, 71, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 58% 48% at 86% 18%, rgba(196, 139, 40, 0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 52% 45% at 82% 90%, rgba(95, 148, 92, 0.08) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 45% at 15% 88%, rgba(83, 63, 50, 0.25) 0%, transparent 65%);
+    }
+
+    /* Subtle warm paper grain overlay */
+    .cream-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    html.dark .cream-grain {
+      opacity: 0.04;
+    }
+
+    .cream-card {
+      background: var(--cream-card);
+      border: 1.5px solid var(--cream-border);
+      box-shadow: var(--cream-shadow);
+    }
+
+    .cream-pill {
+      background: var(--cream-card);
+      border: 1.5px solid var(--cream-border);
+      box-shadow: var(--cream-shadow-sm);
+    }
+
+    .cream-btn-primary {
+      background: linear-gradient(180deg, #D17D50 0%, #BD673C 100%);
+      color: #FFFBF5;
+      box-shadow: var(--caramel-btn-shadow);
+      transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+    }
+    .cream-btn-primary:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+    .cream-btn-primary:active {
+      transform: translateY(1px);
+      box-shadow: var(--caramel-btn-shadow-active);
+    }
+
+    .cream-btn-berry {
+      background: linear-gradient(180deg, #D66D5E 0%, #BE5244 100%);
+      color: #FFFBF5;
+      box-shadow: 0 10px 22px -8px rgba(178, 73, 60, 0.42), 0 3px 0 #8F362B, inset 0 1px 0 rgba(255, 240, 236, 0.35);
+      transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+    }
+    .cream-btn-berry:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+    .cream-btn-berry:active {
+      transform: translateY(1px);
+    }
+
+    .cream-btn-matcha {
+      background: linear-gradient(180deg, #6EA36B 0%, #538451 100%);
+      color: #FFFBF5;
+      box-shadow: 0 10px 22px -8px rgba(73, 122, 71, 0.4), 0 3px 0 #396137, inset 0 1px 0 rgba(239, 246, 238, 0.35);
+      transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+    }
+    .cream-btn-matcha:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+    .cream-btn-matcha:active {
+      transform: translateY(1px);
+    }
+
+    /* Soft cream toggle switch */
+    .cream-switch {
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      width: 44px;
+      height: 26px;
+      border-radius: 9999px;
+      background-color: #E5D6C3;
+      border: 1.5px solid #D5C0A7;
+      transition: background-color 200ms ease, border-color 200ms ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    html.dark .cream-switch {
+      background-color: #3D2E25;
+      border-color: #564236;
+    }
+    .cream-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 19px;
+      height: 19px;
+      border-radius: 9999px;
+      background-color: #FFFCF7;
+      box-shadow: 0 2px 5px rgba(70, 48, 30, 0.22);
+      transition: transform 220ms cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    .cream-switch:checked {
+      background-color: #C67247;
+      border-color: #B05D35;
+    }
+    .cream-switch:checked::after {
+      transform: translateX(18px);
+    }
+
+    /* Custom select arrow */
+    .cream-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238F4826' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 42px;
+    }
+    html.dark .cream-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23E3A074' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+
+    /* Accessible visible focus */
+    button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 2.5px solid #C67247;
+      outline-offset: 2px;
+    }
+
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-in {
-      animation: fadeIn 0.3s ease-out forwards;
+      animation: fadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes pulsePop {
       0% { transform: scale(1); }
-      50% { transform: scale(1.04); }
+      50% { transform: scale(1.035); }
       100% { transform: scale(1); }
     }
     .animate-pop {
-      animation: pulsePop 0.25s ease-out;
+      animation: pulsePop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    /* Custom scrollbar */
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade-in, .animate-pop {
+        animation: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Custom warm scrollbar */
     ::-webkit-scrollbar {
-      width: 6px;
+      width: 7px;
+      height: 7px;
     }
     ::-webkit-scrollbar-track {
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: #94a3b8;
+      background: #D5C0A7;
       border-radius: 9999px;
+    }
+    html.dark ::-webkit-scrollbar-thumb {
+      background: #533F32;
     }
   </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950 text-slate-800 dark:text-slate-100 transition-colors duration-300 flex flex-col">
+<body class="min-h-screen text-cocoa-700 dark:text-cream-100 transition-colors duration-300 flex flex-col relative selection:bg-caramel-200 selection:text-cocoa-800">
+  <div class="cream-grain" aria-hidden="true"></div>
 
   <!-- Top Navbar -->
-  <header class="w-full max-w-4xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between">
-    <button onclick="goHome()" class="flex items-center gap-2.5 group focus:outline-none">
-      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-purple-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
-        <i class="fa-solid fa-laptop-code text-lg"></i>
+  <header class="relative z-10 w-full max-w-4xl mx-auto px-4 pt-5 pb-2 flex items-center justify-between">
+    <button onclick="goHome()" class="flex items-center gap-3 group cursor-pointer rounded-2xl pr-2 py-1">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-caramel-400 to-caramel-600 flex items-center justify-center text-cream-50 shadow-[0_6px_16px_-4px_rgba(176,93,53,0.45),inset_0_1px_0_rgba(255,245,235,0.45)] group-hover:scale-105 transition-transform duration-200">
+        <i class="fa-solid fa-laptop-code text-lg" aria-hidden="true"></i>
       </div>
       <div class="text-left">
-        <h1 class="font-bold text-base sm:text-lg leading-tight bg-gradient-to-r from-blue-700 to-purple-700 dark:from-blue-400 dark:to-purple-400 bg-clip-text text-transparent">
-          Tin Học 11 • CK1
+        <h1 class="font-display font-extrabold text-lg sm:text-xl leading-tight text-cocoa-700 dark:text-cream-100 tracking-tight">
+          Tin Học 11 <span class="text-caramel-600 dark:text-caramel-300">• CK1</span>
         </h1>
-        <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">Kết nối tri thức với cuộc sống</p>
+        <p class="text-[11px] sm:text-xs text-cocoa-500 dark:text-cocoa-200 font-medium">Kết nối tri thức với cuộc sống</p>
       </div>
     </button>
 
     <div class="flex items-center gap-2">
       <!-- Toggle Dark Mode -->
-      <button onclick="toggleDarkMode()" title="Chuyển chế độ Sáng / Tối" class="w-10 h-10 rounded-xl bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm flex items-center justify-center text-slate-600 dark:text-amber-400 hover:bg-white dark:hover:bg-slate-800 transition-all">
-        <i id="theme-icon" class="fa-solid fa-moon"></i>
+      <button onclick="toggleDarkMode()" aria-label="Chuyển chế độ Sáng / Tối" title="Chuyển chế độ Sáng / Tối (Creamie / Mocha)" class="cream-pill w-11 h-11 rounded-2xl flex items-center justify-center text-caramel-600 dark:text-honey-400 hover:bg-cream-200/70 dark:hover:bg-cocoa-700/80 transition-colors cursor-pointer">
+        <i id="theme-icon" class="fa-solid fa-moon text-base" aria-hidden="true"></i>
       </button>
     </div>
   </header>
 
   <!-- Main Container -->
-  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-4 flex flex-col justify-center">
+  <main class="relative z-10 flex-1 w-full max-w-4xl mx-auto px-4 py-5 flex flex-col justify-center">
 
     <!-- ==================== HOME SCREEN ==================== -->
     <section id="screen-home" class="animate-fade-in">
-      <div class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md rounded-3xl shadow-xl shadow-indigo-500/10 border border-white dark:border-slate-800 p-6 sm:p-8">
-        <div class="text-center mb-6">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 mb-3">
-            <i class="fa-solid fa-bolt"></i> Ôn tập nhanh • Bài 9 → Bài 15
+      <div class="cream-card rounded-[28px] p-6 sm:p-9">
+        <div class="text-center mb-7">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-honey-100 dark:bg-honey-700/35 text-honey-700 dark:text-honey-200 border border-honey-200 dark:border-honey-600/40 mb-3.5">
+            <i class="fa-solid fa-mug-hot" aria-hidden="true"></i> Ôn tập nhẹ nhàng • Bài 9 → Bài 15
           </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-            Đề Cương Trắc Nghiệm & Đúng/Sai
+          <h2 class="font-display text-2xl sm:text-4xl font-black tracking-tight text-cocoa-700 dark:text-cream-50">
+            Đề Cương Trắc Nghiệm &amp; Đúng/Sai
           </h2>
-          <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-1.5">
-            Chọn chế độ chơi và bài học bạn muốn luyện tập để bắt đầu ngay.
+          <p class="text-sm sm:text-base text-cocoa-500 dark:text-cocoa-200 mt-2 max-w-xl mx-auto leading-relaxed">
+            Chọn chế độ luyện tập và bài học bạn muốn ôn. Chậm lại một chút, đọc kỹ và làm chắc từng câu nhé.
           </p>
         </div>
 
         <!-- Mode Selection -->
-        <div class="mb-5">
-          <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
-            <i class="fa-solid fa-layer-group text-indigo-500 mr-1.5"></i>1. Chế độ chơi
+        <div class="mb-6">
+          <label class="block text-sm font-bold text-cocoa-600 dark:text-cream-200 mb-2.5">
+            <i class="fa-solid fa-layer-group text-caramel-600 dark:text-caramel-300 mr-1.5" aria-hidden="true"></i>1. Chế độ luyện tập
           </label>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <button data-mode="all" onclick="selectMode('all')" class="mode-btn p-3 rounded-2xl border-2 text-left transition-all flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-infinity"></i>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button data-mode="all" onclick="selectMode('all')" class="mode-btn p-3.5 rounded-2xl border-2 text-left transition-all flex items-center gap-3 cursor-pointer">
+              <div class="w-10 h-10 rounded-xl bg-caramel-100 dark:bg-caramel-700/40 text-caramel-700 dark:text-caramel-200 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-infinity" aria-hidden="true"></i>
               </div>
               <div>
-                <div class="font-bold text-sm">Tất cả</div>
-                <div class="text-xs text-slate-500 dark:text-slate-400" id="count-all">84 câu</div>
+                <div class="font-display font-extrabold text-sm sm:text-base">Tất cả</div>
+                <div class="text-xs text-cocoa-500 dark:text-cocoa-200 font-medium" id="count-all">84 câu</div>
               </div>
             </button>
-            <button data-mode="mcq" onclick="selectMode('mcq')" class="mode-btn p-3 rounded-2xl border-2 text-left transition-all flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-900/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-list-check"></i>
+            <button data-mode="mcq" onclick="selectMode('mcq')" class="mode-btn p-3.5 rounded-2xl border-2 text-left transition-all flex items-center gap-3 cursor-pointer">
+              <div class="w-10 h-10 rounded-xl bg-honey-100 dark:bg-honey-700/40 text-honey-700 dark:text-honey-200 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-list-check" aria-hidden="true"></i>
               </div>
               <div>
-                <div class="font-bold text-sm">Trắc nghiệm</div>
-                <div class="text-xs text-slate-500 dark:text-slate-400" id="count-mcq">70 câu A/B/C/D</div>
+                <div class="font-display font-extrabold text-sm sm:text-base">Trắc nghiệm</div>
+                <div class="text-xs text-cocoa-500 dark:text-cocoa-200 font-medium" id="count-mcq">70 câu A/B/C/D</div>
               </div>
             </button>
-            <button data-mode="tf" onclick="selectMode('tf')" class="mode-btn p-3 rounded-2xl border-2 text-left transition-all flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-900/60 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
-                <i class="fa-solid fa-check-double"></i>
+            <button data-mode="tf" onclick="selectMode('tf')" class="mode-btn p-3.5 rounded-2xl border-2 text-left transition-all flex items-center gap-3 cursor-pointer">
+              <div class="w-10 h-10 rounded-xl bg-matcha-100 dark:bg-matcha-700/40 text-matcha-700 dark:text-matcha-200 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-check-double" aria-hidden="true"></i>
               </div>
               <div>
-                <div class="font-bold text-sm">Đúng / Sai</div>
-                <div class="text-xs text-slate-500 dark:text-slate-400" id="count-tf">14 câu (56 ý)</div>
+                <div class="font-display font-extrabold text-sm sm:text-base">Đúng / Sai</div>
+                <div class="text-xs text-cocoa-500 dark:text-cocoa-200 font-medium" id="count-tf">14 câu (56 ý)</div>
               </div>
             </button>
           </div>
         </div>
 
         <!-- Lesson Filter -->
-        <div class="mb-5">
-          <label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
-            <i class="fa-solid fa-book-open text-purple-500 mr-1.5"></i>2. Lọc theo bài học
+        <div class="mb-6">
+          <label for="lesson-select" class="block text-sm font-bold text-cocoa-600 dark:text-cream-200 mb-2.5">
+            <i class="fa-solid fa-book-open text-matcha-600 dark:text-matcha-400 mr-1.5" aria-hidden="true"></i>2. Lọc theo bài học
           </label>
-          <select id="lesson-select" onchange="updateHomeCounts()" class="w-full p-3.5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 font-medium text-sm focus:outline-none focus:border-indigo-500 transition-colors cursor-pointer">
-            <option value="all">📚 Tất cả các bài (Bài 9 → Bài 15)</option>
+          <select id="lesson-select" onchange="updateHomeCounts()" class="cream-select w-full p-3.5 rounded-2xl border-2 border-cream-300 dark:border-cocoa-600 bg-cream-100 dark:bg-cocoa-900/70 text-cocoa-700 dark:text-cream-100 font-semibold text-sm focus:border-caramel-500 transition-colors cursor-pointer">
+            <option value="all">Tất cả các bài (Bài 9 → Bài 15)</option>
             <option value="9">Bài 9: Giao tiếp an toàn trên Internet</option>
             <option value="10">Bài 10: Lưu trữ dữ liệu và khai thác thông tin phục vụ quản lí</option>
             <option value="11">Bài 11: Cơ sở dữ liệu</option>
@@ -162,33 +394,33 @@
 
         <!-- Options -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7">
-          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 cursor-pointer select-none hover:border-indigo-300 transition-colors">
+          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-cream-100/90 dark:bg-cocoa-900/55 border border-cream-300 dark:border-cocoa-600/80 cursor-pointer select-none hover:border-caramel-300 dark:hover:border-caramel-500 transition-colors">
             <div class="flex items-center gap-2.5">
-              <i class="fa-solid fa-shuffle text-indigo-500"></i>
-              <span class="text-sm font-medium">Xáo trộn câu hỏi</span>
+              <i class="fa-solid fa-shuffle text-caramel-600 dark:text-caramel-300" aria-hidden="true"></i>
+              <span class="text-sm font-semibold text-cocoa-700 dark:text-cream-100">Xáo trộn câu hỏi</span>
             </div>
-            <input id="opt-shuffle" type="checkbox" checked class="w-5 h-5 accent-indigo-600 rounded cursor-pointer">
+            <input id="opt-shuffle" type="checkbox" checked class="cream-switch">
           </label>
 
-          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 cursor-pointer select-none hover:border-indigo-300 transition-colors">
+          <label class="flex items-center justify-between p-3.5 rounded-2xl bg-cream-100/90 dark:bg-cocoa-900/55 border border-cream-300 dark:border-cocoa-600/80 cursor-pointer select-none hover:border-caramel-300 dark:hover:border-caramel-500 transition-colors">
             <div class="flex items-center gap-2.5">
-              <i class="fa-solid fa-forward-fast text-purple-500"></i>
-              <span class="text-sm font-medium">Tự qua câu khi đúng</span>
+              <i class="fa-solid fa-forward-fast text-matcha-600 dark:text-matcha-400" aria-hidden="true"></i>
+              <span class="text-sm font-semibold text-cocoa-700 dark:text-cream-100">Tự qua câu khi đúng</span>
             </div>
-            <input id="opt-autonext" type="checkbox" class="w-5 h-5 accent-purple-600 rounded cursor-pointer">
+            <input id="opt-autonext" type="checkbox" class="cream-switch">
           </label>
         </div>
 
         <!-- Start Button -->
-        <button onclick="startQuiz()" class="w-full py-4 rounded-2xl font-bold text-base sm:text-lg text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:via-indigo-700 hover:to-purple-700 shadow-lg shadow-indigo-500/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2.5">
-          <i class="fa-solid fa-play"></i>
+        <button onclick="startQuiz()" class="cream-btn-primary w-full py-4 rounded-2xl font-display font-extrabold text-base sm:text-lg flex items-center justify-center gap-2.5 cursor-pointer">
+          <i class="fa-solid fa-play text-sm" aria-hidden="true"></i>
           Bắt đầu ôn tập (<span id="start-count">84</span> câu)
         </button>
 
         <!-- Shortcut Hint -->
-        <p class="text-center text-xs text-slate-400 dark:text-slate-500 mt-4">
-          <i class="fa-regular fa-keyboard mr-1"></i>
-          Mẹo: Dùng phím <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-mono text-[10px]">A/B/C/D</kbd> hoặc <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-mono text-[10px]">1-4</kbd> để chọn đáp án, <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-mono text-[10px]">Enter</kbd> / <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 font-mono text-[10px]">Space</kbd> để qua câu.
+        <p class="text-center text-xs text-cocoa-400 dark:text-cocoa-300 mt-5 font-medium">
+          <i class="fa-regular fa-keyboard mr-1" aria-hidden="true"></i>
+          Mẹo: Phím <kbd class="px-1.5 py-0.5 rounded-md bg-cream-200 dark:bg-cocoa-700 border border-cream-300 dark:border-cocoa-600 text-cocoa-600 dark:text-cream-100 font-mono text-[10px] font-semibold">A/B/C/D</kbd> hoặc <kbd class="px-1.5 py-0.5 rounded-md bg-cream-200 dark:bg-cocoa-700 border border-cream-300 dark:border-cocoa-600 text-cocoa-600 dark:text-cream-100 font-mono text-[10px] font-semibold">1-4</kbd> chọn đáp án, <kbd class="px-1.5 py-0.5 rounded-md bg-cream-200 dark:bg-cocoa-700 border border-cream-300 dark:border-cocoa-600 text-cocoa-600 dark:text-cream-100 font-mono text-[10px] font-semibold">Enter</kbd> / <kbd class="px-1.5 py-0.5 rounded-md bg-cream-200 dark:bg-cocoa-700 border border-cream-300 dark:border-cocoa-600 text-cocoa-600 dark:text-cream-100 font-mono text-[10px] font-semibold">Space</kbd> qua câu.
         </p>
       </div>
     </section>
@@ -196,45 +428,45 @@
     <!-- ==================== QUIZ SCREEN ==================== -->
     <section id="screen-quiz" class="hidden animate-fade-in">
       <!-- Stats Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
         <div class="flex items-center gap-2">
-          <span class="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold shadow-sm">
-            Câu <span id="q-current" class="text-indigo-600 dark:text-indigo-400">1</span> / <span id="q-total">10</span>
+          <span class="cream-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-cocoa-700 dark:text-cream-100">
+            Câu <span id="q-current" class="text-caramel-600 dark:text-caramel-300">1</span> / <span id="q-total">10</span>
           </span>
-          <span id="q-score-badge" class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-bold shadow-sm">
-            <i class="fa-solid fa-star mr-1"></i><span id="q-score">0</span> điểm
+          <span id="q-score-badge" class="px-3.5 py-1.5 rounded-xl bg-matcha-50 dark:bg-matcha-800/50 border border-matcha-200 dark:border-matcha-600/60 text-matcha-700 dark:text-matcha-200 text-xs sm:text-sm font-bold shadow-sm">
+            <i class="fa-solid fa-star mr-1" aria-hidden="true"></i><span id="q-score">0</span> điểm
           </span>
         </div>
 
         <div class="flex items-center gap-2">
-          <span id="q-streak-badge" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 text-xs sm:text-sm font-bold shadow-sm transition-transform">
-            <i class="fa-solid fa-fire mr-1"></i><span id="q-streak">0</span> streak
+          <span id="q-streak-badge" class="px-3.5 py-1.5 rounded-xl bg-honey-50 dark:bg-honey-700/40 border border-honey-200 dark:border-honey-600/60 text-honey-700 dark:text-honey-200 text-xs sm:text-sm font-bold shadow-sm transition-transform">
+            <i class="fa-solid fa-fire mr-1" aria-hidden="true"></i><span id="q-streak">0</span> streak
           </span>
-          <button onclick="goHome()" class="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-slate-800/90 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 text-xs sm:text-sm font-semibold shadow-sm transition-colors">
-            <i class="fa-solid fa-xmark mr-1"></i>Thoát
+          <button onclick="goHome()" class="cream-pill px-3.5 py-1.5 rounded-xl text-cocoa-600 dark:text-cocoa-200 hover:text-berry-600 dark:hover:text-berry-400 hover:border-berry-200 dark:hover:border-berry-600/60 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+            <i class="fa-solid fa-xmark mr-1" aria-hidden="true"></i>Thoát
           </button>
         </div>
       </div>
 
       <!-- Progress Bar -->
-      <div class="w-full h-2.5 bg-slate-200/80 dark:bg-slate-800 rounded-full overflow-hidden mb-4">
-        <div id="progress-bar" class="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500 transition-all duration-300 rounded-full" style="width: 0%;"></div>
+      <div class="w-full h-3 bg-cream-200 dark:bg-cocoa-800 border border-cream-300/80 dark:border-cocoa-700 rounded-full overflow-hidden mb-4 p-0.5">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-honey-400 via-caramel-400 to-caramel-600 transition-all duration-300 rounded-full" style="width: 0%;"></div>
       </div>
 
       <!-- Question Card -->
-      <div id="question-card" class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-3xl shadow-xl shadow-indigo-500/10 border border-white dark:border-slate-800 p-5 sm:p-7">
+      <div id="question-card" class="cream-card rounded-[28px] p-5 sm:p-8">
         <!-- Badges -->
         <div class="flex flex-wrap items-center gap-2 mb-4">
-          <span id="badge-lesson" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300">
+          <span id="badge-lesson" class="px-3 py-1 rounded-full text-xs font-bold bg-caramel-100 dark:bg-caramel-700/40 text-caramel-700 dark:text-caramel-200 border border-caramel-200/80 dark:border-caramel-600/40">
             Bài 9
           </span>
-          <span id="badge-type" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300">
+          <span id="badge-type" class="px-3 py-1 rounded-full text-xs font-bold bg-honey-100 dark:bg-honey-700/40 text-honey-700 dark:text-honey-200 border border-honey-200/80 dark:border-honey-600/40">
             Trắc nghiệm
           </span>
         </div>
 
         <!-- Question Text -->
-        <h3 id="question-text" class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed mb-4">
+        <h3 id="question-text" class="font-display text-lg sm:text-xl font-extrabold text-cocoa-700 dark:text-cream-50 leading-relaxed mb-5">
           Nội dung câu hỏi...
         </h3>
 
@@ -254,21 +486,21 @@
         </div>
 
         <!-- Feedback Banner -->
-        <div id="feedback-banner" class="hidden mt-5 p-4 rounded-2xl border text-sm font-medium flex items-center justify-between gap-3">
+        <div id="feedback-banner" class="hidden mt-5 p-4 rounded-2xl border text-sm font-semibold flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
-            <i id="feedback-icon" class="fa-solid fa-circle-check text-lg"></i>
+            <i id="feedback-icon" class="fa-solid fa-circle-check text-lg" aria-hidden="true"></i>
             <span id="feedback-text">Chính xác!</span>
           </div>
         </div>
 
         <!-- Action Buttons -->
         <div class="mt-6 flex items-center justify-end gap-3">
-          <button id="btn-check-tf" onclick="checkTF()" class="hidden px-6 py-3 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 shadow-md shadow-indigo-500/25 active:scale-[0.98] transition-all">
-            <i class="fa-solid fa-check mr-1.5"></i>Kiểm tra đáp án
+          <button id="btn-check-tf" onclick="checkTF()" class="cream-btn-matcha hidden px-6 py-3 rounded-2xl font-display font-extrabold text-sm sm:text-base cursor-pointer">
+            <i class="fa-solid fa-check mr-1.5" aria-hidden="true"></i>Kiểm tra đáp án
           </button>
-          <button id="btn-next" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-md shadow-blue-500/25 active:scale-[0.98] transition-all flex items-center gap-2">
+          <button id="btn-next" onclick="nextQuestion()" class="cream-btn-primary hidden px-6 py-3 rounded-2xl font-display font-extrabold text-sm sm:text-base flex items-center gap-2 cursor-pointer">
             <span id="btn-next-label">Câu tiếp theo</span>
-            <i class="fa-solid fa-arrow-right"></i>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -276,45 +508,45 @@
 
     <!-- ==================== RESULT SCREEN ==================== -->
     <section id="screen-result" class="hidden animate-fade-in">
-      <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md rounded-3xl shadow-xl shadow-indigo-500/10 border border-white dark:border-slate-800 p-6 sm:p-8 text-center">
-        <div id="result-emoji" class="text-5xl mb-3">🏆</div>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Hoàn thành ôn tập!</h2>
-        <p id="result-subtitle" class="text-sm sm:text-base text-slate-500 dark:text-slate-400 mt-1 mb-6">
+      <div class="cream-card rounded-[28px] p-6 sm:p-9 text-center">
+        <div id="result-emoji" class="inline-flex w-20 h-20 rounded-3xl bg-honey-100 dark:bg-honey-700/35 border-2 border-honey-200 dark:border-honey-600/50 items-center justify-center text-4xl mb-4 shadow-sm">🏆</div>
+        <h2 class="font-display text-2xl sm:text-3xl font-black text-cocoa-700 dark:text-cream-50">Hoàn thành ôn tập!</h2>
+        <p id="result-subtitle" class="text-sm sm:text-base text-cocoa-500 dark:text-cocoa-200 mt-1.5 mb-7 max-w-md mx-auto">
           Bạn đã làm rất tốt, hãy tiếp tục phát huy nhé!
         </p>
 
         <!-- Stats Grid -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-7">
-          <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900">
-            <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400" id="res-score">0</div>
-            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Tổng điểm</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+          <div class="p-4 rounded-2xl bg-caramel-50 dark:bg-caramel-700/25 border border-caramel-200 dark:border-caramel-600/40">
+            <div class="font-display text-2xl sm:text-3xl font-black text-caramel-700 dark:text-caramel-300" id="res-score">0</div>
+            <div class="text-xs font-semibold text-cocoa-500 dark:text-cocoa-200 mt-1">Tổng điểm</div>
           </div>
-          <div class="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900">
-            <div class="text-2xl font-extrabold text-blue-600 dark:text-blue-400" id="res-accuracy">0%</div>
-            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Chính xác</div>
+          <div class="p-4 rounded-2xl bg-cream-100 dark:bg-cocoa-900/60 border border-cream-300 dark:border-cocoa-600/60">
+            <div class="font-display text-2xl sm:text-3xl font-black text-cocoa-700 dark:text-cream-100" id="res-accuracy">0%</div>
+            <div class="text-xs font-semibold text-cocoa-500 dark:text-cocoa-200 mt-1">Chính xác</div>
           </div>
-          <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-100 dark:border-emerald-900">
-            <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400" id="res-correct">0/0</div>
-            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Số câu đúng</div>
+          <div class="p-4 rounded-2xl bg-matcha-50 dark:bg-matcha-800/40 border border-matcha-200 dark:border-matcha-600/40">
+            <div class="font-display text-2xl sm:text-3xl font-black text-matcha-700 dark:text-matcha-200" id="res-correct">0/0</div>
+            <div class="text-xs font-semibold text-cocoa-500 dark:text-cocoa-200 mt-1">Số câu đúng</div>
           </div>
-          <div class="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-100 dark:border-amber-900">
-            <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400" id="res-streak">0</div>
-            <div class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">Streak cao nhất</div>
+          <div class="p-4 rounded-2xl bg-honey-50 dark:bg-honey-700/30 border border-honey-200 dark:border-honey-600/40">
+            <div class="font-display text-2xl sm:text-3xl font-black text-honey-700 dark:text-honey-200" id="res-streak">0</div>
+            <div class="text-xs font-semibold text-cocoa-500 dark:text-cocoa-200 mt-1">Streak cao nhất</div>
           </div>
         </div>
 
         <!-- Buttons -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <button id="btn-retry-wrong" onclick="retryWrong()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 shadow-lg shadow-rose-500/25 transition-all flex items-center justify-center gap-2">
-            <i class="fa-solid fa-rotate-left"></i>
+          <button id="btn-retry-wrong" onclick="retryWrong()" class="cream-btn-berry w-full sm:w-auto px-6 py-3.5 rounded-2xl font-display font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
             Ôn lại các câu sai (<span id="res-wrong-count">0</span>)
           </button>
-          <button onclick="startQuiz()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 shadow-lg shadow-indigo-500/25 transition-all flex items-center justify-center gap-2">
-            <i class="fa-solid fa-arrows-rotate"></i>
+          <button onclick="startQuiz()" class="cream-btn-primary w-full sm:w-auto px-6 py-3.5 rounded-2xl font-display font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
             Chơi lại
           </button>
-          <button onclick="goHome()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl font-bold text-sm sm:text-base bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all flex items-center justify-center gap-2">
-            <i class="fa-solid fa-house"></i>
+          <button onclick="goHome()" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl font-display font-extrabold text-sm sm:text-base bg-cream-200 dark:bg-cocoa-700 border border-cream-300 dark:border-cocoa-600 text-cocoa-700 dark:text-cream-100 hover:bg-cream-300/70 dark:hover:bg-cocoa-600 transition-colors flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
             Về trang chủ
           </button>
         </div>
@@ -323,7 +555,7 @@
 
   </main>
 
-  <footer class="py-4 text-center text-xs text-slate-400 dark:text-slate-500">
+  <footer class="relative z-10 py-5 text-center text-xs text-cocoa-400 dark:text-cocoa-300 font-medium">
     Tin học 11 – Kết nối tri thức với cuộc sống • Đề cương cuối HK1
   </footer>
 
@@ -441,71 +673,71 @@
         lesson: 10, type: 'tf',
         q: 'Bài 10 - Câu 1: Hình bên dưới là bảng điểm môn Toán của lớp 11A học kì I. Hãy xác định Đúng/Sai cho các nhận định sau:',
         extraHtml: `
-          <div class="rounded-2xl border border-indigo-200 dark:border-slate-700 overflow-hidden shadow-sm">
-            <div class="px-3.5 py-2 bg-indigo-50 dark:bg-slate-800 border-b border-indigo-100 dark:border-slate-700 text-xs font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
-              <i class="fa-solid fa-table"></i> Bảng điểm môn Toán lớp 11A – Học kì I
+          <div class="rounded-2xl border border-cream-300 dark:border-cocoa-600 overflow-hidden shadow-sm">
+            <div class="px-3.5 py-2 bg-cream-200 dark:bg-cocoa-800 border-b border-cream-300 dark:border-cocoa-600 text-xs font-bold text-caramel-700 dark:text-caramel-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-table" aria-hidden="true"></i> Bảng điểm môn Toán lớp 11A – Học kì I
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-xs sm:text-sm text-center border-collapse">
-                <thead class="bg-indigo-600 text-white">
+                <thead class="bg-cocoa-700 dark:bg-cocoa-900 text-cream-50">
                   <tr>
-                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">STT</th>
-                    <th class="px-3 py-2 border border-indigo-500/40 text-left whitespace-nowrap">Họ và tên</th>
-                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap" colspan="4">ĐĐG thường xuyên</th>
-                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">ĐĐG giữa kì</th>
-                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">ĐĐG cuối kì</th>
+                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">STT</th>
+                    <th class="px-3 py-2 border border-cocoa-600/60 text-left whitespace-nowrap">Họ và tên</th>
+                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap" colspan="4">ĐĐG thường xuyên</th>
+                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">ĐĐG giữa kì</th>
+                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">ĐĐG cuối kì</th>
                   </tr>
                 </thead>
-                <tbody class="bg-white dark:bg-slate-900">
-                  <tr class="hover:bg-indigo-50/50 dark:hover:bg-slate-800/50">
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-medium">1</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap font-medium">Dương Hồng Anh</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">8</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">7</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700"></td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">7</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">9</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">8</td>
+                <tbody class="bg-cream-50 dark:bg-cocoa-800/80 text-cocoa-700 dark:text-cream-100">
+                  <tr class="hover:bg-caramel-50/70 dark:hover:bg-cocoa-700/60">
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-medium">1</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap font-medium">Dương Hồng Anh</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">8</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">7</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600"></td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">7</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">9</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">8</td>
                   </tr>
-                  <tr class="bg-slate-50/70 dark:bg-slate-800/30 hover:bg-indigo-50/50 dark:hover:bg-slate-800/50">
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-medium">2</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap font-medium">Lương Việt Anh</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700"></td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">5</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">6</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">5</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">5</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">5</td>
+                  <tr class="bg-cream-100/80 dark:bg-cocoa-900/40 hover:bg-caramel-50/70 dark:hover:bg-cocoa-700/60">
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-medium">2</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap font-medium">Lương Việt Anh</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600"></td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">5</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">6</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">5</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">5</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">5</td>
                   </tr>
-                  <tr class="hover:bg-indigo-50/50 dark:hover:bg-slate-800/50">
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-medium">3</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap font-medium">Nguyễn Kì Duyên</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">7</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700"></td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">8</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">0</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">10</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">9</td>
+                  <tr class="hover:bg-caramel-50/70 dark:hover:bg-cocoa-700/60">
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-medium">3</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap font-medium">Nguyễn Kì Duyên</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">7</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600"></td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">8</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">0</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">10</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">9</td>
                   </tr>
-                  <tr class="bg-slate-50/70 dark:bg-slate-800/30 hover:bg-indigo-50/50 dark:hover:bg-slate-800/50">
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-medium">4</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap font-medium">Bùi Quý Dương</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">5</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">7</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700"></td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">7</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">6</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">6</td>
+                  <tr class="bg-cream-100/80 dark:bg-cocoa-900/40 hover:bg-caramel-50/70 dark:hover:bg-cocoa-700/60">
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-medium">4</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap font-medium">Bùi Quý Dương</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">5</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">7</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600"></td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">7</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">6</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">6</td>
                   </tr>
-                  <tr class="hover:bg-indigo-50/50 dark:hover:bg-slate-800/50">
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-medium">5</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap font-medium">Đỗ Hồng Dương</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700"></td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">7</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">8</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">6</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">6</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">7</td>
+                  <tr class="hover:bg-caramel-50/70 dark:hover:bg-cocoa-700/60">
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-medium">5</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap font-medium">Đỗ Hồng Dương</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600"></td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">7</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">8</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">6</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">6</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">7</td>
                   </tr>
                 </tbody>
               </table>
@@ -533,32 +765,32 @@
         lesson: 11, type: 'tf',
         q: 'Bài 11 - Câu 1: Học sinh Nguyễn Kì Duyên có điểm cuối kì là 9 trong bảng điểm môn Toán, nhưng trong bảng điểm lớp học bên dưới lại ghi là 8. Hãy xác định các phát biểu đúng về yêu cầu đảm bảo tính nhất quán dữ liệu:',
         extraHtml: `
-          <div class="rounded-2xl border border-indigo-200 dark:border-slate-700 overflow-hidden shadow-sm">
-            <div class="px-3.5 py-2 bg-indigo-50 dark:bg-slate-800 border-b border-indigo-100 dark:border-slate-700 text-xs font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
-              <i class="fa-solid fa-table"></i> Bảng điểm lớp học (ghi chép thủ công)
+          <div class="rounded-2xl border border-cream-300 dark:border-cocoa-600 overflow-hidden shadow-sm">
+            <div class="px-3.5 py-2 bg-cream-200 dark:bg-cocoa-800 border-b border-cream-300 dark:border-cocoa-600 text-xs font-bold text-caramel-700 dark:text-caramel-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-table" aria-hidden="true"></i> Bảng điểm lớp học (ghi chép thủ công)
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-xs sm:text-sm text-center border-collapse">
-                <thead class="bg-indigo-600 text-white">
+                <thead class="bg-cocoa-700 dark:bg-cocoa-900 text-cream-50">
                   <tr>
-                    <th class="px-3 py-2 border border-indigo-500/40 text-left whitespace-nowrap">Họ và tên</th>
-                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">Điểm 15 phút</th>
-                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">Điểm 45 Phút</th>
-                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">Điểm cuối kỳ</th>
+                    <th class="px-3 py-2 border border-cocoa-600/60 text-left whitespace-nowrap">Họ và tên</th>
+                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">Điểm 15 phút</th>
+                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">Điểm 45 Phút</th>
+                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">Điểm cuối kỳ</th>
                   </tr>
                 </thead>
-                <tbody class="bg-white dark:bg-slate-900">
+                <tbody class="bg-cream-50 dark:bg-cocoa-800/80 text-cocoa-700 dark:text-cream-100">
                   <tr>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap font-medium">Nguyễn Kì Duyên</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">6</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">8</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-bold text-rose-600 dark:text-rose-400">8</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap font-medium">Nguyễn Kì Duyên</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">6</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">8</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-bold text-berry-600 dark:text-berry-400">8</td>
                   </tr>
-                  <tr class="bg-slate-50/70 dark:bg-slate-800/30">
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap font-medium">Nguyễn Văn Ba</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">9</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">8</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">7</td>
+                  <tr class="bg-cream-100/80 dark:bg-cocoa-900/40">
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap font-medium">Nguyễn Văn Ba</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">9</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">8</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">7</td>
                   </tr>
                 </tbody>
               </table>
@@ -576,23 +808,23 @@
         lesson: 11, type: 'tf',
         q: 'Bài 11 - Câu 3: Quan sát bảng mô tả dữ liệu điểm theo hai cách ghi dưới đây và chọn Đúng/Sai cho các ý về tính cấu trúc và không dư thừa trong CSDL:',
         extraHtml: `
-          <div class="rounded-2xl border border-indigo-200 dark:border-slate-700 overflow-hidden shadow-sm">
+          <div class="rounded-2xl border border-cream-300 dark:border-cocoa-600 overflow-hidden shadow-sm">
             <div class="overflow-x-auto">
               <table class="w-full text-xs sm:text-sm text-left border-collapse">
-                <thead class="bg-indigo-600 text-white">
+                <thead class="bg-cocoa-700 dark:bg-cocoa-900 text-cream-50">
                   <tr>
-                    <th class="px-3.5 py-2 border border-indigo-500/40 whitespace-nowrap">Cách ghi dữ liệu</th>
-                    <th class="px-3.5 py-2 border border-indigo-500/40">Ví dụ</th>
+                    <th class="px-3.5 py-2 border border-cocoa-600/60 whitespace-nowrap">Cách ghi dữ liệu</th>
+                    <th class="px-3.5 py-2 border border-cocoa-600/60">Ví dụ</th>
                   </tr>
                 </thead>
-                <tbody class="bg-white dark:bg-slate-900">
+                <tbody class="bg-cream-50 dark:bg-cocoa-800/80 text-cocoa-700 dark:text-cream-100">
                   <tr>
-                    <td class="px-3.5 py-2 border border-slate-200 dark:border-slate-700 font-semibold whitespace-nowrap text-rose-600 dark:text-rose-400">Không có cấu trúc</td>
-                    <td class="px-3.5 py-2 border border-slate-200 dark:border-slate-700">Nguyễn Kì Duyên: 7 điểm TX, 8 điểm GK, 9 điểm CK</td>
+                    <td class="px-3.5 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold whitespace-nowrap text-berry-600 dark:text-berry-400">Không có cấu trúc</td>
+                    <td class="px-3.5 py-2 border border-cream-300 dark:border-cocoa-600">Nguyễn Kì Duyên: 7 điểm TX, 8 điểm GK, 9 điểm CK</td>
                   </tr>
-                  <tr class="bg-slate-50/70 dark:bg-slate-800/30">
-                    <td class="px-3.5 py-2 border border-slate-200 dark:border-slate-700 font-semibold whitespace-nowrap text-emerald-600 dark:text-emerald-400">Có cấu trúc</td>
-                    <td class="px-3.5 py-2 border border-slate-200 dark:border-slate-700 font-mono">Nguyễn Kì Duyên, 7, 8, 9</td>
+                  <tr class="bg-cream-100/80 dark:bg-cocoa-900/40">
+                    <td class="px-3.5 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold whitespace-nowrap text-matcha-600 dark:text-matcha-400">Có cấu trúc</td>
+                    <td class="px-3.5 py-2 border border-cream-300 dark:border-cocoa-600 font-mono">Nguyễn Kì Duyên, 7, 8, 9</td>
                   </tr>
                 </tbody>
               </table>
@@ -641,26 +873,26 @@
         q: 'Bài 13 - Câu 1: Một trung tâm âm nhạc lưu trữ thông tin theo mô hình quan hệ gồm 3 bảng dưới đây. Hãy xác định Đúng/Sai:',
         extraHtml: `
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div class="rounded-xl border border-indigo-200 dark:border-slate-700 overflow-hidden shadow-sm">
-              <div class="px-3 py-1.5 bg-indigo-600 text-white text-xs font-bold text-center">BẢNG BẢN NHẠC</div>
-              <div class="bg-white dark:bg-slate-900 divide-y divide-slate-200 dark:divide-slate-700 text-xs font-mono text-center">
-                <div class="py-1.5 px-2 font-semibold text-indigo-600 dark:text-indigo-400">MaBanNhac</div>
+            <div class="rounded-xl border border-cream-300 dark:border-cocoa-600 overflow-hidden shadow-sm">
+              <div class="px-3 py-1.5 bg-caramel-600 text-cream-50 text-xs font-bold text-center">BẢNG BẢN NHẠC</div>
+              <div class="bg-cream-50 dark:bg-cocoa-800/80 divide-y divide-cream-200 dark:divide-cocoa-700 text-xs font-mono text-center text-cocoa-700 dark:text-cream-100">
+                <div class="py-1.5 px-2 font-semibold text-caramel-700 dark:text-caramel-300">MaBanNhac</div>
                 <div class="py-1.5 px-2">TenBanNhac</div>
                 <div class="py-1.5 px-2">MaCaSi</div>
               </div>
             </div>
-            <div class="rounded-xl border border-indigo-200 dark:border-slate-700 overflow-hidden shadow-sm">
-              <div class="px-3 py-1.5 bg-purple-600 text-white text-xs font-bold text-center">BẢNG BẢN THU</div>
-              <div class="bg-white dark:bg-slate-900 divide-y divide-slate-200 dark:divide-slate-700 text-xs font-mono text-center">
-                <div class="py-1.5 px-2 font-semibold text-purple-600 dark:text-purple-400">MaBanThu</div>
+            <div class="rounded-xl border border-cream-300 dark:border-cocoa-600 overflow-hidden shadow-sm">
+              <div class="px-3 py-1.5 bg-matcha-600 text-cream-50 text-xs font-bold text-center">BẢNG BẢN THU</div>
+              <div class="bg-cream-50 dark:bg-cocoa-800/80 divide-y divide-cream-200 dark:divide-cocoa-700 text-xs font-mono text-center text-cocoa-700 dark:text-cream-100">
+                <div class="py-1.5 px-2 font-semibold text-matcha-700 dark:text-matcha-300">MaBanThu</div>
                 <div class="py-1.5 px-2">TenBanThu</div>
                 <div class="py-1.5 px-2">NgayThu</div>
               </div>
             </div>
-            <div class="rounded-xl border border-indigo-200 dark:border-slate-700 overflow-hidden shadow-sm">
-              <div class="px-3 py-1.5 bg-blue-600 text-white text-xs font-bold text-center">BẢNG CA SĨ</div>
-              <div class="bg-white dark:bg-slate-900 divide-y divide-slate-200 dark:divide-slate-700 text-xs font-mono text-center">
-                <div class="py-1.5 px-2 font-semibold text-blue-600 dark:text-blue-400">MaCaSi</div>
+            <div class="rounded-xl border border-cream-300 dark:border-cocoa-600 overflow-hidden shadow-sm">
+              <div class="px-3 py-1.5 bg-honey-600 text-cream-50 text-xs font-bold text-center">BẢNG CA SĨ</div>
+              <div class="bg-cream-50 dark:bg-cocoa-800/80 divide-y divide-cream-200 dark:divide-cocoa-700 text-xs font-mono text-center text-cocoa-700 dark:text-cream-100">
+                <div class="py-1.5 px-2 font-semibold text-honey-700 dark:text-honey-300">MaCaSi</div>
                 <div class="py-1.5 px-2">TenCaSi</div>
               </div>
             </div>
@@ -677,54 +909,54 @@
         lesson: 13, type: 'tf',
         q: 'Bài 13 - Câu 2: Đọc kỹ bảng CSDL điểm thi tiếng Anh dưới đây và xác định các nhận định về kiểu dữ liệu và cách tổ chức trường:',
         extraHtml: `
-          <div class="rounded-2xl border border-indigo-200 dark:border-slate-700 overflow-hidden shadow-sm">
-            <div class="px-3.5 py-2 bg-indigo-50 dark:bg-slate-800 border-b border-indigo-100 dark:border-slate-700 text-xs font-bold text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
-              <i class="fa-solid fa-table"></i> CSDL điểm thi tiếng Anh
+          <div class="rounded-2xl border border-cream-300 dark:border-cocoa-600 overflow-hidden shadow-sm">
+            <div class="px-3.5 py-2 bg-cream-200 dark:bg-cocoa-800 border-b border-cream-300 dark:border-cocoa-600 text-xs font-bold text-caramel-700 dark:text-caramel-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-table" aria-hidden="true"></i> CSDL điểm thi tiếng Anh
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-xs sm:text-sm text-center border-collapse">
-                <thead class="bg-indigo-600 text-white">
+                <thead class="bg-cocoa-700 dark:bg-cocoa-900 text-cream-50">
                   <tr>
-                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">SBD</th>
-                    <th class="px-3 py-2 border border-indigo-500/40 text-left whitespace-nowrap">Họ và tên</th>
-                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">Giới tính</th>
-                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">Ngày sinh</th>
-                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">Điểm</th>
-                    <th class="px-3 py-2 border border-indigo-500/40 whitespace-nowrap">Mã kỳ thi</th>
+                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">SBD</th>
+                    <th class="px-3 py-2 border border-cocoa-600/60 text-left whitespace-nowrap">Họ và tên</th>
+                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">Giới tính</th>
+                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">Ngày sinh</th>
+                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">Điểm</th>
+                    <th class="px-3 py-2 border border-cocoa-600/60 whitespace-nowrap">Mã kỳ thi</th>
                   </tr>
                 </thead>
-                <tbody class="bg-white dark:bg-slate-900">
+                <tbody class="bg-cream-50 dark:bg-cocoa-800/80 text-cocoa-700 dark:text-cream-100">
                   <tr>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">1</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap">Phan Việt An</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">Nam</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 whitespace-nowrap">17/10/2005</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">6,25</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-mono">A1001</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">1</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap">Phan Việt An</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">Nam</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 whitespace-nowrap">17/10/2005</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">6,25</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-mono">A1001</td>
                   </tr>
-                  <tr class="bg-slate-50/70 dark:bg-slate-800/30">
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">2</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap">Trần Duy Anh</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">Nam</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 whitespace-nowrap">11/09/2004</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">8,00</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-mono">A1001</td>
+                  <tr class="bg-cream-100/80 dark:bg-cocoa-900/40">
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">2</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap">Trần Duy Anh</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">Nam</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 whitespace-nowrap">11/09/2004</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">8,00</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-mono">A1001</td>
                   </tr>
                   <tr>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">4</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap">Bùi Thị Hương</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">Nữ</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 whitespace-nowrap">20/03/2006</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">9,50</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-mono">A1001</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">4</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap">Bùi Thị Hương</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">Nữ</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 whitespace-nowrap">20/03/2006</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">9,50</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-mono">A1001</td>
                   </tr>
-                  <tr class="bg-slate-50/70 dark:bg-slate-800/30">
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">5</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 text-left whitespace-nowrap">Đỗ Hồng Hoa</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700">Nữ</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 whitespace-nowrap">15/09/2005</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-semibold">7,75</td>
-                    <td class="px-3 py-2 border border-slate-200 dark:border-slate-700 font-mono">A1001</td>
+                  <tr class="bg-cream-100/80 dark:bg-cocoa-900/40">
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">5</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 text-left whitespace-nowrap">Đỗ Hồng Hoa</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600">Nữ</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 whitespace-nowrap">15/09/2005</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-semibold">7,75</td>
+                    <td class="px-3 py-2 border border-cream-300 dark:border-cocoa-600 font-mono">A1001</td>
                   </tr>
                 </tbody>
               </table>
@@ -742,15 +974,15 @@
         lesson: 13, type: 'tf',
         q: 'Bài 13 - Câu 4: Xét cơ sở dữ liệu gồm ba bảng dưới đây. Hãy xác định Đúng/Sai về khoá chính và khoá ngoài:',
         extraHtml: `
-          <div class="rounded-2xl border border-indigo-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 p-3.5 space-y-2 text-xs sm:text-sm font-mono">
-            <div class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-              <span class="font-bold text-indigo-600 dark:text-indigo-400">Hocsinh</span> (soThe, hoten)
+          <div class="rounded-2xl border border-cream-300 dark:border-cocoa-600 bg-cream-100/90 dark:bg-cocoa-900/60 p-3.5 space-y-2 text-xs sm:text-sm font-mono text-cocoa-700 dark:text-cream-100">
+            <div class="px-3 py-2 rounded-xl bg-cream-50 dark:bg-cocoa-800 border border-cream-300 dark:border-cocoa-600">
+              <span class="font-bold text-caramel-700 dark:text-caramel-300">Hocsinh</span> (soThe, hoten)
             </div>
-            <div class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-              <span class="font-bold text-purple-600 dark:text-purple-400">Monhoc</span> (maMon, tenMon)
+            <div class="px-3 py-2 rounded-xl bg-cream-50 dark:bg-cocoa-800 border border-cream-300 dark:border-cocoa-600">
+              <span class="font-bold text-matcha-700 dark:text-matcha-300">Monhoc</span> (maMon, tenMon)
             </div>
-            <div class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-              <span class="font-bold text-blue-600 dark:text-blue-400">Diem</span> (soThe, maMon, nam, hocky, loaidiem, diemSo)
+            <div class="px-3 py-2 rounded-xl bg-cream-50 dark:bg-cocoa-800 border border-cream-300 dark:border-cocoa-600">
+              <span class="font-bold text-honey-700 dark:text-honey-300">Diem</span> (soThe, maMon, nam, hocky, loaidiem, diemSo)
             </div>
           </div>
         `,
@@ -765,12 +997,12 @@
         lesson: 13, type: 'tf',
         q: 'Bài 13 - Câu 5: Một cơ sở dữ liệu âm nhạc gồm hai bảng dưới đây. Hãy xác định Đúng/Sai về khoá chính và liên kết giữa hai bảng:',
         extraHtml: `
-          <div class="rounded-2xl border border-indigo-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 p-3.5 space-y-2 text-xs sm:text-sm font-mono">
-            <div class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-              <span class="font-bold text-indigo-600 dark:text-indigo-400">Nhacsi</span> (Aid, TenNS)
+          <div class="rounded-2xl border border-cream-300 dark:border-cocoa-600 bg-cream-100/90 dark:bg-cocoa-900/60 p-3.5 space-y-2 text-xs sm:text-sm font-mono text-cocoa-700 dark:text-cream-100">
+            <div class="px-3 py-2 rounded-xl bg-cream-50 dark:bg-cocoa-800 border border-cream-300 dark:border-cocoa-600">
+              <span class="font-bold text-caramel-700 dark:text-caramel-300">Nhacsi</span> (Aid, TenNS)
             </div>
-            <div class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-              <span class="font-bold text-purple-600 dark:text-purple-400">Bannhac</span> (Mid, Aid, TenBN)
+            <div class="px-3 py-2 rounded-xl bg-cream-50 dark:bg-cocoa-800 border border-cream-300 dark:border-cocoa-600">
+              <span class="font-bold text-matcha-700 dark:text-matcha-300">Bannhac</span> (Mid, Aid, TenBN)
             </div>
           </div>
         `,
@@ -805,13 +1037,13 @@
         lesson: 14, type: 'tf',
         q: 'Bài 14 - Câu 4: Một học sinh viết truy vấn SQL dưới đây để liên kết bảng bannhac và nhacsi. Hãy xác định các phát biểu Đúng/Sai:',
         extraHtml: `
-          <div class="rounded-2xl overflow-hidden border border-slate-700 shadow-sm bg-slate-900">
-            <div class="px-3.5 py-2 bg-slate-800 border-b border-slate-700 text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
-              <i class="fa-solid fa-code text-sky-400"></i> Truy vấn SQL
+          <div class="rounded-2xl overflow-hidden border border-cocoa-600 shadow-sm bg-cocoa-900">
+            <div class="px-3.5 py-2 bg-cocoa-800 border-b border-cocoa-700 text-[11px] font-bold text-cream-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-code text-honey-400" aria-hidden="true"></i> Truy vấn SQL
             </div>
-            <pre class="p-3.5 text-xs sm:text-sm font-mono text-sky-300 overflow-x-auto leading-relaxed"><code><span class="text-purple-400 font-semibold">SELECT</span> bannhac.TenBN, nhacsi.TenNS
-<span class="text-purple-400 font-semibold">FROM</span> bannhac
-<span class="text-purple-400 font-semibold">INNER JOIN</span> nhacsi <span class="text-purple-400 font-semibold">ON</span> bannhac.Aid = nhacsi.Aid;</code></pre>
+            <pre class="p-3.5 text-xs sm:text-sm font-mono text-cream-100 overflow-x-auto leading-relaxed"><code><span class="text-caramel-300 font-semibold">SELECT</span> bannhac.TenBN, nhacsi.TenNS
+<span class="text-caramel-300 font-semibold">FROM</span> bannhac
+<span class="text-caramel-300 font-semibold">INNER JOIN</span> nhacsi <span class="text-caramel-300 font-semibold">ON</span> bannhac.Aid = nhacsi.Aid;</code></pre>
           </div>
         `,
         items: [
@@ -881,9 +1113,9 @@
       selectedMode = mode;
       document.querySelectorAll('.mode-btn').forEach(btn => {
         if (btn.dataset.mode === mode) {
-          btn.className = 'mode-btn p-3 rounded-2xl border-2 border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/50 text-indigo-900 dark:text-indigo-100 shadow-sm text-left transition-all flex items-center gap-3';
+          btn.className = 'mode-btn p-3.5 rounded-2xl border-2 border-caramel-500 bg-caramel-50 dark:bg-caramel-700/30 text-cocoa-700 dark:text-cream-50 shadow-[0_6px_16px_-8px_rgba(176,93,53,0.35),inset_0_1px_0_rgba(255,255,255,0.85)] dark:shadow-none text-left transition-all flex items-center gap-3 cursor-pointer';
         } else {
-          btn.className = 'mode-btn p-3 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/40 text-slate-700 dark:text-slate-300 hover:border-indigo-300 dark:hover:border-indigo-700 text-left transition-all flex items-center gap-3';
+          btn.className = 'mode-btn p-3.5 rounded-2xl border-2 border-cream-300 dark:border-cocoa-600/80 bg-cream-100/70 dark:bg-cocoa-900/45 text-cocoa-600 dark:text-cream-200 hover:border-caramel-300 dark:hover:border-caramel-500/70 text-left transition-all flex items-center gap-3 cursor-pointer';
         }
       });
       updateHomeCounts();
@@ -988,10 +1220,10 @@
       const badgeType = document.getElementById('badge-type');
       if (item.type === 'mcq') {
         badgeType.textContent = 'Trắc nghiệm (A/B/C/D)';
-        badgeType.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300';
+        badgeType.className = 'px-3 py-1 rounded-full text-xs font-bold bg-honey-100 dark:bg-honey-700/40 text-honey-700 dark:text-honey-200 border border-honey-200/80 dark:border-honey-600/40';
       } else {
         badgeType.textContent = 'Đúng / Sai (4 ý)';
-        badgeType.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-100 dark:bg-purple-900/60 text-purple-700 dark:text-purple-300';
+        badgeType.className = 'px-3 py-1 rounded-full text-xs font-bold bg-matcha-100 dark:bg-matcha-700/40 text-matcha-700 dark:text-matcha-200 border border-matcha-200/80 dark:border-matcha-600/40';
       }
 
       // Question text
@@ -1022,11 +1254,11 @@
           <button
             id="mcq-opt-${idx}"
             onclick="selectMCQ(${idx})"
-            class="w-full p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/60 dark:hover:bg-indigo-950/40 text-left transition-all flex items-start gap-3 group focus:outline-none">
-            <span class="w-8 h-8 rounded-xl bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 font-bold text-sm flex items-center justify-center shrink-0 group-hover:bg-indigo-600 group-hover:text-white group-hover:border-indigo-600 transition-colors">
+            class="w-full p-4 rounded-2xl border-2 border-cream-300 dark:border-cocoa-600/90 bg-cream-100/75 dark:bg-cocoa-900/50 hover:border-caramel-400 dark:hover:border-caramel-400 hover:bg-caramel-50/80 dark:hover:bg-caramel-700/20 text-left transition-all flex items-start gap-3.5 group cursor-pointer">
+            <span class="w-8 h-8 rounded-xl bg-cream-50 dark:bg-cocoa-800 border border-cream-300 dark:border-cocoa-600 text-cocoa-700 dark:text-cream-100 font-display font-extrabold text-sm flex items-center justify-center shrink-0 group-hover:bg-caramel-500 group-hover:text-cream-50 group-hover:border-caramel-500 transition-colors shadow-sm">
               ${LABELS[idx]}
             </span>
-            <span class="text-sm sm:text-base font-medium leading-snug pt-0.5">${opt}</span>
+            <span class="text-sm sm:text-base font-medium text-cocoa-700 dark:text-cream-100 leading-snug pt-0.5">${opt}</span>
           </button>
         `).join('');
       } else {
@@ -1034,21 +1266,21 @@
         tfEl.classList.remove('hidden');
         tfSelections = item.items.map(() => null);
         tfEl.innerHTML = item.items.map((sub, idx) => `
-          <div id="tf-row-${idx}" class="p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
-            <div class="text-sm sm:text-base font-medium leading-snug flex-1">
-              <span class="font-bold text-indigo-600 dark:text-indigo-400 mr-1.5">${LABELS[idx].toLowerCase()})</span>${sub.text}
+          <div id="tf-row-${idx}" class="p-3.5 sm:p-4 rounded-2xl border-2 border-cream-300 dark:border-cocoa-600/90 bg-cream-100/75 dark:bg-cocoa-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
+            <div class="text-sm sm:text-base font-medium text-cocoa-700 dark:text-cream-100 leading-snug flex-1">
+              <span class="font-display font-extrabold text-caramel-600 dark:text-caramel-300 mr-1.5">${LABELS[idx].toLowerCase()})</span>${sub.text}
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <button
                 id="tf-btn-${idx}-true"
                 onclick="selectTF(${idx}, true)"
-                class="flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm hover:border-emerald-400 transition-all">
+                class="flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-cream-300 dark:border-cocoa-600 bg-cream-50 dark:bg-cocoa-800 text-cocoa-700 dark:text-cream-100 font-display font-bold text-sm hover:border-matcha-400 transition-all cursor-pointer">
                 Đúng
               </button>
               <button
                 id="tf-btn-${idx}-false"
                 onclick="selectTF(${idx}, false)"
-                class="flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm hover:border-rose-400 transition-all">
+                class="flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-cream-300 dark:border-cocoa-600 bg-cream-50 dark:bg-cocoa-800 text-cocoa-700 dark:text-cream-100 font-display font-bold text-sm hover:border-berry-400 transition-all cursor-pointer">
                 Sai
               </button>
             </div>
@@ -1071,13 +1303,13 @@
         const btn = document.getElementById(`mcq-opt-${i}`);
         btn.disabled = true;
         if (i === item.answer) {
-          btn.className = 'w-full p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-100 text-left flex items-start gap-3 animate-pop';
-          btn.querySelector('span').className = 'w-8 h-8 rounded-xl bg-emerald-500 text-white font-bold text-sm flex items-center justify-center shrink-0';
+          btn.className = 'w-full p-4 rounded-2xl border-2 border-matcha-500 bg-matcha-50 dark:bg-matcha-800/50 text-matcha-800 dark:text-matcha-100 text-left flex items-start gap-3.5 animate-pop';
+          btn.querySelector('span').className = 'w-8 h-8 rounded-xl bg-matcha-500 text-cream-50 font-display font-extrabold text-sm flex items-center justify-center shrink-0';
         } else if (i === idx && !isCorrect) {
-          btn.className = 'w-full p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-100 text-left flex items-start gap-3';
-          btn.querySelector('span').className = 'w-8 h-8 rounded-xl bg-rose-500 text-white font-bold text-sm flex items-center justify-center shrink-0';
+          btn.className = 'w-full p-4 rounded-2xl border-2 border-berry-500 bg-berry-50 dark:bg-berry-800/45 text-berry-800 dark:text-berry-100 text-left flex items-start gap-3.5';
+          btn.querySelector('span').className = 'w-8 h-8 rounded-xl bg-berry-500 text-cream-50 font-display font-extrabold text-sm flex items-center justify-center shrink-0';
         } else {
-          btn.className = 'w-full p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-800/30 text-slate-400 dark:text-slate-500 text-left flex items-start gap-3 opacity-60';
+          btn.className = 'w-full p-4 rounded-2xl border-2 border-cream-200 dark:border-cocoa-700 bg-cream-100/40 dark:bg-cocoa-900/25 text-cocoa-400 dark:text-cocoa-400 text-left flex items-start gap-3.5 opacity-60';
         }
       });
 
@@ -1111,11 +1343,11 @@
       const btnF = document.getElementById(`tf-btn-${idx}-false`);
 
       if (val === true) {
-        btnT.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-indigo-600 bg-indigo-600 text-white font-bold text-sm shadow-sm transition-all';
-        btnF.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm hover:border-rose-400 transition-all';
+        btnT.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-caramel-600 bg-caramel-500 text-cream-50 font-display font-bold text-sm shadow-sm transition-all cursor-pointer';
+        btnF.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-cream-300 dark:border-cocoa-600 bg-cream-50 dark:bg-cocoa-800 text-cocoa-700 dark:text-cream-100 font-display font-bold text-sm hover:border-berry-400 transition-all cursor-pointer';
       } else {
-        btnF.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-indigo-600 bg-indigo-600 text-white font-bold text-sm shadow-sm transition-all';
-        btnT.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm hover:border-emerald-400 transition-all';
+        btnF.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-caramel-600 bg-caramel-500 text-cream-50 font-display font-bold text-sm shadow-sm transition-all cursor-pointer';
+        btnT.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-cream-300 dark:border-cocoa-600 bg-cream-50 dark:bg-cocoa-800 text-cocoa-700 dark:text-cream-100 font-display font-bold text-sm hover:border-matcha-400 transition-all cursor-pointer';
       }
     }
 
@@ -1143,22 +1375,22 @@
         btnF.disabled = true;
 
         if (isCorrect) {
-          row.className = 'p-3.5 sm:p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all';
+          row.className = 'p-3.5 sm:p-4 rounded-2xl border-2 border-matcha-500 bg-matcha-50 dark:bg-matcha-800/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all';
         } else {
-          row.className = 'p-3.5 sm:p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all';
+          row.className = 'p-3.5 sm:p-4 rounded-2xl border-2 border-berry-500 bg-berry-50 dark:bg-berry-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all';
         }
 
         // Highlight actual correct answer button
         if (sub.answer === true) {
-          btnT.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white font-bold text-sm';
+          btnT.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-matcha-600 bg-matcha-500 text-cream-50 font-display font-bold text-sm';
           btnF.className = userVal === false
-            ? 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-rose-500 bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-bold text-sm line-through'
-            : 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-slate-400 font-bold text-sm opacity-50';
+            ? 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-berry-500 bg-berry-100 dark:bg-berry-800/60 text-berry-700 dark:text-berry-200 font-display font-bold text-sm line-through'
+            : 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-cream-200 dark:border-cocoa-700 text-cocoa-400 font-display font-bold text-sm opacity-50';
         } else {
-          btnF.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-600 text-white font-bold text-sm';
+          btnF.className = 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-matcha-600 bg-matcha-500 text-cream-50 font-display font-bold text-sm';
           btnT.className = userVal === true
-            ? 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-rose-500 bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 font-bold text-sm line-through'
-            : 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-slate-400 font-bold text-sm opacity-50';
+            ? 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-berry-500 bg-berry-100 dark:bg-berry-800/60 text-berry-700 dark:text-berry-200 font-display font-bold text-sm line-through'
+            : 'flex-1 sm:flex-none px-4 py-2 rounded-xl border-2 border-cream-200 dark:border-cocoa-700 text-cocoa-400 font-display font-bold text-sm opacity-50';
         }
       });
 
@@ -1194,11 +1426,11 @@
       banner.classList.remove('hidden');
       msg.textContent = text;
       if (isSuccess) {
-        banner.className = 'mt-5 p-4 rounded-2xl border border-emerald-300 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-200 text-sm font-semibold flex items-center gap-2.5 animate-fade-in';
-        icon.className = 'fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 text-lg';
+        banner.className = 'mt-5 p-4 rounded-2xl border-2 border-matcha-400/70 dark:border-matcha-600/70 bg-matcha-50 dark:bg-matcha-800/50 text-matcha-800 dark:text-matcha-100 text-sm font-semibold flex items-center gap-2.5 animate-fade-in';
+        icon.className = 'fa-solid fa-circle-check text-matcha-600 dark:text-matcha-400 text-lg';
       } else {
-        banner.className = 'mt-5 p-4 rounded-2xl border border-rose-300 dark:border-rose-700 bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 text-sm font-semibold flex items-center gap-2.5 animate-fade-in';
-        icon.className = 'fa-solid fa-circle-xmark text-rose-600 dark:text-rose-400 text-lg';
+        banner.className = 'mt-5 p-4 rounded-2xl border-2 border-berry-400/70 dark:border-berry-600/70 bg-berry-50 dark:bg-berry-800/45 text-berry-800 dark:text-berry-100 text-sm font-semibold flex items-center gap-2.5 animate-fade-in';
+        icon.className = 'fa-solid fa-circle-xmark text-berry-600 dark:text-berry-400 text-lg';
       }
     }
 
